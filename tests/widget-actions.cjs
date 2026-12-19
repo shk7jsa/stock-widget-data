@@ -15,9 +15,23 @@ class Stack{
   get url(){return this.link}
   layoutVertically(){} layoutHorizontally(){} centerAlignContent(){} addSpacer(){} setPadding(){}
 }
+let phase=0
+const urls=[]
 class Request{
   constructor(url){this.url=url}
-  async loadJSON(){requests++;return this.url.includes("dashboard.json")?structuredClone(fixture):null}
+  async loadJSON(){
+    requests++
+    urls.push(this.url)
+    if(this.url.includes("dashboard.json"))return structuredClone(fixture)
+    if(phase===2)return null
+    if(this.url.includes("open-meteo"))return {current:{temperature_2m:7+phase,weather_code:0}}
+    if(this.url.includes("coingecko"))return {bitcoin:{usd:48000+phase,usd_24h_change:1}}
+    if(this.url.includes("interval=1m")){
+      const base=this.url.includes("IXIC")?24000:7000
+      return {chart:{result:[{meta:{regularMarketPrice:base+phase,chartPreviousClose:base,regularMarketTime:Date.now()/1000}}]}}
+    }
+    return null
+  }
 }
 const api={FileManager:{local:()=>fm},ListWidget:Stack,Request,Size:class{},Color:class{},
   Font:{boldSystemFont(){},systemFont(){}},LinearGradient:class{},
@@ -53,7 +67,18 @@ async function tap(id){
     await tap("home")
     assert(buttons.has("market"))
   }
+  for(const id of ["market","econ","GOOGL","AMZN","NVDA","SPCX"])assert.equal(buttons.get(id),"›")
+  phase=1
+  urls.length=0
   await tap("refresh")
+  assert.equal(urls.length,4)
+  assert.equal(urls.filter(u=>u.includes("interval=1m")).length,2)
+  for(const v of ["7,001.00","24,001.00","$48,001","8°"])assert(labels.some(x=>x.includes(v)),v)
+  assert.deepEqual(JSON.parse(store.get("docs/stock-board-v1.json")).idx,fixture.idx)
+  phase=2
+  await tap("refresh")
+  assert(labels.includes("7,001.00")&&labels.some(x=>x.includes("S&P ⚠")))
+  assert(labels.some(x=>x.includes("BTC ⚠"))&&labels.some(x=>x.includes("⚠ 8°")))
   assert(buttons.has("econ"))
   console.log("Passed: six pages, article links, back, refresh")
 })()

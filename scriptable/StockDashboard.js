@@ -22,7 +22,7 @@ const today=eastern(now)
 async function json(url){
   try{
     const r=new Request(url)
-    r.timeoutInterval=config.runsInWidget?4:7
+    r.timeoutInterval=action==="refresh"?3:config.runsInWidget?4:7
     r.headers={"Cache-Control":manual?"no-cache":"max-age=60","User-Agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1"}
     return await r.loadJSON()
   }catch(e){return null}
@@ -143,44 +143,65 @@ function nextRefresh(){
   const next=midnight+(Math.floor(minutes/interval)+1)*interval*60000
   return new Date(Math.min(midnight+86400000,next)+2000)
 }
+// Header prices never replace the close used by the morning report.
+async function liveIndex(symbol){
+  const url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(symbol)+"?range=1d&interval=1m&includePrePost=false"
+  const meta=(await json(url))?.chart?.result?.[0]?.meta
+  const close=meta?.regularMarketPrice, prior=meta?.chartPreviousClose??meta?.previousClose
+  if(!valid(close)||close<=0||!valid(prior)||prior<=0||!valid(meta?.regularMarketTime))return null
+  const ts=meta.regularMarketTime*1000
+  if(ts>now+60000)return null
+  return {day:eastern(ts).day,ts,close,pct:100*(close-prior)/prior}
+}
 async function current(key,url,validData){
   const file=path+"."+key
   let last
   try{last=JSON.parse(fm.readString(file))}catch(e){}
   if(!manual&&last&&now-last.at>=0&&now-last.at<60000&&validData(last.data))return last
-  const data=await json(url)
-  if(validData(data)){
+  const data=typeof url==="function"?await url():await json(url)
+  if(validData(data)&&!(data.ts&&last?.data?.ts>data.ts)){
     const item={data,at:Date.now()}
     try{fm.writeString(file,JSON.stringify(item))}catch(e){}
     return item
   }
-  if(last&&now-last.at<3600000&&validData(last.data))return {...last,stored:true}
-  return {data:null,stored:true}
+  const fallback=last&&now-last.at<3600000&&validData(last.data)?{...last,stored:true}:{data:null,stored:true}
+  try{fm.writeString(file,JSON.stringify(fallback))}catch(e){}
+  return fallback
 }
 async function run(){
 
-  const cached=quick&&readState(path)
-  const local=usable(cached)
-  const [{d,source},btcResult,wxResult]=local?
-    [{d:cached,source:"저장본"},readState(path+".btc")||{},readState(path+".weather")||{}]:
-    await Promise.all([
-    market(),
-    current("btc","https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw&include_24hr_change=true",x=>valid(x?.bitcoin?.usd)),
-    current("weather","https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FSeoul",x=>valid(x?.current?.temperature_2m))
+  const cached=(quick||action==="refresh")&&readState(path)
+  const local=quick&&usable(cached)
+  // A tap runs a short action followed by a separate WidgetKit render.
+  // Do not block the action on six historical charts or the news feed.
+  const readLive=(key,url,validate)=>local?(readState(path+"."+key)||{stored:true}):current(key,url,validate)
+  const [{d,source},btcResult,wxResult,...quotes]=await Promise.all([
+    local||action==="refresh"?{d:cached||{},source:"저장본"}:market(),
+    readLive("btc","https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw&include_24hr_change=true",x=>valid(x?.bitcoin?.usd)),
+    readLive("weather","https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FSeoul",x=>valid(x?.current?.temperature_2m)),
+    ...symbols.slice(0,2).map((symbol,i)=>readLive("index"+i,()=>liveIndex(symbol),x=>valid(x?.close)&&valid(x?.pct)))
   ])
+  if(action==="refresh"){
+    fm.writeString(statePath,JSON.stringify({page:"home",at:Date.now(),refreshed:true}))
+    return
+  }
   const layout=String(args.widgetParameter||"").trim().toLowerCase()
   if(!local&&layout!=="compact")try{await fillEconomy(d)}catch(e){}
   const bitcoin=btcResult.data,weather=wxResult.data
   if(!local&&d.day)try{fm.writeString(path,JSON.stringify(d))}catch(e){}
-  if(action==="refresh")fm.writeString(statePath,JSON.stringify({page,at:Date.now()}))
-  if(mode==="background"||action==="refresh")return
+  if(mode==="background")return
   const b=bitcoin?.bitcoin||{}, c=weather?.current||{}, code=c.weather_code
   const sky=code===0?"맑음":code<=2?"구름":code===3?"흐림":code<=48?"안개":code>=95?"뇌우":code>=71&&code<=77||code>=85?"눈":"비"
   const wx=valid(c.temperature_2m)?"서울 "+sky+" "+fmt(c.temperature_2m,0)+"°":"서울 –"
   const stale=!!d.day&&now-Date.parse(d.at)>76*3600000
   const label=(stale?"⚠ 갱신 확인 · ":"")+source+(d.day?" · "+d.day.slice(5).replace("-","/")+" 마감":"")
   const mood=d.mood||{}
-  const indices=[{...d.idx[0],name:"S&P 500"},{...d.idx[1],name:"나스닥"},{name:"BTC",close:b.usd,pct:b.usd_24h_change}]
+  const indices=quotes.map(({data,stored},i)=>{
+    const usableQuote=data&&data.day>=d.day
+    const x=usableQuote?data:d.idx[i]
+    return {...x,name:i===0?"S&P 500":"나스닥",stored:stored||!usableQuote}
+  })
+  indices.push({name:"BTC",close:b.usd,pct:b.usd_24h_change,stored:btcResult.stored})
   if(config.runsInWidget||mode==="preview"||mode==="refresh"){
     const w=new ListWidget()
     const small=layout==="small"
@@ -247,7 +268,7 @@ async function run(){
       const percent=v=>valid(v)?marker(v)+fmt(Math.abs(v))+"%":"–"
       if(interactive&&page!=="home"){
         const top=row(w)
-        top.addButton("‹ 뒤로",{id:"home"})
+        top.addButton("‹",{id:"home"})
         top.addSpacer(8)
         text(top,page==="market"?"시장 시황":page==="econ"?"경제지표":page,1.16,white,true)
         top.addSpacer()
@@ -352,7 +373,7 @@ async function run(){
         const col=board.addStack()
         col.layoutVertically()
         const r=row(col)
-        text(r,["S&P","나스닥",btcResult.stored?"BTC⚠":"BTC"][i]+" ",.94,gray)
+        text(r,["S&P","나스닥","BTC"][i]+(x.stored?" ⚠ ":" "),.93,gray)
         text(r,percent(x.pct),.95,tone(x.pct),true)
         text(col,(i===2?"$":"")+fmt(x.close,i===2?0:2),1.11,white,true)
       }
@@ -361,12 +382,11 @@ async function run(){
       const bar=row(w)
       if(!interactive)bar.url=link("market")
       const pending=weekdayKST>=2&&weekdayKST<=6&&minutes>=420&&minutes<960&&d.day!==new Date(midnight-1+9*3600000).toISOString().slice(0,10)
-      if(interactive)bar.addButton("시황",{id:"market"})
-      if(!interactive||stale||!d.day||pending||d.direct)text(bar,stale||!d.day||pending||d.direct?"⚠ "+(d.day?d.day.slice(5).replace("-","/")+" 마감  ":"연결 확인  "):"시황  ",1,yellow,true)
-      if(interactive)bar.addSpacer(6)
+      text(bar,stale||!d.day||pending||d.direct?"⚠ "+(d.day?d.day.slice(5).replace("-","/")+" 마감  ":"연결 확인  "):"시황  ",1,yellow,true)
       text(bar,mood.head||"미국장 상세 보기",.99)
       bar.addSpacer()
-      text(bar,"〉",1,gray)
+      if(interactive)bar.addButton("›",{id:"market"})
+      else text(bar,"〉",1,gray)
       gap()
       const econ=Array.isArray(d.econ)?d.econ:[]
       const pair=econ.filter(e=>/미시간.*(기대|물가)/.test(e.name))
@@ -374,8 +394,8 @@ async function run(){
       function tableLine(label,values,dir,header){
         const line=row(w)
         if(!interactive)line.url=link("market")
-        if(interactive&&header)line.addButton(label,{id:"econ"})
-        else text(line,label,.96,header?gray:white)
+        text(line,label,.96,header?gray:white,header)
+        if(interactive&&header){line.addSpacer(6);line.addButton("›",{id:"econ"})}
         line.addSpacer()
         for(const [i,v] of values.entries()){
           const cell=row(line)
@@ -397,12 +417,14 @@ async function run(){
         box.layoutVertically()
         if(!interactive)box.url=link(x.t)
         const r=row(box)
-        if(interactive)r.addButton(x.t,{id:x.t})
-        text(r,(interactive?"":x.t)+"   $"+fmt(x.close),1.02,white,true)
+        text(r,x.t,1.04,white,true)
+        r.addSpacer(9)
+        text(r,"$"+fmt(x.close),1.02,white,true)
         r.addSpacer()
         const delta=valid(x.chg)?marker(x.chg)+fmt(Math.abs(x.chg)):"–"
         const rate=valid(x.pct)?fmt(Math.abs(x.pct))+"%":"–"
         text(r,delta+" ("+rate+")",1.01,tone(x.pct),true)
+        if(interactive){r.addSpacer(7);r.addButton("›",{id:x.t})}
         text(box,"저 "+fmt(x.low)+" · 고 "+fmt(x.high)+" · 풋/콜 "+pc(x.pc),.98,gray)
         if(x.event){
           const container=row(box)
@@ -430,6 +452,7 @@ async function run(){
   html+='<b>'+esc(label)+'</b><h2>미국장 '+esc(d.day)+'</h2>'+wx+' · '+seoul.slice(11,16)+' KST'
   for(const x of indices)html+='<div>'+x.name+'　'+fmt(x.close)+change(x)+'</div>'
   html+='<small>BTC 24시간 변동 · ₩'+fmt(b.krw,0)+'</small>'
+  if(indices.slice(0,2).some(x=>x.stored))html+="<small>⚠ 지수 조회 지연 · 저장값 또는 최근 종가 표시</small>"
   if(wxResult.stored||btcResult.stored)html+="<p>⚠ "+(wxResult.stored?"날씨 ":"")+(btcResult.stored?"BTC ":"")+"조회 실패 · 저장된 값이 있으면 표시합니다.</p>"
   if(d.notice)html+="<p>"+esc(d.notice)+"</p>"
   if(!mood.head)html+='<p>해당 거래일의 보고서가 아직 없습니다. GitHub Actions의 Dashboard 실행 결과를 확인하세요.</p>'
