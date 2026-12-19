@@ -117,7 +117,7 @@ def economic_rows(day,fetch):
         pages=list(pool.map(nas,[day,following]))
         ff=fetch("https://nfs.faireconomy.media/ff_calendar_thisweek.json") or []
         scheduled=[e["title"] for e in ff if isinstance(e,dict) and e.get("country")=="USD" and nyday(e.get("date"))==day]
-        due={en for en,_,_,alias in SERIES if any(alias.lower() in name.lower() for name in scheduled)}
+        due={en for en,_,_,alias in SERIES if any(name.lower().endswith(alias.lower()) for name in scheduled)}
         names={r["eventName"] for page in pages for r in page}
         tasks={en:pool.submit(investing,fetch,slug,label,day) for en,label,slug,_ in SERIES
                if slug and (en in names or en in due or not names and not due)}
@@ -151,5 +151,12 @@ def economic_rows(day,fetch):
         for extra in tradingview(day,fetch):
             if all(extra["name"]!=x["name"] for x in result):
                 result.append(extra)
+    if not result:
+        # The weekly feed is a schedule. Its previous reading can be a preliminary value.
+        for en,label,_,alias in SERIES:
+            if en not in due or "5-Year" in en:
+                continue
+            e=next(x for x in ff if x.get("country")=="USD" and nyday(x.get("date"))==day and x["title"].lower().endswith(alias.lower()))
+            result.append(dict(name=label,act="–",prev=e.get("previous") or "–",fc=e.get("forecast") or "–",dir=0))
     print("Economic releases",day,"Nasdaq matches",scores,"Investing.com",sum(bool(x) for x in verified.values()),"FF schedule",len(due),result[:4])
     return result[:4]

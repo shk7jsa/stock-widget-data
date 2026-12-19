@@ -3,6 +3,9 @@ from economy import economic_rows
 
 report=json.loads(target.read_text())
 rows=economic_rows(report["day"],fetch)
+if rows and sum(e["act"]!="–" for e in rows)<sum(e["act"]!="–" for e in report.get("econ",[])):
+    print("::warning::Only partial data available. Keeping verified releases.")
+    raise SystemExit(0)
 if not rows or len(rows)<len(report.get("econ",[])):
     raise SystemExit("Incomplete data. Keeping existing releases.")
 report["econ"]=rows

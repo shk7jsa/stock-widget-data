@@ -27,6 +27,38 @@ async function json(url){
     return await r.loadJSON()
   }catch(e){return null}
 }
+async function fillEconomy(d){
+  if(!d.day||d.econ?.some(e=>e.act&&e.act!=="–"))return
+  const series=[["Nonfarm Payrolls", "비농업 고용", "Non-Farm Employment Change"], ["Unemployment Rate", "실업률", "Unemployment Rate"], ["Core CPI", "근원 CPI 전월비", "Core CPI m/m"], ["CPI", "CPI 전월비", "CPI m/m"], ["Core PCE Price Index", "근원 PCE 전월비", "Core PCE Price Index m/m"], ["GDP", "GDP 성장률", "GDP q/q"], ["Fed Interest Rate Decision", "기준금리", "Federal Funds Rate"], ["PPI", "PPI 전월비", "PPI m/m"], ["Retail Sales", "소매판매 전월비", "Retail Sales m/m"], ["ISM Manufacturing PMI", "ISM 제조업", "ISM Manufacturing PMI"], ["ISM Non-Manufacturing PMI", "ISM 서비스업", "ISM Services PMI"], ["Initial Jobless Claims", "신규 실업수당", "Unemployment Claims"], ["Michigan Consumer Sentiment", "미시간 소비심리", "UoM Consumer Sentiment"], ["Michigan 1-Year Inflation Expectations", "미시간 1년 기대물가", "UoM Inflation Expectations"], ["Michigan 5-Year Inflation Expectations", "미시간 5년 기대물가", "UoM Inflation Expectations"], ["US Leading Index", "경기선행지수", "CB Leading Index m/m"], ["Current Account", "경상수지", "Current Account"], ["Philadelphia Fed Manufacturing Index", "필라델피아 연은", "Philly Fed Manufacturing Index"], ["Building Permits", "건축허가", "Building Permits"], ["Housing Starts", "주택착공", "Housing Starts"], ["CB Consumer Confidence", "소비자신뢰", "CB Consumer Confidence"], ["Durable Goods Orders", "내구재 주문", "Durable Goods Orders m/m"], ["JOLTs Job Openings", "구인 건수", "JOLTS Job Openings"], ["ADP Nonfarm Employment Change", "ADP 민간고용", "ADP Non-Farm Employment Change"], ["Industrial Production", "산업생산", "Industrial Production m/m"], ["Existing Home Sales", "기존주택판매", "Existing Home Sales"], ["New Home Sales", "신규주택판매", "New Home Sales"], ["Trade Balance", "무역수지", "Trade Balance"], ["Crude Oil Inventories", "원유 재고", "Crude Oil Inventories"]]
+  const next=new Date(Date.parse(d.day)+86400000).toISOString().slice(0,10)
+  const base="https://api.nasdaq.com/api/calendar/economicevents?date="
+  const [a,b,week]=await Promise.all([json(base+d.day),json(base+next),json("https://nfs.faireconomy.media/ff_calendar_thisweek.json")])
+  const titles=(Array.isArray(week)?week:[]).filter(e=>e.country==="USD"&&valid(Date.parse(e.date))&&eastern(Date.parse(e.date)).day===d.day).map(e=>e.title.toLowerCase())
+  const due=series.filter(([en,label,alias])=>d.econ?.some(e=>e.name===label)||titles.some(t=>t.endsWith(alias.toLowerCase())))
+  const pages=[a,b].map(p=>(p?.data?.rows||[]).filter(x=>x.country==="United States"&&String(x.actual||"").trim()))
+  const scores=pages.map(page=>due.filter(([en])=>page.some(r=>r.eventName===en)).length)
+  if(scores[0]===scores[1])return
+  const page=pages[scores[0]>scores[1]?0:1]
+  const val=x=>String(x??"").trim()||"–"
+  const num=x=>{
+    const m=x.replace(/,/g,"").match(/^([+-]?[0-9.]+)([KMBT%]?)$/)
+    return m?Number(m[1])*({K:1e3,M:1e6,B:1e9,T:1e12}[m[2]]||1):NaN
+  }
+  const releases=[]
+  for(const [en,name] of due){
+    let rows=page.filter(x=>x.eventName===en)
+    if(rows.length>1)rows=rows.filter(x=>valid(num(val(x.consensus))))
+    if(rows.length!==1)continue
+    const r=rows[0],fc=val(r.consensus),act=val(r.actual),prev=val(r.previous)
+    if(!valid(num(act)))continue
+    const dir=fc.endsWith("%")===act.endsWith("%")?Math.sign(num(act)-num(fc))||0:0
+    releases.push({name,fc,act,prev,dir})
+  }
+  if(releases.length){
+    d.econ=releases.slice(0,4)
+    d.notice=(d.notice||"").replace("발표치 미수신 · Forex Factory 일정 기준","나스닥 발표치").replace("경제지표 미수신","나스닥 발표치")
+  }
+}
 async function quote(t){
   for(const host of ["query1","query2"]){
     try{
@@ -93,6 +125,7 @@ async function run(){
     json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw&include_24hr_change=true"),
     json("https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code&timezone=Asia%2FSeoul")
   ])
+  if(!config.runsInWidget||config.widgetFamily==="extraLarge")try{await fillEconomy(d)}catch(e){}
   const b=bitcoin?.bitcoin||{}, c=weather?.current||{}, code=c.weather_code
   const sky=code===0?"맑음":code<=2?"구름":code===3?"흐림":code<=48?"안개":code>=95?"뇌우":code>=71&&code<=77||code>=85?"눈":"비"
   const wx=valid(c.temperature_2m)?"서울 "+sky+" "+fmt(c.temperature_2m,0)+"°":"서울 –"
@@ -186,6 +219,7 @@ async function run(){
   if(!mood.head)html+='<p>해당 거래일의 보고서가 아직 없습니다. GitHub Actions의 Dashboard 실행 결과를 확인하세요.</p>'
   let summary='<section><h2>'+esc(mood.head||"미국장")+'</h2>'
   for(const [k,title] of [["sum","개요"],["up","상승 요인"],["down","하락 요인"]])if(mood[k])summary+='<h3>'+title+'</h3>'+esc(mood[k])
+  if(d.econ?.length)summary+='<h3>미국 경제지표</h3>'
   for(const e of Array.isArray(d.econ)?d.econ:[])summary+='<p>'+esc(e.name)+'<br>예상 '+esc(e.fc)+' · <strong style="color:'+tone(e.dir)+'">결과 '+esc(e.act)+'</strong> · 이전 '+esc(e.prev)+'</p>'
   summary+='</section>'
   if((mood.head||d.econ?.length)&&!tickers.includes(mode))html+=summary

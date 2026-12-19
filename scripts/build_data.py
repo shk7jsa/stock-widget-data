@@ -206,7 +206,12 @@ if __name__ == "__main__":
             return "–" if x is None else str(x)+(e.get("unit") or "")
         econ.append(dict(name=e["event"],act=val(a),fc=val(b),prev=val(e.get("prev")),dir=0 if b is None else int(a>b)-int(a<b)))
     from economy import economic_rows
-    econ=economic_rows(day,fetch) or econ[:4]
+    try:
+        free=economic_rows(day,fetch)
+    except Exception as exc:
+        print("Calendar error",type(exc).__name__)
+        free=[]
+    econ=free if any(x["act"]!="–" for x in free) else (econ[:4] or free)
     print("Collected news:", {t:sum(x["t"]==t for x in news) for t in tickers})
     result=analyze()
     def string(x,n):
@@ -226,13 +231,16 @@ if __name__ == "__main__":
                 s.update(short=string(item.get("short"),16),why=string(item.get("why"),110))
     notices=[]
     if old.get("day")==day:
-        econ=econ or old.get("econ",[])
+        if sum(e.get("act")!="–" for e in old.get("econ",[]))>sum(e.get("act")!="–" for e in econ):
+            econ=old["econ"]
         previous={x["t"]:x for x in old["stocks"]}
         for s in stocks:
             prior=previous.get(s["t"],{})
             if s["pc"] is None:
                 s["pc"]=prior.get("pc")
             s["event"]=s["event"] or prior.get("event","")
+    if econ and all(x["act"]=="–" for x in econ):
+        notices.append("발표치 미수신 · Forex Factory 일정 기준")
     if not econ and not raw:
         notices.append("경제지표 미수신")
     if any(x["close"] is None for x in idx):
