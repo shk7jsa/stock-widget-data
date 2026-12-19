@@ -56,7 +56,18 @@ def chart(t):
                              chg=round(c-p, 2), low=round(q["low"][i], 2), high=round(q["high"][i], 2))
         except (TypeError, KeyError, IndexError, ValueError):
             continue
-    return None, {}
+    try:
+        if t.startswith("^"):
+            series = {"^GSPC":"SP500","^IXIC":"NASDAQCOM"}[t]
+            csv = fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?id="+series, raw=True)
+            rows = [line.split(",") for line in csv.splitlines()[1:] if line.split(",")[-1] not in ("",".")]
+            day, c = rows[-1]
+            return day, dict(close=float(c), pct=round(100*(float(c)/float(rows[-2][1])-1),2))
+        rows = fetch(f"https://api.stockanalysis.com/api/symbol/s/{t}/history?range=1M")["data"]
+        a,b = rows[:2]
+        return a["t"],dict(close=a["c"],low=a["l"],high=a["h"],chg=round(a["c"]-b["c"],2),pct=round(100*(a["c"]/b["c"]-1),2))
+    except (AttributeError,ValueError,IndexError,KeyError,TypeError):
+        return None, {}
 
 
 def clean(s):
@@ -144,7 +155,7 @@ if __name__ == "__main__":
         symbols = ["^GSPC","^IXIC"]+tickers
         quotes = dict(zip(symbols,pool.map(chart,symbols)))
         day = quotes["^GSPC"][0]
-        if not day or day!=quotes["^IXIC"][0]:
+        if not day or day!=quotes["^IXIC"][0] or (now.hour>=16 and now.weekday()<5 and day<str(now.date()) and not target.exists()):
             raise SystemExit("Missing matching index closes. Existing dashboard retained.")
         old = json.loads(target.read_text()) if target.exists() else {}
         if old.get("day","")>day or (old.get("day")==day and old.get("mood",{}).get("sum") and os.getenv("GITHUB_EVENT_NAME")=="schedule"):
@@ -162,7 +173,7 @@ if __name__ == "__main__":
         t=s["t"]
         related=[p for p in posts if re.search(t+"|"+pattern,p[0],re.I)]
         for title,src,url in related[:1]+items+related[1:]:
-            if title and url and url.startswith("https://") and url not in seen:
+            if title and re.search(t+"|"+pattern,title,re.I) and url and url.startswith("https://") and url not in seen:
                 seen.add(url)
                 news.append(dict(t=t,title=title[:150],src=(src or "뉴스")[:17],url=url))
             if sum(n["t"]==t for n in news)>=5:
@@ -212,6 +223,7 @@ if __name__ == "__main__":
     report=dict(day=day,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),idx=idx,stocks=stocks,
                 mood=mood,econ=econ,news=news,notice=" · ".join(notices))
     if old.get("day")==day and old.get("mood",{}).get("sum") and not result:
-        raise SystemExit("Retaining earlier successful analysis")
+        print("Retaining earlier successful analysis")
+        raise SystemExit(0)
     target.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     print(day,report["notice"],"AI response:",bool(result))
