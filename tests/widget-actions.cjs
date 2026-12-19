@@ -6,16 +6,19 @@ const fixture=JSON.parse(fs.readFileSync("dashboard.json"))
 const store=new Map()
 const fm={documentsDirectory:()=>"docs",joinPath:(a,b)=>a+"/"+b,
   readString:key=>store.get(key),writeString:(key,value)=>store.set(key,value)}
-let buttons,links,labels,rendered,requests=0
+let layout='',buttons,links,labels,rendered,requests=0
 class Stack{
   addStack(){const child=new Stack();child.parent=this;return child}
   setPadding(){}
   addText(text){labels.push(text);return {}}
   addButton(title,{id}){
-    const diameter=id==="refresh"?28:24
-    assert.equal(this.parent.size.width,diameter)
-    assert.equal(this.parent.size.height,diameter)
-    assert.equal(this.parent.cornerRadius,diameter/2)
+    assert.equal(title,id==="refresh"?"↻":id==="home"?"‹":"›")
+    if(layout==="native")assert.equal(this.size,undefined)
+    else {
+      assert.equal(this.size.width,0)
+      assert.equal(this.size.height,30)
+      assert.equal(this.cornerRadius,undefined)
+    }
     assert(id&&!buttons.has(id))
     buttons.set(id,title)
   }
@@ -47,7 +50,7 @@ const api={FileManager:{local:()=>fm},ListWidget:Stack,Request,Size:class{constr
 const execute=new (async()=>{}).constructor("args","config",...Object.keys(api),code)
 async function render(id){
   rendered=false;buttons=new Map();links=[];labels=[]
-  await execute({widgetAction:id?{id}:null,queryParameters:{}},{runsInWidget:!id,widgetFamily:"extraLargePortrait"},...Object.values(api))
+  await execute({widgetParameter:layout,widgetAction:id?{id}:null,queryParameters:{}},{runsInWidget:!id,widgetFamily:"extraLargePortrait"},...Object.values(api))
   assert.equal(rendered,!id)
   assert(!links.some(u=>u.startsWith("scriptable:")))
 }
@@ -88,5 +91,10 @@ async function tap(id){
   assert(labels.includes("7,001.00")&&labels.some(x=>x.includes("S&P ⚠")))
   assert(labels.some(x=>x.includes("BTC ⚠"))&&labels.some(x=>x.includes("⚠ 8°")))
   assert(buttons.has("econ"))
+  layout="native"
+  await render()
+  await tap("market")
+  await tap("home")
+  await tap("refresh")
   console.log("Passed: six pages, article links, back, refresh")
 })()

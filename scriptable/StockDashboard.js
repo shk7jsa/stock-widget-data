@@ -218,18 +218,15 @@ async function run(){
       return r
     }
     function compactButton(parent,title,id){
-      // Scriptable exposes the action ID but no native control-size setting.
-      // Frame the native control in a small round stack, keeping its glyph centered.
-      const diameter=id==="refresh"?28:24
-      const frame=row(parent)
-      frame.size=new Size(diameter,diameter)
-      frame.cornerRadius=diameter/2
-      frame.setPadding(0,0,0,0)
-      const control=row(frame)
-      control.size=new Size(id==="refresh"?40:34,34)
-      control.addSpacer()
-      control.addButton(title,{id})
-      control.addSpacer()
+      // Leave width intrinsic so Scriptable has room for the entire symbol.
+      // "native" restores the unframed V5 controls on devices with larger text.
+      if(layout==="native"){
+        parent.addButton(title,{id})
+        return
+      }
+      const buttonRow=row(parent)
+      buttonRow.size=new Size(0,30)
+      buttonRow.addButton(title,{id})
     }
     function txt(p,s,n=11,color=white,bold=false){
       const v=p.addText(String(s))
