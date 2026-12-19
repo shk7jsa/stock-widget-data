@@ -80,6 +80,33 @@ def investing(fetch,slug,label,day):
     except (ValueError,KeyError,TypeError):
         return
 
+def tradingview(day,fetch):
+    url="https://economic-calendar.tradingview.com/events?from="+day+"T05:00:00.000Z&to="+day+"T23:59:59.000Z&countries=US"
+    response=fetch(url) or {}
+    events=response.get("result",[]) if isinstance(response,dict) else []
+    out=[]
+    translations={"Michigan Consumer Sentiment":"미시간 소비심리","Michigan Inflation Expectations":"미시간 1년 기대물가",
+                  "Michigan 5 Year Inflation Expectations":"미시간 5년 기대물가","CB Leading Index MoM":"경기선행지수",
+                  "Non Farm Payrolls":"비농업 고용","Inflation Rate YoY":"CPI 전년비","Core Inflation Rate YoY":"근원 CPI 전년비",
+                  "Inflation Rate MoM":"CPI 전월비","Core Inflation Rate MoM":"근원 CPI 전월비","GDP Growth Rate QoQ":"GDP 성장률"}
+    for en,label,_,_ in SERIES:
+        translations.setdefault(en,label)
+    for e in events or []:
+        if e.get("country")!="US" or nyday(e.get("date"))!=day or e.get("actual") is None:
+            continue
+        title=re.sub(r" (Final|Prel|Adv|2nd Est|3rd Est)$","",e.get("title",""))
+        if title not in translations and not e.get("importance",0):
+            continue
+        def fmt(key):
+            value=e.get(key)
+            if value is not None:
+                return str(value)+(e.get("unit") or "")
+        item=row(translations.get(title,title),fmt("actual"),fmt("forecast"),fmt("previous"))
+        if item:
+            out.append((e.get("importance") or 0,item))
+    print("TradingView releases:",len(out))
+    return [x[1] for x in sorted(out,key=lambda x:-x[0])]
+
 def economic_rows(day,fetch):
     def nas(date):
         result=fetch("https://api.nasdaq.com/api/calendar/economicevents?date="+date) or {}
@@ -120,5 +147,9 @@ def economic_rows(day,fetch):
                 item=row(label,r["actual"],r.get("consensus"),r.get("previous"))
         if item:
             result.append(item)
+    if len(result)<4:
+        for extra in tradingview(day,fetch):
+            if all(extra["name"]!=x["name"] for x in result):
+                result.append(extra)
     print("Economic releases",day,"Nasdaq matches",scores,"Investing.com",sum(bool(x) for x in verified.values()),"FF schedule",len(due),result[:4])
     return result[:4]
