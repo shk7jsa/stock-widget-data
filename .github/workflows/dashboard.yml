@@ -1,6 +1,11 @@
 name: Dashboard
 on:
   workflow_dispatch:
+    inputs:
+      preview:
+        type: boolean
+        description: Test without publishing
+        default: false
   schedule:
     - cron: '36 21 * * 1-5'
 permissions:
@@ -9,19 +14,39 @@ concurrency: stock-dashboard
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 19
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python scripts/build_data.py
+      - name: Start local Korean summarizer
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          docker run -d --name local-ai -p 127.0.0.1:11434:11434 -e OLLAMA_NO_CLOUD=1 ollama/ollama:0.12.6
+          for i in {1..15}; do
+            if docker exec local-ai ollama list; then break; fi
+            sleep 1
+          done
+          docker exec local-ai ollama pull qwen3:4b > /dev/null 2>&1
+          docker exec local-ai ollama list
+      - run: python -u scripts/build_data.py
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Check generated report
+        run: |
+          python - <<'PYTHON'
+          import json,re
+          d=json.load(open("dashboard.json"))
+          print("Korean titles:",sum(bool(re.search("[가-힣]",n["title"])) for n in d["news"]))
+          print("Stock explanations:",sum(bool(s["why"]) for s in d["stocks"]))
+          print("Summary:",d["mood"]["sum"][:130])
+          PYTHON
       - name: Publish dashboard only
+        if: inputs.preview != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
