@@ -1,0 +1,35 @@
+name: Dashboard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '36 21 * * 1-5'
+permissions:
+  contents: write
+concurrency: stock-dashboard
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_data.py
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Publish dashboard only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          gh auth setup-git
+          git add dashboard.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update US market dashboard'
+          git pull --rebase origin main
+          git push origin HEAD:main
