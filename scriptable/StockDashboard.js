@@ -338,12 +338,12 @@ async function run(){
   if(wxResult.stored||btcResult.stored)html+="<p>⚠ "+(wxResult.stored?"날씨 ":"")+(btcResult.stored?"BTC ":"")+"조회 실패 · 저장된 값이 있으면 표시합니다.</p>"
   if(d.notice)html+="<p>"+esc(d.notice)+"</p>"
   if(!mood.head)html+='<p>해당 거래일의 보고서가 아직 없습니다. GitHub Actions의 Dashboard 실행 결과를 확인하세요.</p>'
-  let summary='<section><h2>'+esc(mood.head||"미국장")+'</h2>'
+  let summary='<section><h2>'+esc(mood.head?"시황 · "+mood.head:"시장 시황")+'</h2>'
   for(const [k,title] of [["sum","개요"],["up","상승 요인"],["down","하락 요인"]])if(mood[k])summary+='<h3>'+title+'</h3>'+esc(mood[k])
   if(d.econ?.length)summary+='<h3>미국 경제지표</h3>'
   for(const e of Array.isArray(d.econ)?d.econ:[])summary+='<p>'+esc(e.name)+'<br>예상 '+esc(e.fc)+' · <strong style="color:'+tone(e.dir)+'">결과 '+esc(e.act)+'</strong> · 이전 '+esc(e.prev)+'</p>'
   summary+='</section>'
-  if((mood.head||d.econ?.length)&&!tickers.includes(mode))html+=summary
+  if(mood.head||mood.sum||mood.up||mood.down||d.econ?.length)html+=summary
   const ordered=d.stocks.slice().sort((a,b)=>Number(b.t===mode)-Number(a.t===mode))
   for(const x of ordered){
     html+='<section><h2>'+esc(x.t)+change(x)+'</h2>$'+fmt(x.close)+'　('+signed(x.chg)+')<small>저 '+fmt(x.low)+' · 고 '+fmt(x.high)+' · 풋/콜 '+pc(x.pc)+'</small>'
@@ -355,7 +355,6 @@ async function run(){
     }
     html+='</section>'
   }
-  if((mood.head||d.econ?.length)&&tickers.includes(mode))html+=summary
   const web=new WebView()
   await web.loadHTML(html)
   await web.present()
