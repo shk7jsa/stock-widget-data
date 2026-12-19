@@ -29,13 +29,23 @@ def fetch(url, headers=None, raw=False, payload=None):
             data = r.read().decode("utf-8", "replace")
             return data if raw else json.loads(data)
     except Exception as exc:
+        if payload and hasattr(exc,"read"):
+            try:
+                error=json.loads(exc.read()).get("error",{})
+                code=error.get("code") or error.get("type")
+                if isinstance(code,str) and re.fullmatch("[a-z_]{1,60}",code):
+                    print("OpenAI error category:",code)
+            except (ValueError,AttributeError):
+                pass
         print("Unavailable", url.split("/")[2], getattr(exc, "code", type(exc).__name__))
         return None
 
 
 def fin(path):
     if key:
-        return fetch("https://finnhub.io/api/v1/"+path, {"X-Finnhub-Token": key})
+        value=fetch("https://finnhub.io/api/v1/"+path, {"X-Finnhub-Token": key})
+        print("Finnhub",path.split("?")[0], "unavailable" if value is None else "ok")
+        return value
 
 
 def date(ts):
@@ -131,7 +141,7 @@ econ은 당일 발표된 미국 주요 지표 최대4개. dir은 예상보다 �
     data = {"day":day,"stocks":stocks,"idx":idx,"news":[[n["t"],n["title"]] for n in news],
             "econ":econ,"market":brief[:12]}
     for search in (True,False):
-        body = {"model":"gpt-4.1-mini","instructions":prompt,"input":json.dumps(data,ensure_ascii=False),
+        body = {"model":"gpt-4.1-mini","instructions":prompt,"input":"Return JSON only. "+json.dumps(data,ensure_ascii=False),
                 "store":False,"max_output_tokens":3500}
         if search:
             body["tools"]=[{"type":"web_search_preview"}]
@@ -194,6 +204,7 @@ if __name__ == "__main__":
             return "–" if x is None else str(x)+(e.get("unit") or "")
         econ.append(dict(name=e["event"],act=val(a),fc=val(b),prev=val(e.get("prev")),dir=0 if b is None else int(a>b)-int(a<b)))
     econ=econ[:4]
+    print("Collected news:", {t:sum(x["t"]==t for x in news) for t in tickers})
     result=analyze()
     def string(x,n):
         return x.strip()[:n] if isinstance(x,str) else ""
@@ -231,7 +242,7 @@ if __name__ == "__main__":
     report=dict(day=day,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),idx=idx,stocks=stocks,
                 mood=mood,econ=econ,news=news,notice=" · ".join(notices))
     if old.get("day")==day and old.get("mood",{}).get("sum") and not result:
-        print("Retaining earlier successful analysis")
+        print("::warning::AI analysis unavailable. Retaining previous report.")
         raise SystemExit(0)
     target.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     print(day,report["notice"],"AI response:",bool(result))
