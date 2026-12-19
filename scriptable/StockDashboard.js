@@ -217,6 +217,20 @@ async function run(){
       r.centerAlignContent()
       return r
     }
+    function compactButton(parent,title,id){
+      // Scriptable exposes the action ID but no native control-size setting.
+      // Frame the native control in a small round stack, keeping its glyph centered.
+      const diameter=id==="refresh"?28:24
+      const frame=row(parent)
+      frame.size=new Size(diameter,diameter)
+      frame.cornerRadius=diameter/2
+      frame.setPadding(0,0,0,0)
+      const control=row(frame)
+      control.size=new Size(id==="refresh"?40:34,34)
+      control.addSpacer()
+      control.addButton(title,{id})
+      control.addSpacer()
+    }
     function txt(p,s,n=11,color=white,bold=false){
       const v=p.addText(String(s))
       v.font=bold?Font.boldSystemFont(n):Font.systemFont(n)
@@ -268,7 +282,7 @@ async function run(){
       const percent=v=>valid(v)?marker(v)+fmt(Math.abs(v))+"%":"–"
       if(interactive&&page!=="home"){
         const top=row(w)
-        top.addButton("‹",{id:"home"})
+        compactButton(top,"‹","home")
         top.addSpacer(8)
         text(top,page==="market"?"시장 시황":page==="econ"?"경제지표":page,1.16,white,true)
         top.addSpacer()
@@ -360,7 +374,7 @@ async function run(){
       }else text(h,"서울 –",1,gray)
       h.addSpacer(standard?3:6)
       const reload=h.addStack()
-      if(interactive)reload.addButton("↻",{id:"refresh"})
+      if(interactive)compactButton(reload,"↻","refresh")
       else{
         reload.url=link("refresh")
         reload.setPadding(3,6,3,6)
@@ -385,7 +399,7 @@ async function run(){
       text(bar,stale||!d.day||pending||d.direct?"⚠ "+(d.day?d.day.slice(5).replace("-","/")+" 마감  ":"연결 확인  "):"시황  ",1,yellow,true)
       text(bar,mood.head||"미국장 상세 보기",.99)
       bar.addSpacer()
-      if(interactive)bar.addButton("›",{id:"market"})
+      if(interactive)compactButton(bar,"›","market")
       else text(bar,"〉",1,gray)
       gap()
       const econ=Array.isArray(d.econ)?d.econ:[]
@@ -395,7 +409,7 @@ async function run(){
         const line=row(w)
         if(!interactive)line.url=link("market")
         text(line,label,.96,header?gray:white,header)
-        if(interactive&&header){line.addSpacer(6);line.addButton("›",{id:"econ"})}
+        if(interactive&&header){line.addSpacer(6);compactButton(line,"›","econ")}
         line.addSpacer()
         for(const [i,v] of values.entries()){
           const cell=row(line)
@@ -424,7 +438,7 @@ async function run(){
         const delta=valid(x.chg)?marker(x.chg)+fmt(Math.abs(x.chg)):"–"
         const rate=valid(x.pct)?fmt(Math.abs(x.pct))+"%":"–"
         text(r,delta+" ("+rate+")",1.01,tone(x.pct),true)
-        if(interactive){r.addSpacer(7);r.addButton("›",{id:x.t})}
+        if(interactive){r.addSpacer(7);compactButton(r,"›",x.t)}
         text(box,"저 "+fmt(x.low)+" · 고 "+fmt(x.high)+" · 풋/콜 "+pc(x.pc),.98,gray)
         if(x.event){
           const container=row(box)

@@ -8,12 +8,20 @@ const fm={documentsDirectory:()=>"docs",joinPath:(a,b)=>a+"/"+b,
   readString:key=>store.get(key),writeString:(key,value)=>store.set(key,value)}
 let buttons,links,labels,rendered,requests=0
 class Stack{
-  addStack(){return new Stack()}
+  addStack(){const child=new Stack();child.parent=this;return child}
+  setPadding(){}
   addText(text){labels.push(text);return {}}
-  addButton(title,{id}){assert(id&&!buttons.has(id));buttons.set(id,title)}
+  addButton(title,{id}){
+    const diameter=id==="refresh"?28:24
+    assert.equal(this.parent.size.width,diameter)
+    assert.equal(this.parent.size.height,diameter)
+    assert.equal(this.parent.cornerRadius,diameter/2)
+    assert(id&&!buttons.has(id))
+    buttons.set(id,title)
+  }
   set url(value){links.push(value);this.link=value}
   get url(){return this.link}
-  layoutVertically(){} layoutHorizontally(){} centerAlignContent(){} addSpacer(){} setPadding(){}
+  layoutVertically(){} layoutHorizontally(){} centerAlignContent(){} addSpacer(){}
 }
 let phase=0
 const urls=[]
@@ -33,7 +41,7 @@ class Request{
     return null
   }
 }
-const api={FileManager:{local:()=>fm},ListWidget:Stack,Request,Size:class{},Color:class{},
+const api={FileManager:{local:()=>fm},ListWidget:Stack,Request,Size:class{constructor(width,height){Object.assign(this,{width,height})}},Color:class{},
   Font:{boldSystemFont(){},systemFont(){}},LinearGradient:class{},
   Script:{name:()=>"StockDashboard",complete(){},setWidget(){rendered=true}}}
 const execute=new (async()=>{}).constructor("args","config",...Object.keys(api),code)
