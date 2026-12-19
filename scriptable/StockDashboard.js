@@ -123,9 +123,10 @@ async function run(){
   const [{d,source},bitcoin,weather]=await Promise.all([
     market(),
     json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw&include_24hr_change=true"),
-    json("https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code&timezone=Asia%2FSeoul")
+    json("https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FSeoul")
   ])
-  if(!config.runsInWidget||config.widgetFamily==="extraLarge")try{await fillEconomy(d)}catch(e){}
+  const layout=String(args.widgetParameter||"").trim().toLowerCase()
+  if(layout!=="compact")try{await fillEconomy(d)}catch(e){}
   const b=bitcoin?.bitcoin||{}, c=weather?.current||{}, code=c.weather_code
   const sky=code===0?"맑음":code<=2?"구름":code===3?"흐림":code<=48?"안개":code>=95?"뇌우":code>=71&&code<=77||code>=85?"눈":"비"
   const wx=valid(c.temperature_2m)?"서울 "+sky+" "+fmt(c.temperature_2m,0)+"°":"서울 –"
@@ -133,11 +134,11 @@ async function run(){
   const label=(stale?"⚠ 갱신 확인 · ":"")+source+(d.day?" · "+d.day.slice(5).replace("-","/")+" 마감":"")
   const mood=d.mood||{}
   const indices=[{...d.idx[0],name:"S&P 500"},{...d.idx[1],name:"나스닥"},{name:"BTC",close:b.usd,pct:b.usd_24h_change}]
-  if(config.runsInWidget||mode==="preview"){
-    const w=new ListWidget(), family=config.widgetFamily||"large"
-    const small=family==="small", big=family==="large"||family==="extraLarge"
+  if(config.runsInWidget||mode==="preview"||mode==="refresh"){
+    const w=new ListWidget()
+    const small=layout==="small"
     const link=t=>"scriptable:///run?scriptName="+encodeURIComponent(Script.name())+"&view="+t
-    w.backgroundColor=new Color("#0B0B0D")
+    if(small||layout==="compact")w.backgroundColor=new Color("#0B0B0D")
     w.setPadding(10,12,10,12)
     w.refreshAfterDate=new Date(now+900000)
     w.url=link("market")
@@ -154,55 +155,129 @@ async function run(){
       v.lineLimit=1
       v.minimumScaleFactor=.55
     }
-    let h=row(w)
-    txt(h,small?label:seoul.slice(5,10).replace("-","/")+"  "+seoul.slice(11,16)+"   "+wx,11,white,true)
-    if(!small){h.addSpacer();txt(h,label,10,stale||!d.day?yellow:gray)}
-    w.addSpacer()
-    const board=row(w)
-    for(const [i,x] of indices.entries()){
-      if(small&&i===1)continue
-      if(i)board.addSpacer()
-      const col=board.addStack()
-      col.layoutVertically()
-      txt(col,x.name,10,gray,true)
-      txt(col,(i===2?"$":"")+fmt(x.close,i===2?0:2),big?15:12,white,true)
-      txt(col,pct(x.pct),11,tone(x.pct),true)
-    }
-    if(big){
+    if(small||layout==="compact"){
+      let h=row(w)
+      txt(h,small?label:seoul.slice(5,10).replace("-","/")+"  "+seoul.slice(11,16)+"   "+wx,11,white,true)
+      if(!small){h.addSpacer();txt(h,label,10,stale||!d.day?yellow:gray)}
       w.addSpacer()
+      const board=row(w)
+      for(const [i,x] of indices.entries()){
+        if(small&&i===1)continue
+        if(i)board.addSpacer()
+        const col=board.addStack()
+        col.layoutVertically()
+        txt(col,x.name,10,gray,true)
+        txt(col,(i===2?"$":"")+fmt(x.close,i===2?0:2),12,white,true)
+        txt(col,pct(x.pct),11,tone(x.pct),true)
+      }
+      for(const x of d.stocks){
+        w.addSpacer()
+        const box=w.addStack()
+        box.layoutVertically()
+        if(!small)box.url=link(x.t)
+        const r=row(box)
+        txt(r,x.t,11,white,true);r.addSpacer()
+        if(!small){txt(r,"$"+fmt(x.close),11,white,true);r.addSpacer()}
+        txt(r,(small?"":signed(x.chg)+"   ")+pct(x.pct),11,tone(x.pct),true)
+      }
+    }else{
+      // Some tall widgets report a compact family. Default to portrait.
+      const standard=!config.runsInWidget||layout==="large"
+      const width=typeof Device==="undefined"?390:Device.screenSize().width
+      const scale=Math.min(1.09,Math.max(.86,width/390))
+      const events=d.stocks.filter(x=>x.event).length
+      const size=standard?(events>1?9.1:10):13.1*scale
+      const edge=standard?10:19*scale
+      w.setPadding(standard?8:25*scale,edge,standard?8:30*scale,edge)
+      const gradient=new LinearGradient()
+      gradient.colors=[new Color("#202023"),new Color("#0C0C0E")]
+      gradient.locations=[0,1]
+      w.backgroundGradient=gradient
+      const text=(p,s,n=1,c=white,bold=false)=>txt(p,s,size*n,c,bold)
+      const gap=()=>w.addSpacer()
+      const marker=v=>!valid(v)||v===0?"":v>0?"▲ ":"▼ "
+      const percent=v=>valid(v)?marker(v)+fmt(Math.abs(v))+"%":"–"
+      const h=row(w)
+      if(stale||!d.day)text(h,stale?"⚠ 갱신 확인":"⚠ 연결 확인",1,yellow,true)
+      else text(h,seoul.slice(11,19),1.09,white,true)
+      h.addSpacer(6)
+      const weekday="일월화수목금토"[new Date(seoul).getUTCDay()]
+      text(h,seoul.slice(5,10).replace("-",".")+" "+weekday,1,gray)
+      h.addSpacer()
+      const night=c.is_day===0
+      const icon=code===0?(night?"🌙":"☀️"):code<=2?(night?"☁️":"⛅️"):code===3?"☁️":code<=48?"🌫️":code>=95?"⛈️":sky==="눈"?"🌨️":"🌧️"
+      const temp=v=>valid(v)?fmt(v,0)+"°":"–"
+      if(valid(c.temperature_2m)){
+        text(h,icon+" "+temp(c.temperature_2m))
+        text(h," "+temp(weather?.daily?.temperature_2m_max?.[0])+"/"+temp(weather?.daily?.temperature_2m_min?.[0]),1,gray)
+      }else text(h,"서울 –",1,gray)
+      h.addSpacer(standard?8:16)
+      const reload=h.addStack()
+      reload.url=link("refresh")
+      text(reload,"↻",1.36,gray)
+      gap()
+      const board=row(w)
+      for(const [i,x] of indices.entries()){
+        if(i)board.addSpacer()
+        const col=board.addStack()
+        col.layoutVertically()
+        const r=row(col)
+        text(r,["S&P","나스닥","BTC"][i]+" ",.94,gray)
+        text(r,percent(x.pct),.95,tone(x.pct),true)
+        text(col,(i===2?"$":"")+fmt(x.close,i===2?0:2),1.11,white,true)
+      }
+      gap()
+      if(!standard)w.addSpacer(8)
       const bar=row(w)
       bar.url=link("market")
-      txt(bar,"시황  ›   "+(mood.head||"지수 및 종목 상세"),12,yellow,true)
+      text(bar,"시황  ",1,yellow,true)
+      text(bar,mood.head||"미국장 상세 보기",.99)
       bar.addSpacer()
-      txt(bar,d.direct?"종가 기준":"미국 정규장",10,gray)
-      if(family==="extraLarge"&&Array.isArray(d.econ)){
-        for(const e of d.econ.slice(0,4)){
-          const r=row(w)
-          txt(r,e.name,10);r.addSpacer()
-          txt(r,"예상 "+e.fc+"     결과 "+e.act+"     이전 "+e.prev,10,tone(e.dir))
+      text(bar,"〉",1,gray)
+      gap()
+      const econ=Array.isArray(d.econ)?d.econ:[]
+      const pair=econ.filter(e=>/미시간.*(기대|물가)/.test(e.name))
+      const shown=pair.length===2?pair:econ.slice(0,2)
+      function tableLine(label,values,dir,header){
+        const line=row(w)
+        line.url=link("market")
+        text(line,label,.96,header?gray:white)
+        line.addSpacer()
+        for(const [i,v] of values.entries()){
+          const cell=row(line)
+          cell.size=new Size((standard?46:50)*scale,0)
+          cell.addSpacer()
+          text(cell,v||"–",.96,header?gray:i===1&&dir?tone(dir):white)
         }
-        w.addSpacer(5)
       }
-    }
-    for(const x of d.stocks){
-      w.addSpacer()
-      const box=w.addStack()
-      box.layoutVertically()
-      if(!small)box.url=link(x.t)
-      const r=row(box)
-      txt(r,x.t,big?14:11,white,true);r.addSpacer()
-      if(!small){txt(r,"$"+fmt(x.close),big?14:11,white,true);r.addSpacer()}
-      txt(r,(small?"":signed(x.chg)+"   ")+pct(x.pct),big?13:11,tone(x.pct),true)
-      if(big){
-        const line=row(box)
-        txt(line,"저 "+fmt(x.low)+"   고 "+fmt(x.high),11,gray)
-        line.addSpacer();txt(line,"풋/콜 "+pc(x.pc),11,gray)
+      tableLine("경제지표",["예상","결과","이전"],0,true)
+      for(const e of shown){
+        const name=e.name.replace("1년 기대물가","1년 기대인플레").replace("5년 기대물가","장기 기대인플레")
+        tableLine(name,[e.fc,e.act,e.prev],e.dir,false)
+      }
+      if(!shown.length)text(w,"확인된 발표 자료 없음",.95,gray)
+      for(const x of d.stocks){
+        gap()
+        if(!standard)w.addSpacer(5)
+        const box=w.addStack()
+        box.layoutVertically()
+        box.url=link(x.t)
+        const r=row(box)
+        text(r,x.t+"   $"+fmt(x.close),1.02,white,true)
+        r.addSpacer()
+        const delta=valid(x.chg)?marker(x.chg)+fmt(Math.abs(x.chg)):"–"
+        const rate=valid(x.pct)?fmt(Math.abs(x.pct))+"%":"–"
+        text(r,delta+" ("+rate+")",1.01,tone(x.pct),true)
+        text(box,"저 "+fmt(x.low)+" · 고 "+fmt(x.high)+" · 풋/콜 "+pc(x.pc),.98,gray)
         if(x.event){
-          const band=row(box)
-          band.backgroundColor=new Color("#3A2E00")
-          txt(band,"  "+x.event,10,yellow,true);band.addSpacer()
+          const container=row(box)
+          const band=row(container)
+          band.backgroundColor=new Color("#403100")
+          band.cornerRadius=4
+          text(band,"  📅 "+x.event+"  ",.96,yellow,true)
+          container.addSpacer()
         }
-        if(x.short)txt(box,"▸ "+x.short,11)
+        text(box,"📌 "+(x.short||"상세 시세 보기"),.98,"#D1D1D6")
       }
     }
     if(config.runsInWidget)Script.setWidget(w)
