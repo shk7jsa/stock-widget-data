@@ -10,6 +10,14 @@ let layout='',buttons,links,labels,rendered,requests=0
 class Stack{
   addStack(){const child=new Stack();child.parent=this;return child}
   setPadding(){}
+  addDate(date){
+    // Scriptable timer style displays m:ss or h:mm:ss since the reference date.
+    return {applyTimerStyle(){
+      const elapsed=Math.floor((Date.now()-date.getTime())/1000)
+      const h=Math.floor(elapsed/3600),m=Math.floor(elapsed/60)%60
+      labels.push((h?h+":"+String(m).padStart(2,"0"):String(m))+":"+String(elapsed%60).padStart(2,"0"))
+    }}
+  }
   addText(text){labels.push(text);return {}}
   addButton(title,{id}){
     assert.equal(title,id==="refresh"?"↻":id==="home"?"‹":"›")
@@ -96,5 +104,14 @@ async function tap(id){
   await tap("market")
   await tap("home")
   await tap("refresh")
+  const realNow=Date.now
+  try{
+    for(const time of ["23:59:59","00:00:00","00:09:59","00:10:00","00:28:06","00:59:59","01:00:00","09:59:59","10:00:00"]){
+      Date.now=()=>Date.parse("2026-12-20T"+time+"+09:00")
+      await render()
+      assert(labels.join("").startsWith(time),labels.slice(0,3).join(""))
+    }
+  }finally{Date.now=realNow}
+  console.log("Passed: Seoul clock at midnight, 00:10, 00:28:06, 01:00 and 10:00")
   console.log("Passed: six pages, article links, back, refresh")
 })()

@@ -141,7 +141,9 @@ const morning=weekdayKST>=2&&weekdayKST<=6&&minutes>=300&&minutes<420
 function nextRefresh(){
   const interval=morning?5:15
   const next=midnight+(Math.floor(minutes/interval)+1)*interval*60000
-  return new Date(Math.min(midnight+86400000,next)+2000)
+  // The timer gains a digit at 00:10, 01:00 and 10:00 KST.
+  const boundary=[10,60,600,1440].find(m=>m>minutes)
+  return new Date(Math.min(midnight+boundary*60000,next)+2000)
 }
 // Header prices never replace the close used by the morning report.
 async function liveIndex(symbol){
@@ -347,10 +349,13 @@ async function run(){
         return
       }
       const h=row(w)
-      // A system timer counts from Seoul midnight without polling JavaScript.
+      // WidgetDate omits leading zeros and the entire hour before 01:00.
       if(typeof h.addDate==="function"){
         const clockBox=row(h)
         clockBox.size=new Size(70*scale,0)
+        clockBox.spacing=0
+        const prefix=minutes<10?"00:0":minutes<60?"00:":minutes<600?"0":""
+        if(prefix)text(clockBox,prefix,1.09,white,true)
         const clock=clockBox.addDate(new Date(midnight))
         clock.applyTimerStyle()
         clock.font=Font.boldSystemFont(size*1.09)
