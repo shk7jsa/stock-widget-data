@@ -71,17 +71,17 @@
   },
   "econ": [
     {
-      "name": "미시간 1년 기대인플레",
-      "fc": "–",
-      "act": "3.5%",
-      "prev": "3.7%",
-      "dir": 0
+      "name": "미시간 소비심리",
+      "act": "56.4",
+      "fc": "55.7",
+      "prev": "51.5",
+      "dir": 1
     },
     {
-      "name": "미시간 장기 기대인플레",
-      "fc": "–",
-      "act": "3.2%",
-      "prev": "3.3%",
+      "name": "미시간 1년 기대물가",
+      "act": "3.5%",
+      "fc": "3.5%",
+      "prev": "3.7%",
       "dir": 0
     }
   ],
@@ -207,5 +207,5 @@
       "url": "https://finance.yahoo.com/markets/stocks/article/spacex-goes-for-first-ever-starship-double-rocket-catch-this-weekend-170542585.html"
     }
   ],
-  "notice": "12/18 최초 보고서 · 시황, 일정, 경제지표와 뉴스는 같은 날짜의 기존 위젯 자료입니다."
+  "notice": "12/18 최초 보고서 · 시황, 일정과 뉴스는 같은 날짜의 기존 위젯 자료입니다."
 }
