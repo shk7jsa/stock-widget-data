@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19",
+"updated": "2026-12-19b",
 "events": [
 {
 "d": "2026-12-14",
@@ -121,6 +121,14 @@
 "p": "0.2%"
 }
 ]
+},
+{
+"d": "2026-12-23",
+"t": "08:30",
+"k": "econ",
+"n": "신규 실업수당 청구건수",
+"s": "크리스마스 연휴로 수요일 발표",
+"imp": 2
 },
 {
 "d": "2026-12-23",
@@ -461,7 +469,7 @@
 "n": "신규 실업수당 청구건수",
 "s": "매주 목요일 · 공휴일 주에는 바뀔 수 있어요",
 "imp": 2,
-"from": "2026-12-17",
+"from": "2026-12-31",
 "to": "2027-03-31"
 },
 "tbd": [
@@ -550,6 +558,14 @@
 [
 "3분기 GDP 잠정치 4.3% · 10월 근원 PCE 3.3%",
 "https://www.bydfi.com/market-intelligence/article/us-october-2026-pce-inflation-results-q3-gdp-revision-fed-rate-outlook-1/1936"
+],
+[
+"노동부 실업수당 청구 발표 일정 (12/23 수요일)",
+"https://oui.doleta.gov/unemploy/claims_arch.asp"
+],
+[
+"BEA 발표 일정 (11월 PCE · 3분기 GDP 확정치 12/23)",
+"https://www.bea.gov/news/schedule"
 ]
 ]
 }
