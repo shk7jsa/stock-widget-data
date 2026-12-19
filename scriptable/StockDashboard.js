@@ -112,15 +112,28 @@ async function market(){
   }
   return {d:d||{day:"",idx:[{},{}],stocks:tickers.map(t=>({t}))},source:d?source:"시세 연결 실패"}
 }
+// Button actions run separately from the normal WidgetKit render.
+const pages=["home","market","econ",...tickers]
+const action=args.widgetAction?.id
+const inWidget=!!action||config.runsInWidget
+const statePath=path+"."+encodeURIComponent(Script.name())+".view"
+function readState(file){
+  try{return JSON.parse(fm.readString(file))}catch(e){return null}
+}
+const previous=readState(statePath)
+let page=pages.includes(previous?.page)&&now-previous.at<30*60000?previous.page:"home"
+if(pages.includes(action))page=action
+if(inWidget&&action)fm.writeString(statePath,JSON.stringify({page,at:now}))
+const quick=inWidget&&action!=="refresh"&&(!!action||now-previous?.at<15000)
 let mode=args.queryParameters?.view||(args.shortcutParameter==="refresh"?"background":"")
-if(!config.runsInWidget&&!mode){
+if(!inWidget&&!mode){
   const a=new Alert()
   a.title="주식 대시보드"
   for(const s of ["대형 위젯 미리보기","시세 및 상세 보기","지금 새로고침"])a.addAction(s)
   a.addCancelAction("닫기")
   mode=["preview","market","refresh"][await a.presentSheet()]||"exit"
 }
-const manual=mode==="refresh"||mode==="background"
+const manual=action==="refresh"||mode==="refresh"||mode==="background"
 const midnight=Date.parse(seoul.slice(0,10)+"T00:00:00+09:00")
 const minutes=Math.floor((now-midnight)/60000)
 const weekdayKST=new Date(seoul).getUTCDay()
@@ -146,16 +159,21 @@ async function current(key,url,validData){
 }
 async function run(){
 
-  const [{d,source},btcResult,wxResult]=await Promise.all([
+  const cached=quick&&readState(path)
+  const local=usable(cached)
+  const [{d,source},btcResult,wxResult]=local?
+    [{d:cached,source:"저장본"},readState(path+".btc")||{},readState(path+".weather")||{}]:
+    await Promise.all([
     market(),
     current("btc","https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw&include_24hr_change=true",x=>valid(x?.bitcoin?.usd)),
     current("weather","https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FSeoul",x=>valid(x?.current?.temperature_2m))
   ])
   const layout=String(args.widgetParameter||"").trim().toLowerCase()
-  if(layout!=="compact")try{await fillEconomy(d)}catch(e){}
+  if(!local&&layout!=="compact")try{await fillEconomy(d)}catch(e){}
   const bitcoin=btcResult.data,weather=wxResult.data
-  if(d.day)try{fm.writeString(path,JSON.stringify(d))}catch(e){}
-  if(mode==="background")return
+  if(!local&&d.day)try{fm.writeString(path,JSON.stringify(d))}catch(e){}
+  if(action==="refresh")fm.writeString(statePath,JSON.stringify({page,at:Date.now()}))
+  if(mode==="background"||action==="refresh")return
   const b=bitcoin?.bitcoin||{}, c=weather?.current||{}, code=c.weather_code
   const sky=code===0?"맑음":code<=2?"구름":code===3?"흐림":code<=48?"안개":code>=95?"뇌우":code>=71&&code<=77||code>=85?"눈":"비"
   const wx=valid(c.temperature_2m)?"서울 "+sky+" "+fmt(c.temperature_2m,0)+"°":"서울 –"
@@ -170,7 +188,8 @@ async function run(){
     if(small||layout==="compact")w.backgroundColor=new Color("#0B0B0D")
     w.setPadding(10,12,10,12)
     w.refreshAfterDate=nextRefresh()
-    w.url=link("market")
+    const interactive=config.runsInWidget&&!small&&layout!=="compact"&&typeof w.addButton==="function"
+    if(!interactive)w.url=link("market")
     function row(parent){
       const r=parent.addStack()
       r.layoutHorizontally()
@@ -211,7 +230,7 @@ async function run(){
       }
     }else{
       // Some tall widgets report a compact family. Default to portrait.
-      const standard=!config.runsInWidget||layout==="large"
+      const standard=!config.runsInWidget||layout==="large"||(interactive&&config.widgetFamily==="large"&&layout!=="tall")
       const width=typeof Device==="undefined"?390:Device.screenSize().width
       const scale=Math.min(1.09,Math.max(.86,width/390))
       const events=d.stocks.filter(x=>x.event).length
@@ -226,6 +245,75 @@ async function run(){
       const gap=()=>w.addSpacer()
       const marker=v=>!valid(v)||v===0?"":v>0?"▲ ":"▼ "
       const percent=v=>valid(v)?marker(v)+fmt(Math.abs(v))+"%":"–"
+      if(interactive&&page!=="home"){
+        const top=row(w)
+        top.addButton("‹ 뒤로",{id:"home"})
+        top.addSpacer(8)
+        text(top,page==="market"?"시장 시황":page==="econ"?"경제지표":page,1.16,white,true)
+        top.addSpacer()
+        text(top,d.day?d.day.slice(5).replace("-","/")+" 마감":"날짜 미확인",.92,gray)
+        function paragraph(parent,value,factor=1,color=white){
+          const v=parent.addText(String(value))
+          v.font=Font.systemFont(size*factor)
+          v.textColor=new Color(color)
+          v.minimumScaleFactor=.7
+        }
+        w.addSpacer(standard?6:14)
+        if(page==="market"){
+          const parts=[["개요 · "+(mood.head||"미국장"),mood.sum,yellow],["▲ 상승 요인",mood.up,tone(1)],["▼ 하락 요인",mood.down,tone(-1)]]
+          for(const [title,body,color] of parts){
+            const section=w.addStack()
+            section.layoutVertically()
+            text(section,title,1,color,true)
+            section.addSpacer(3)
+            paragraph(section,body||"확인된 내용이 없습니다.",standard ? .93 : .99,body?white:gray)
+            gap()
+          }
+        }else if(page==="econ"){
+          const items=Array.isArray(d.econ)?d.econ.slice(0,4):[]
+          if(!items.length)paragraph(w,"확인된 발표 자료가 없습니다.")
+          for(const e of items){
+            const section=w.addStack()
+            section.layoutVertically()
+            text(section,e.name,1.1,white,true)
+            section.addSpacer(4)
+            const r=row(section)
+            text(r,"예상 "+e.fc,1,gray)
+            r.addSpacer()
+            text(r,"결과 "+e.act,1.07,e.dir?tone(e.dir):white,true)
+            r.addSpacer()
+            text(r,"이전 "+e.prev,1,gray)
+            gap()
+          }
+          text(w,"빨강은 예상 상회 · 파랑은 예상 하회 · – 미확인",.86,gray)
+          gap()
+        }else{
+          const x=d.stocks.find(s=>s.t===page)
+          const headline=row(w)
+          text(headline,"$"+fmt(x.close),1.85,white,true)
+          headline.addSpacer()
+          text(headline,marker(x.chg)+(valid(x.chg)?fmt(Math.abs(x.chg)):"–")+" ("+(valid(x.pct)?fmt(Math.abs(x.pct))+"%":"–")+")",1.1,tone(x.pct),true)
+          w.addSpacer(4)
+          text(w,"저 "+fmt(x.low)+" · 고 "+fmt(x.high)+" · 풋/콜 "+pc(x.pc),.94,gray)
+          if(x.event)text(w,"📅 "+x.event,.96,yellow,true)
+          w.addSpacer(5)
+          const articles=(Array.isArray(d.news)?d.news:[]).filter(n=>n.t===page).slice(0,5)
+          const dense=articles.reduce((n,a)=>n+String(a.title).length,0)>170
+          paragraph(w,"📌 "+(x.why||x.short||"마감 사유 미수신"),dense ? .84 : .94)
+          gap()
+          if(!articles.length)text(w,"관련 뉴스 미수신",1,gray)
+          for(const n of articles){
+            const item=w.addStack()
+            item.layoutVertically()
+            if(/^https:\/\//i.test(n.url))item.url=n.url
+            paragraph(item,n.title,dense ? .78 : .94)
+            text(item," └ "+(n.src||"출처")+(item.url?" ↗":""),.86,gray)
+            gap()
+          }
+        }
+        Script.setWidget(w)
+        return
+      }
       const h=row(w)
       // A system timer counts from Seoul midnight without polling JavaScript.
       if(typeof h.addDate==="function"){
@@ -251,9 +339,12 @@ async function run(){
       }else text(h,"서울 –",1,gray)
       h.addSpacer(standard?3:6)
       const reload=h.addStack()
-      reload.url=link("refresh")
-      reload.setPadding(3,6,3,6)
-      text(reload,"↻",1.36,gray)
+      if(interactive)reload.addButton("↻",{id:"refresh"})
+      else{
+        reload.url=link("refresh")
+        reload.setPadding(3,6,3,6)
+        text(reload,"↻",1.36,gray)
+      }
       gap()
       const board=row(w)
       for(const [i,x] of indices.entries()){
@@ -266,11 +357,13 @@ async function run(){
         text(col,(i===2?"$":"")+fmt(x.close,i===2?0:2),1.11,white,true)
       }
       gap()
-      if(!standard)w.addSpacer(8)
+      if(!standard&&!interactive)w.addSpacer(8)
       const bar=row(w)
-      bar.url=link("market")
+      if(!interactive)bar.url=link("market")
       const pending=weekdayKST>=2&&weekdayKST<=6&&minutes>=420&&minutes<960&&d.day!==new Date(midnight-1+9*3600000).toISOString().slice(0,10)
-      text(bar,stale||!d.day||pending||d.direct?"⚠ "+(d.day?d.day.slice(5).replace("-","/")+" 마감  ":"연결 확인  "):"시황  ",1,yellow,true)
+      if(interactive)bar.addButton("시황",{id:"market"})
+      if(!interactive||stale||!d.day||pending||d.direct)text(bar,stale||!d.day||pending||d.direct?"⚠ "+(d.day?d.day.slice(5).replace("-","/")+" 마감  ":"연결 확인  "):"시황  ",1,yellow,true)
+      if(interactive)bar.addSpacer(6)
       text(bar,mood.head||"미국장 상세 보기",.99)
       bar.addSpacer()
       text(bar,"〉",1,gray)
@@ -280,8 +373,9 @@ async function run(){
       const shown=pair.length===2?pair:econ.slice(0,2)
       function tableLine(label,values,dir,header){
         const line=row(w)
-        line.url=link("market")
-        text(line,label,.96,header?gray:white)
+        if(!interactive)line.url=link("market")
+        if(interactive&&header)line.addButton(label,{id:"econ"})
+        else text(line,label,.96,header?gray:white)
         line.addSpacer()
         for(const [i,v] of values.entries()){
           const cell=row(line)
@@ -298,12 +392,13 @@ async function run(){
       if(!shown.length)text(w,"확인된 발표 자료 없음",.95,gray)
       for(const x of d.stocks){
         gap()
-        if(!standard)w.addSpacer(5)
+        if(!standard&&!interactive)w.addSpacer(5)
         const box=w.addStack()
         box.layoutVertically()
-        box.url=link(x.t)
+        if(!interactive)box.url=link(x.t)
         const r=row(box)
-        text(r,x.t+"   $"+fmt(x.close),1.02,white,true)
+        if(interactive)r.addButton(x.t,{id:x.t})
+        text(r,(interactive?"":x.t)+"   $"+fmt(x.close),1.02,white,true)
         r.addSpacer()
         const delta=valid(x.chg)?marker(x.chg)+fmt(Math.abs(x.chg)):"–"
         const rate=valid(x.pct)?fmt(Math.abs(x.pct))+"%":"–"
@@ -320,7 +415,7 @@ async function run(){
         text(box,"📌 "+(x.short||"상세 시세 보기"),.98,"#D1D1D6")
       }
     }
-    if(manual){
+    if(manual&&!config.runsInWidget){
       const status=[source+(d.day?" "+d.day.slice(5):""),btcResult.stored?(bitcoin?"BTC 저장본":"BTC 실패"):"BTC 조회",wxResult.stored?(weather?"날씨 저장본":"날씨 실패"):"날씨 조회"]
       w.addSpacer(3)
       txt(w,seoul.slice(11,16)+" · "+status.join(" · "),9,gray)
@@ -359,5 +454,6 @@ async function run(){
   await web.loadHTML(html)
   await web.present()
 }
-if(mode!=="exit")await run()
+// Scriptable performs a normal render after each button action.
+if(mode!=="exit"&&(!action||action==="refresh"))await run()
 Script.complete()
