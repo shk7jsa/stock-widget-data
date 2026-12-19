@@ -11,7 +11,9 @@ on:
         description: Test without publishing
         default: false
   schedule:
-    - cron: '36 21 * * 1-5'
+    # 05:07/05:29 KST during DST, 06:07/06:29 KST year-round.
+    # The session gate skips pre-close runs and already complete sessions.
+    - cron: '7,29 20,21 * * 1-5'
 permissions:
   contents: write
 concurrency: stock-dashboard
@@ -26,11 +28,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Select task after the New York close
+        id: session
+        env:
+          ECONOMY_ONLY: ${{ inputs.economy_only }}
+        run: python scripts/session.py
       - name: Refresh economic data
-        if: inputs.economy_only == true
+        if: steps.session.outputs.task == 'economy'
         run: python scripts/refresh_economy.py
       - name: Start local Korean summarizer
-        if: inputs.economy_only != true
+        if: steps.session.outputs.task == 'build'
         continue-on-error: true
         timeout-minutes: 5
         run: |
@@ -42,7 +49,7 @@ jobs:
           docker exec local-ai ollama pull qwen3:4b > /dev/null 2>&1
           docker exec local-ai ollama list
       - run: python -u scripts/build_data.py
-        if: inputs.economy_only != true
+        if: steps.session.outputs.task == 'build'
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
       - name: Check generated report
@@ -55,7 +62,7 @@ jobs:
           print("Summary:",d["mood"]["sum"][:130])
           PYTHON
       - name: Publish dashboard only
-        if: inputs.preview != true
+        if: inputs.preview != true && steps.session.outputs.task != 'skip'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

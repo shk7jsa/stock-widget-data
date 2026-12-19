@@ -172,7 +172,10 @@ if __name__ == "__main__":
         if not day:
             raise SystemExit("No consistent session date. Existing report retained.")
         print("Session",day,"Symbols",[t for t,(d,v) in quotes.items() if d==day])
-        if old.get("day","")>day or (old.get("day")==day and old.get("mood",{}).get("sum") and os.getenv("GITHUB_EVENT_NAME")=="schedule"):
+        if old.get("day","")>day:
+            raise SystemExit(0)
+        if os.getenv("GITHUB_EVENT_NAME")=="schedule" and day!=str(now.date()):
+            print("::warning::No new session yet or market closed. Retaining previous report.")
             raise SystemExit(0)
         end = str(dt.date.fromisoformat(day)+dt.timedelta(days=14))
         prices = {k:v if d==day else {} for k,(d,v) in quotes.items()}
@@ -255,7 +258,15 @@ if __name__ == "__main__":
         notices.append("일부 풋/콜 미제공")
     report=dict(day=day,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),idx=idx,stocks=stocks,
                 mood=mood,econ=econ,news=news,notice=" · ".join(notices))
-    if old.get("day")==day and old.get("mood",{}).get("sum") and not result:
+    if old.get("day")==day:
+        if len(news)<len(old.get("news",[])):
+            report["news"]=old["news"]
+        for s in stocks:
+            prior=previous.get(s["t"],{})
+            for field in ("close","low","high","pct","chg","short","why"):
+                if s.get(field) in (None,""):
+                    s[field]=prior.get(field)
+    if old.get("day")==day and any(x.get("why") for x in old.get("stocks",[])) and not result:
         print("::warning::AI analysis unavailable. Retaining previous report.")
         raise SystemExit(0)
     target.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
