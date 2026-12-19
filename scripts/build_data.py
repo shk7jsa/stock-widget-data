@@ -205,7 +205,8 @@ if __name__ == "__main__":
         def val(x):
             return "–" if x is None else str(x)+(e.get("unit") or "")
         econ.append(dict(name=e["event"],act=val(a),fc=val(b),prev=val(e.get("prev")),dir=0 if b is None else int(a>b)-int(a<b)))
-    econ=econ[:4]
+    from economy import economic_rows
+    econ=economic_rows(day,fetch) or econ[:4]
     print("Collected news:", {t:sum(x["t"]==t for x in news) for t in tickers})
     result=analyze()
     def string(x,n):
