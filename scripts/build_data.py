@@ -154,15 +154,21 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(6) as pool:
         symbols = ["^GSPC","^IXIC"]+tickers
         quotes = dict(zip(symbols,pool.map(chart,symbols)))
-        day = quotes["^GSPC"][0]
-        if not day or day!=quotes["^IXIC"][0] or (now.hour>=16 and now.weekday()<5 and day<str(now.date()) and not target.exists()):
-            raise SystemExit("Missing matching index closes. Existing dashboard retained.")
         old = json.loads(target.read_text()) if target.exists() else {}
+        dates = [d for d, values in quotes.values() if d and d<=str(now.date()) and (now.hour>=16 or d<str(now.date()))]
+        day = max((d for d in dates if dates.count(d)>=2),default=None)
+        if not day:
+            raise SystemExit("No consistent session date. Existing report retained.")
+        print("Session",day,"Symbols",[t for t,(d,v) in quotes.items() if d==day])
         if old.get("day","")>day or (old.get("day")==day and old.get("mood",{}).get("sum") and os.getenv("GITHUB_EVENT_NAME")=="schedule"):
             raise SystemExit(0)
         end = str(dt.date.fromisoformat(day)+dt.timedelta(days=14))
         prices = {k:v if d==day else {} for k,(d,v) in quotes.items()}
-        idx = [dict(name=n,close=prices[t]["close"],pct=prices[t]["pct"]) for n,t in zip(["S&P500","나스닥"],symbols)]
+        idx = [dict(name=n,close=prices[t].get("close"),pct=prices[t].get("pct")) for n,t in zip(["S&P500","나스닥"],symbols)]
+        if old.get("day")==day:
+            for i,x in enumerate(idx):
+                if x["close"] is None:
+                    idx[i]=old["idx"][i]
         channels = ["ehdwl","hana_us_stock","insidertracking","d_ticker"]
         posts = [p for group in pool.map(telegram,channels) for p in group]
         packs = list(pool.map(collect,tickers))
@@ -212,6 +218,8 @@ if __name__ == "__main__":
                 if not s["event"] and event[:5] in [(dt.date.fromisoformat(day)+dt.timedelta(days=i)).strftime("%m/%d") for i in range(15)]:
                     s["event"]=event
     notices=[]
+    if any(x["close"] is None for x in idx):
+        notices.append("일부 지수는 기기에서 조회")
     if not result:
         notices.append("AI 분석 없음 · OpenAI 설정 또는 응답 확인")
     if len(news)<20:

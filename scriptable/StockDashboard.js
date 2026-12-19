@@ -45,7 +45,7 @@ async function quote(t){
 }
 function usable(d){
   return d&&/^\d{4}-\d\d-\d\d$/.test(d.day)&&d.day<=today.day&&Date.parse(d.at)<=now+60000&&
-    Array.isArray(d.idx)&&d.idx.length===2&&d.idx.every(x=>x&&valid(x.close))&&
+    Array.isArray(d.idx)&&d.idx.length===2&&d.idx.every(x=>x&&(x.close===null||valid(x.close)))&&
     Array.isArray(d.stocks)&&tickers.every((t,i)=>d.stocks[i]&&d.stocks[i].t===t)
 }
 async function market(){
@@ -56,6 +56,16 @@ async function market(){
   if(!usable(feed)) feed=null
 
   const day=rows.filter(Boolean).map(r=>r.day).sort().pop()
+  if(feed){
+    const fill=(x,i)=>{
+      const fresh=rows[i]
+      const cached=old?.day===feed.day?(i<2?old.idx[i]:old.stocks[i-2]):null
+      const q=fresh?.day===feed.day?fresh:cached
+      if(!valid(x.close)&&valid(q?.close))Object.assign(x,{close:q.close,pct:q.pct,low:q.low,high:q.high,chg:q.chg})
+    }
+    feed.idx.forEach(fill)
+    feed.stocks.forEach((s,i)=>fill(s,i+2))
+  }
   let d=feed, source="마감 보고서"
   if(old&&(!d||old.day>d.day||old.day===d.day&&!old.direct&&old.at>d.at)){d=old;source="저장본"}
   if(day&&(!d||day>d.day||day===d.day&&d.direct)){
