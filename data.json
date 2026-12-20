@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-20b",
  "events": [
   {
    "d": "2026-12-14",
@@ -50,6 +50,59 @@
    "imp": 2
   },
   {
+   "d": "2026-12-21",
+   "t": "08:30",
+   "k": "econ",
+   "n": "시카고 연은 전국활동지수",
+   "s": "11월분",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-0.06"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-21",
+   "t": "11:00",
+   "k": "econ",
+   "n": "뉴욕 연은 노동시장 기대 설문",
+   "s": "소비자기대조사 노동시장 부문",
+   "imp": 1
+  },
+  {
+   "d": "2026-12-22",
+   "t": "08:15",
+   "k": "econ",
+   "n": "ADP 주간 민간고용 변화",
+   "s": "12월 5일 종료 4주간 주당 평균",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "1.25K"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "t": "08:30",
+   "k": "econ",
+   "n": "필라델피아 연은 비제조업지수",
+   "s": "12월분 · 기업 자체 활동",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "14.3"
+    }
+   ]
+  },
+  {
    "d": "2026-12-22",
    "t": "10:00",
    "k": "econ",
@@ -59,17 +112,50 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "101.6",
      "p": "103.3"
     }
-   ]
+   ],
+   "note": "Forex Factory 예상 101.6, MarketWatch 102"
+  },
+  {
+   "d": "2026-12-22",
+   "t": "10:00",
+   "k": "econ",
+   "n": "리치먼드 연은 제조업지수",
+   "s": "12월분 · 종합지수",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "4",
+     "p": "3"
+    }
+   ],
+   "note": "연은 발표 시간대는 동부 10시~10시 10분"
+  },
+  {
+   "d": "2026-12-22",
+   "t": "10:00",
+   "k": "econ",
+   "n": "리치먼드 연은 비제조업지수",
+   "s": "12월분 · 매출지수",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-7"
+    }
+   ],
+   "note": "연은 발표 시간대는 동부 10시~10시 10분"
   },
   {
    "d": "2026-12-23",
    "t": "08:30",
    "k": "econ",
    "n": "GDP 확정치",
-   "s": "3분기 · 연율",
+   "s": "3분기 · 실질 전분기 대비 연율",
    "imp": 3,
    "rows": [
     {
@@ -77,7 +163,61 @@
      "f": "4.3%",
      "p": "4.3%"
     }
-   ]
+   ],
+   "note": "이전은 같은 분기 2차 추정치, 2분기 성장률은 2.2%"
+  },
+  {
+   "d": "2026-12-23",
+   "t": "08:30",
+   "k": "econ",
+   "n": "GDP 물가지수 확정치",
+   "s": "3분기 · 연쇄가격지수 전분기 대비 연율",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "1.9%",
+     "p": "1.9%"
+    }
+   ],
+   "note": "같은 분기 2차 추정치와 비교"
+  },
+  {
+   "d": "2026-12-23",
+   "t": "08:30",
+   "k": "econ",
+   "n": "실질 개인소비지출 확정치",
+   "s": "3분기 · 전분기 대비 연율",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "4.2%"
+    }
+   ],
+   "note": "같은 분기 2차 추정치와 비교"
+  },
+  {
+   "d": "2026-12-23",
+   "t": "08:30",
+   "k": "econ",
+   "n": "분기 PCE 물가 확정치",
+   "s": "3분기 · 전분기 대비 연율",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "헤드라인",
+     "f": "",
+     "p": "2.1%"
+    },
+    {
+     "label": "근원",
+     "f": "",
+     "p": "2.5%"
+    }
+   ],
+   "note": "같은 분기 2차 추정치와 비교"
   },
   {
    "d": "2026-12-23",
@@ -88,6 +228,16 @@
    "imp": 3,
    "rows": [
     {
+     "label": "헤드라인 m/m",
+     "f": "0.0%",
+     "p": "0.3%"
+    },
+    {
+     "label": "헤드라인 y/y",
+     "f": "3.7%",
+     "p": "3.8%"
+    },
+    {
      "label": "근원 m/m",
      "f": "0.2%",
      "p": "0.3%"
@@ -97,25 +247,21 @@
      "f": "3.3%",
      "p": "3.3%"
     }
-   ]
+   ],
+   "note": "MarketWatch 예상 · 전체 전월비 0.0%, 전년비 3.7% · 근원 전월비 0.2%, 전년비 3.3%"
   },
   {
    "d": "2026-12-23",
    "t": "08:30",
    "k": "econ",
-   "n": "개인소득 · 개인지출",
-   "s": "11월분",
+   "n": "개인소득",
+   "s": "11월분 · 전월비",
    "imp": 2,
    "rows": [
     {
-     "label": "소득 m/m",
+     "label": "",
      "f": "0.3%",
-     "p": ""
-    },
-    {
-     "label": "지출 m/m",
-     "f": "0.3%",
-     "p": ""
+     "p": "0.7%"
     }
    ]
   },
@@ -123,14 +269,35 @@
    "d": "2026-12-23",
    "t": "08:30",
    "k": "econ",
-   "n": "내구재 주문",
-   "s": "11월분",
+   "n": "개인소비지출",
+   "s": "11월분 · 명목 전월비",
    "imp": 2,
    "rows": [
     {
      "label": "",
+     "f": "0.3%",
+     "p": "0.3%"
+    }
+   ],
+   "note": "Forex Factory·Trading Economics 예상 0.3%, MarketWatch 0.4%"
+  },
+  {
+   "d": "2026-12-23",
+   "t": "08:30",
+   "k": "econ",
+   "n": "내구재 주문",
+   "s": "11월분 · 속보치",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "전체 m/m",
      "f": "-0.5%",
      "p": "0.2%"
+    },
+    {
+     "label": "운송 제외 m/m",
+     "f": "0.4%",
+     "p": "0.5%"
     }
    ]
   },
@@ -139,15 +306,56 @@
    "t": "08:30",
    "k": "econ",
    "n": "신규 실업수당 청구건수",
-   "s": "크리스마스 연휴로 수요일 발표",
-   "imp": 2
+   "s": "12월 19일 종료 주간",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "날짜 잠정",
+     "f": "190K",
+     "p": "181K"
+    }
+   ],
+   "est": 1,
+   "note": "연방정부 24일 휴무로 기존 23일 일정을 잠정 유지. FRED와 뉴욕 연은은 24일, Investing.com은 양일 표기. 노동부 최종 공지 재확인 필요. Forex Factory·Trading Economics 예상 19만 건, MarketWatch 18.7만 건."
+  },
+  {
+   "d": "2026-12-23",
+   "t": "08:30",
+   "k": "econ",
+   "n": "계속 실업수당 청구건수",
+   "s": "12월 12일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "날짜 잠정",
+     "f": "",
+     "p": "1,683K"
+    }
+   ],
+   "est": 1,
+   "note": "연방정부 24일 휴무로 기존 23일 일정을 잠정 유지. FRED와 뉴욕 연은은 24일, Investing.com은 양일 표기. 노동부 최종 공지 재확인 필요."
+  },
+  {
+   "d": "2026-12-23",
+   "t": "08:30",
+   "k": "econ",
+   "n": "시카고 연은 금융여건지수",
+   "s": "12월 18일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-0.433"
+    }
+   ]
   },
   {
    "d": "2026-12-23",
    "t": "10:00",
    "k": "econ",
    "n": "신규주택판매",
-   "s": "11월분",
+   "s": "11월분 · 계절조정 연율",
    "imp": 2,
    "rows": [
     {
@@ -155,14 +363,38 @@
      "f": "649K",
      "p": "701K"
     }
+   ],
+   "note": "MarketWatch 예상 64.9만 호, Forex Factory 65.5만 호, Trading Economics 66만 호"
+  },
+  {
+   "d": "2026-12-24",
+   "t": "10:00",
+   "k": "econ",
+   "n": "뉴욕 연은 다변량 근원 추세 인플레이션",
+   "s": "11월분",
+   "imp": 1
+  },
+  {
+   "d": "2026-12-24",
+   "t": "11:00",
+   "k": "econ",
+   "n": "주간 경제지수",
+   "s": "12월 19일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "2.60"
+    }
    ]
   },
   {
    "d": "2026-12-24",
-   "t": "",
+   "t": "13:00",
    "k": "mkt",
    "n": "미국 증시 조기 폐장",
-   "s": "오후 1시(동부) 마감",
+   "s": "크리스마스 이브 · 뉴욕 증시 정규장",
    "imp": 1
   },
   {
@@ -174,12 +406,187 @@
    "imp": 1
   },
   {
+   "d": "2026-12-28",
+   "t": "08:30",
+   "k": "econ",
+   "n": "상품 무역수지 속보치",
+   "s": "11월분 · 인구조사국 기준, 달러",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-149.7B"
+    }
+   ],
+   "note": "10월 속보 -149.5B에서 본보고서 상품수지 -149.676B로 수정"
+  },
+  {
+   "d": "2026-12-28",
+   "t": "08:30",
+   "k": "econ",
+   "n": "도매재고 속보치",
+   "s": "11월분 · 전월비",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "1.0%"
+    }
+   ],
+   "note": "10월 속보 0.9%에서 1.0%로 수정"
+  },
+  {
+   "d": "2026-12-28",
+   "t": "08:30",
+   "k": "econ",
+   "n": "소매재고 속보치",
+   "s": "11월분 · 전월비",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "0.8%"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-28",
+   "t": "10:30",
+   "k": "econ",
+   "n": "댈러스 연은 제조업지수",
+   "s": "12월분 · 일반 기업활동",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "6.8"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-29",
+   "t": "09:00",
+   "k": "econ",
+   "n": "FHFA 주택가격지수",
+   "s": "10월분 · 전월비",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "0.0%"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-29",
+   "t": "09:00",
+   "k": "econ",
+   "n": "S&P 케이스실러 20개 도시 주택가격지수",
+   "s": "10월분 · 전년비, 계절조정 전",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "2.6%"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-29",
+   "t": "10:30",
+   "k": "econ",
+   "n": "댈러스 연은 서비스업지수",
+   "s": "12월분 · 일반 기업활동",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-2.1"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "t": "09:45",
+   "k": "econ",
+   "n": "시카고 PMI",
+   "s": "12월분",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "57.4"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "t": "10:00",
+   "k": "econ",
+   "n": "대도시권 고용·실업 통계",
+   "s": "11월분 · 미국 노동통계국",
+   "imp": 1
+  },
+  {
    "d": "2026-12-30",
    "t": "14:00",
    "k": "fed",
    "n": "FOMC 의사록",
-   "s": "12월 회의분 (예정)",
+   "s": "12월 8~9일 회의",
    "imp": 2
+  },
+  {
+   "d": "2026-12-31",
+   "t": "08:30",
+   "k": "econ",
+   "n": "신규 실업수당 청구건수",
+   "s": "12월 26일 종료 주간",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "d": "2026-12-31",
+   "t": "08:30",
+   "k": "econ",
+   "n": "계속 실업수당 청구건수",
+   "s": "12월 19일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "d": "2026-12-31",
+   "t": "11:00",
+   "k": "econ",
+   "n": "주간 경제지수",
+   "s": "12월 26일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
   },
   {
    "d": "2027-01-01",
@@ -496,7 +903,7 @@
   "n": "신규 실업수당 청구건수",
   "s": "매주 목요일 · 공휴일 주에는 바뀔 수 있어요",
   "imp": 2,
-  "from": "2026-12-31",
+  "from": "2027-01-07",
   "to": "2027-03-31"
  },
  "tbd": [
@@ -587,15 +994,216 @@
    "https://www.bydfi.com/market-intelligence/article/us-october-2026-pce-inflation-results-q3-gdp-revision-fed-rate-outlook-1/1936"
   ],
   [
-   "노동부 실업수당 청구 발표 일정 (12/23 수요일)",
+   "미 노동부 실업수당 발표 자료실",
    "https://oui.doleta.gov/unemploy/claims_arch.asp"
   ],
   [
    "BEA 발표 일정 (11월 PCE · 3분기 GDP 확정치 12/23)",
    "https://www.bea.gov/news/schedule"
   ],
-  "https://tradingeconomics.com/articles/12182026183700.htm",
-  "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar",
-  "https://mlq.ai/news/week-ahead-pce-inflation-q3-gdp-and-paychex-in-a-christmas-shortened-week/"
+  [
+   "Trading Economics 12월 21일 주간 전망",
+   "https://tradingeconomics.com/articles/12182026183700.htm"
+  ],
+  [
+   "Kiplinger 12월 21~25일 발표 일정",
+   "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar"
+  ],
+  [
+   "MLQ 12월 21일 주간 전망 (기존 출처)",
+   "https://mlq.ai/news/week-ahead-pce-inflation-q3-gdp-and-paychex-in-a-christmas-shortened-week/"
+  ],
+  [
+   "MarketWatch 미국 경제 캘린더 · 12/21~1/1 예상치와 이전치",
+   "https://www.marketwatch.com/economy-politics/calendar"
+  ],
+  [
+   "Forex Factory 12/20~26 · 예상치·이전치",
+   "https://www.forexfactory.com/calendar?week=dec20.2026"
+  ],
+  [
+   "Forex Factory 12/27~1/2 · 다음 주 일정",
+   "https://www.forexfactory.com/calendar?week=dec27.2026"
+  ],
+  [
+   "뉴욕 연은 12월 주요 경제지표 일정",
+   "https://www.newyorkfed.org/research/calendars/nationalecon_cal"
+  ],
+  [
+   "미국 인구조사국 2026년 지표 발표 일정",
+   "https://www.census.gov/economic-indicators/calendar-listview-2026.html"
+  ],
+  [
+   "미국 노동통계국 2026년 12월 발표 일정",
+   "https://www.bls.gov/schedule/2026/12_sched.htm"
+  ],
+  [
+   "뉴욕증권거래소 휴장·조기 폐장 일정",
+   "https://www.nyse.com/markets/hours-calendars"
+  ],
+  [
+   "시카고 연은 전국활동지수 발표 시각",
+   "https://www.chicagofed.org/research/data/cfnai/current-data"
+  ],
+  [
+   "FRED 시카고 연은 전국활동지수",
+   "https://fred.stlouisfed.org/series/CFNAI"
+  ],
+  [
+   "Trading Economics ADP 주간 민간고용",
+   "https://tradingeconomics.com/united-states/adp-employment-change-weekly"
+  ],
+  [
+   "필라델피아 연은 비제조업 발표 일정",
+   "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/nonmanufacturing-business-outlook-survey"
+  ],
+  [
+   "필라델피아 연은 11월 비제조업 설문",
+   "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/nbos-2026-11"
+  ],
+  [
+   "컨퍼런스보드 11월 소비자신뢰지수·12월 일정",
+   "https://www.conference-board.org/topics/consumer-confidence"
+  ],
+  [
+   "리치먼드 연은 기업 설문 발표 일정",
+   "https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/about"
+  ],
+  [
+   "리치먼드 연은 제조업 설문",
+   "https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/manufacturing"
+  ],
+  [
+   "리치먼드 연은 비제조업 설문",
+   "https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/non-manufacturing"
+  ],
+  [
+   "BEA 3분기 GDP 2차 추정치와 분기 PCE 물가",
+   "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+  ],
+  [
+   "FRED GDP 연쇄가격지수",
+   "https://fred.stlouisfed.org/series/GDPCTPI"
+  ],
+  [
+   "FRED 실질 개인소비지출 전분기 대비 연율",
+   "https://fred.stlouisfed.org/series/DPCERL1Q225SBEA"
+  ],
+  [
+   "BEA 10월 개인소득·소비지출·PCE 물가",
+   "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+  ],
+  [
+   "Trading Economics 개인소비지출 예상치",
+   "https://tradingeconomics.com/united-states/personal-spending"
+  ],
+  [
+   "미국 인구조사국 공장주문 본보고서 · 내구재",
+   "https://www.census.gov/manufacturing/m3/prel/pdf/s-i-o.pdf"
+  ],
+  [
+   "Investing.com 운송 제외 내구재 주문",
+   "https://www.investing.com/economic-calendar/core-durable-goods-orders-59"
+  ],
+  [
+   "시카고 연은 금융여건지수 발표 시각",
+   "https://www.chicagofed.org/research/data/nfci/current-data"
+  ],
+  [
+   "FRED 시카고 연은 금융여건지수",
+   "https://fred.stlouisfed.org/series/NFCI"
+  ],
+  [
+   "미 노동부 주간 실업수당 보고서 · 12/17 발표 기준",
+   "https://www.dol.gov/ui/data.pdf"
+  ],
+  [
+   "FRED 12월 실업수당 청구 일정",
+   "https://fred.stlouisfed.org/releases/calendar?rid=180&y=2026&m=12"
+  ],
+  [
+   "백악관 12/24 연방기관 휴무 행정명령",
+   "https://www.whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026/"
+  ],
+  [
+   "Investing.com 신규 실업수당 청구 일정",
+   "https://www.investing.com/economic-calendar/initial-jobless-claims-294"
+  ],
+  [
+   "Investing.com 계속 실업수당 청구 일정",
+   "https://www.investing.com/economic-calendar/continuing-jobless-claims-522"
+  ],
+  [
+   "Trading Economics 신규 실업수당 청구 예상치",
+   "https://www.tradingeconomics.com/united-states/jobless-claims"
+  ],
+  [
+   "미국 인구조사국 신규주택판매 보고서",
+   "https://www.census.gov/construction/nrs/pdf/newressales.pdf"
+  ],
+  [
+   "Trading Economics 신규주택판매 예상치",
+   "https://tradingeconomics.com/united-states/new-home-sales"
+  ],
+  [
+   "FRED 주간 경제지수",
+   "https://fred.stlouisfed.org/series/WEI"
+  ],
+  [
+   "미국 인구조사국 상품 무역수지·재고 속보",
+   "https://www.census.gov/econ/indicators/advance_report.pdf"
+  ],
+  [
+   "미국 인구조사국 상품 무역수지 수정치 · 표 5",
+   "https://www.census.gov/foreign-trade/Press-Release/current_press_release/ft900.pdf"
+  ],
+  [
+   "미국 인구조사국 도매재고 수정치",
+   "https://www.census.gov/wholesale/pdf/mwts/currentwhl.pdf"
+  ],
+  [
+   "미국 인구조사국 기업재고·소매재고",
+   "https://www.census.gov/mtis/www/data/pdf/mtis_current.pdf"
+  ],
+  [
+   "댈러스 연은 제조업 발표 일정",
+   "https://www.dallasfed.org/research/surveys/tmos"
+  ],
+  [
+   "댈러스 연은 11월 제조업 설문",
+   "https://www.dallasfed.org/research/surveys/tmos/2026/2611"
+  ],
+  [
+   "FHFA 주택가격지수 일정",
+   "https://www.fhfa.gov/data/hpi"
+  ],
+  [
+   "Investing.com FHFA 주택가격지수 전월비",
+   "https://www.investing.com/economic-calendar/house-price-index-327"
+  ],
+  [
+   "FRED 케이스실러 20개 도시 주택가격지수",
+   "https://fred.stlouisfed.org/series/SPCS20RNSA"
+  ],
+  [
+   "Investing.com 케이스실러 20개 도시 전년비",
+   "https://www.investing.com/economic-calendar/s-p-cs-hpi-composite-20-n.s.a.-329"
+  ],
+  [
+   "댈러스 연은 서비스업 발표 일정",
+   "https://www.dallasfed.org/research/surveys/tssos"
+  ],
+  [
+   "댈러스 연은 11월 서비스업 설문",
+   "https://www.dallasfed.org/research/surveys/tssos/2026/2611"
+  ],
+  [
+   "Investing.com 시카고 PMI",
+   "https://www.investing.com/economic-calendar/chicago-pmi-38"
+  ],
+  [
+   "연준 2026년 12월 일정 · FOMC 의사록",
+   "https://www.federalreserve.gov/newsevents/2026-december.htm"
+  ]
  ]
 }
