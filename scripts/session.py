@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from editor import complete_report
 
 NY = ZoneInfo("America/New_York")
 
@@ -17,7 +18,7 @@ def plan(now, report, scheduled=True):
     if report.get("day")!=local.date().isoformat():
         return "build"
     stocks=report.get("stocks",[])
-    if (not report.get("mood",{}).get("sum") or len(stocks)!=4 or
+    if (not complete_report(report) or len(stocks)!=4 or
             any(s.get("close") is None or not s.get("why") for s in stocks) or
             len(report.get("news",[]))<20):
         return "build"

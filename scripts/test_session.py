@@ -8,7 +8,7 @@ class Gate(unittest.TestCase):
             at=lambda h,m: datetime(2026,month,day,h,m,tzinfo=timezone.utc)
             self.assertEqual(plan(at(hour-1,29),{}),"skip")
             self.assertEqual(plan(at(hour,7),{}),"build")
-            report=dict(day=str(at(hour,7).date()),mood={"sum":"test"},stocks=[dict(close=10,why="test")]*4,news=[1]*20)
+            report=dict(day=str(at(hour,7).date()),mood=dict.fromkeys(("sum","up","down"),"미국 증시는 대형 기술주가 상승세를 이끌었다.\n장중에는 국채 금리가 올라 일시적으로 밀렸다.\n오후에 매수세가 다시 유입되면서 상승 마감했다."),stocks=[dict(close=10,why="test")]*4,news=[{"title":"아마존 전력 공급 장기 계약 체결"}]*20)
             self.assertEqual(plan(at(hour,29),report),"economy")
             report["econ"]=[{"act":"0%"}]
             self.assertEqual(plan(at(hour,29),report),"skip")

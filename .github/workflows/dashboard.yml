@@ -52,6 +52,7 @@ jobs:
         if: steps.session.outputs.task == 'build'
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          PREVIEW: ${{ inputs.preview }}
       - name: Check generated report
         run: |
           python - <<'PYTHON'
