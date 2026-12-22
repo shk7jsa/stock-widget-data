@@ -19,8 +19,7 @@ def plan(now, report, scheduled=True):
         return "build"
     stocks=report.get("stocks",[])
     if (not complete_report(report) or len(stocks)!=4 or
-            any(s.get("close") is None or not s.get("why") for s in stocks) or
-            len(report.get("news",[]))<20):
+            any(s.get("close") is None or not s.get("why") for s in stocks)):
         return "build"
     if not report.get("econ") or any(e.get("act") in (None,"","–") for e in report["econ"]):
         return "economy"

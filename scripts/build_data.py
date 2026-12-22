@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
-from editor import analyze, headline, complete_section, SECTIONS
+from editor import analyze, translated_news, complete_section, supplement, SECTIONS
 
 NY = ZoneInfo("America/New_York")
 now = dt.datetime.now(NY)
@@ -45,7 +45,36 @@ def date(ts):
     return dt.datetime.fromtimestamp(ts, NY).date().isoformat()
 
 
+def recent_close(t):
+    # Daily candles sometimes lag a full session. Five-day chartPreviousClose
+    # is the close BEFORE that window. Only previousClose refers to yesterday.
+    try:
+        data=fetch(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(t)}?range=5d&interval=1m")
+        m=data["chart"]["result"][0]["meta"]
+        ts=m["regularMarketTime"]
+        end=m["currentTradingPeriod"]["regular"]["end"]
+        if m["symbol"]!=t or ts<end or date(ts)!=date(end) or ts>now.timestamp():
+            return None, {}
+        price,prev=m["regularMarketPrice"],m["previousClose"]
+        low,high=m["regularMarketDayLow"],m["regularMarketDayHigh"]
+        if not (0<low<=price<=high and prev>0):
+            return None, {}
+        return date(ts),dict(close=round(price,2),low=round(low,2),high=round(high,2),
+                             pct=round(100*(price/prev-1),2),chg=round(price-prev,2))
+    except (TypeError,KeyError,IndexError,ValueError):
+        return None, {}
+
+
 def chart(t):
+    d,values=daily(t)
+    if now.hour>=16 and d!=str(now.date()):
+        latest,q=recent_close(t)
+        if latest and (not d or latest>d):
+            return latest,q
+    return d,values
+
+
+def daily(t):
     for host in ("query1", "query2"):
         try:
             res = fetch(f"https://{host}.finance.yahoo.com/v8/finance/chart/{quote(t)}?range=1mo&interval=1d")
@@ -114,12 +143,12 @@ def collect(t):
     items = fin(f"company-news?symbol={t}&from={day}&to={now.date()}")
     for n in items if isinstance(items,list) else []:
         if n.get("datetime") and date(n["datetime"])>=day:
-            candidates.append((n.get("headline"),n.get("source"),n.get("url")))
+            candidates.append((n.get("headline"),n.get("source"),n.get("url"),n.get("summary")))
     rss = fetch(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US",raw=True)
     try:
         for n in ET.fromstring(rss or "").iter("item"):
             if date(parsedate_to_datetime(n.findtext("pubDate")).timestamp())>=day:
-                candidates.append((n.findtext("title"),"Yahoo Finance",n.findtext("link")))
+                candidates.append((n.findtext("title"),"Yahoo Finance",n.findtext("link"),n.findtext("description")))
     except (ET.ParseError,ValueError,TypeError):
         pass
     return stock, candidates
@@ -160,12 +189,18 @@ if __name__ == "__main__":
         stocks.append(s)
         t=s["t"]
         related=[p for p in posts if re.search(t+"|"+pattern,p[0],re.I)]
-        for title,src,url in related[:1]+items+related[1:]:
+        for title,src,url,*extra in related[:1]+items+related[1:]:
             if title and re.search(t+"|"+pattern,title,re.I) and url and url.startswith("https://") and url not in seen:
                 seen.add(url)
                 match=re.search(t+"|"+pattern,title,re.I)
                 snippet=title[max(0,match.start()-35):match.start()+185] if len(title)>220 else title
-                news.append(dict(t=t,title=snippet,src=(src or "뉴스")[:17],url=url))
+                item=dict(t=t,title=snippet,src=(src or "뉴스")[:17],url=url)
+                if extra and extra[0]:
+                    summary=clean(extra[0])
+                    summary=summary.removeprefix(title).strip()
+                    if summary:
+                        item["context"]=summary if len(summary)<=190 else summary[:190].rsplit(" ",1)[0]
+                news.append(item)
             if sum(n["t"]==t for n in news)>=5:
                 break
     raw = fin(f"calendar/economic?from={day}&to={day}") or {}
@@ -187,29 +222,24 @@ if __name__ == "__main__":
     print("Collected news:", {t:sum(x["t"]==t for x in news) for t in tickers})
     mood,titles=analyze(fetch,day,stocks,idx,brief,news)
     same=old.get("day")==day and os.getenv("PREVIEW")!="true"
-    existing={n["url"]:n["title"] for n in old.get("news",[])} if same else {}
-    translated=[]
-    for item,title in zip(news,titles):
-        if not headline(title):
-            title=existing.get(item["url"],item["title"])
-        if headline(title):
-            translated.append({**item,"title":title})
-    news=translated
-    if same:
-        for n in old.get("news",[]):
-            if (headline(n["title"]) and not any(i["url"]==n["url"] for i in news)
-                    and sum(i["t"]==n["t"] for i in news)<5):
-                news.append(n)
+    news=translated_news(news,titles,old.get("news",[]) if same else [])
+    if same and not complete_section(mood["sum"]) and old.get("mood",{}).get("head"):
+        mood["head"]=old["mood"]["head"]
     for k in SECTIONS:
         if not complete_section(mood[k]) and same:
-            mood[k]=old.get("mood",{}).get(k,"")
+            previous_text=old.get("mood",{}).get(k,"")
+            if complete_section(previous_text):
+                mood[k]=previous_text
+        mood[k]=supplement(k,mood[k],idx,stocks,news)
     for s in stocks:
+        if same:
+            prior=next((x for x in old["stocks"] if x["t"]==s["t"]),{})
+            if not s.get("short") or s["short"]=="관련 뉴스 보기":
+                s["short"]=prior.get("short") or "관련 뉴스 보기"
+            if not s["why"] and len(prior.get("why") or "")>=35:
+                s["why"]=prior["why"]
         if not s["why"]:
-            if same:
-                prior=next((x for x in old["stocks"] if x["t"]==s["t"]),{})
-                s["why"]=prior.get("why","")
-            if not s["why"]:
-                s["why"]=". ".join(n["title"] for n in [x for x in news if x["t"]==s["t"]][:2])
+            s["why"]=". ".join([n["title"] for n in news if n["t"]==s["t"]][:2])
     result=all(complete_section(mood[k]) for k in SECTIONS)
     print("Market sections:",{k:len(mood[k].splitlines()) for k in SECTIONS},"Korean articles:",len(news))
     notices=[]
@@ -238,11 +268,11 @@ if __name__ == "__main__":
         notices.append("일부 풋/콜 미제공")
     report=dict(day=day,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),idx=idx,stocks=stocks,
                 mood=mood,econ=econ,news=news,notice=" · ".join(notices))
-    if old.get("day")==day:
+    if same:
         for s in stocks:
             prior=previous.get(s["t"],{})
             for field in ("close","low","high","pct","chg","short","why"):
                 if s.get(field) in (None,""):
                     s[field]=prior.get(field)
     target.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
-    print(day,report["notice"],"AI response:",bool(result))
+    print(day,report["notice"],"Validated market text:",result)
