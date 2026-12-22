@@ -21,7 +21,7 @@ def headline(text):
 
 def complete_section(text):
     lines = [s.strip() for s in (text or "").splitlines() if s.strip()]
-    return (len(set(lines)) == len(lines) >= 3 and 66 <= len(text) <= 145
+    return (len(set(lines)) == len(lines) >= 3 and 66 <= len(text) <= 150
             and all(korean(line, 6) and len(line)>=12 and not line.endswith(("…","...")) for line in lines))
 
 
@@ -96,6 +96,50 @@ def supplement(key, body, idx, stocks, news):
     return body
 
 
+
+def market_evidence(brief):
+    """Select short, self-contained observations in the original Korean."""
+    groups={k:[] for k in SECTIONS}
+    for post in brief:
+        sentences=re.split(r"(?<=\.)\s+",post)
+        for sentence in sentences:
+            sentence=re.sub(r"^(?:여기에|특히|실제|반면|다만|한편|이런 가운데|그러나|더불어)\s+","",sentence)
+            sentence=re.sub(r"\([+-][\d.]+%\)","",sentence)
+            if not (26<=len(sentence)<=74 and korean(sentence) and sentence.endswith(".")):
+                continue
+            if re.search(r"[:*]|https|Vs\.|^(?:이에 |해당 |그동안 |지난 |앞서 |또한 |이와 |이날 |이후 |관련 |기존 )",sentence):
+                continue
+            if re.search(r"나스닥|S&P ?500|다우|지수는 |미 증시",sentence):
+                k="sum"
+            elif re.search(r"(상승|강세|급등|반등|견조한 흐름)\.$",sentence):
+                k="up"
+            elif re.search(r"(하락|약세|부진|급락|하락 마감)\.$",sentence):
+                k="down"
+            else:
+                continue
+            if sentence not in groups[k]:
+                groups[k].append(sentence)
+    return groups
+
+
+def anchored_sections(brief,idx,stocks,news):
+    evidence=market_evidence(brief)
+    sections={}
+    for k in SECTIONS:
+        facts=list(verified_lines(k,idx,stocks,news))
+        if k=="sum" and len(idx)==2 and all(i.get("pct") is not None for i in idx):
+            facts.insert(0,f'S&P 500은 {idx[0]["pct"]:+.2f}%, 나스닥은 {idx[1]["pct"]:+.2f}%로 마감했다.')
+        first=facts[:1]
+        for pair in combinations(evidence[k][:12],2 if first else 3):
+            text="\n".join(first+list(pair))
+            if complete_section(text):
+                sections[k]=text
+                break
+        if k not in sections:
+            sections[k]=supplement(k,"\n".join(evidence[k][:1]),idx,stocks,news)
+    return sections
+
+
 def generate(fetch, prompt, data, fields, limit, deadline):
     if time.monotonic() > deadline:
         return {}
@@ -118,13 +162,13 @@ def generate(fetch, prompt, data, fields, limit, deadline):
 def translate(fetch, news, deadline):
     # Separate translation from market synthesis. Keys always refer to the same URL.
     source = {f"기사{i:02}":[n["t"],n["title"],n.get("context","")[:105]] for i,n in enumerate(news)}
-    done = {}
+    done = {k:v[1] for k,v in source.items() if headline(v[1])}
     prompt = """한국 경제신문의 번역 편집자로서 각 기사 제목을 자연스러운 한국어로 번역한다.
 각 키의 값은 종목 코드, 원문 제목, 해당 기사의 참고용 요약이다. 요약에서 확인한 구체적인 내용을 반영한다. 같은 키에 그 기사의 한국어 제목 한 줄만 쓴다.
 기업명은 한글로, 원문의 금액과 단위, 시점, 전망 여부를 정확하게 유지한다.
-예시: 아마존, 데이터센터 전력 확보 위해 비스트라와 20년 공급 계약
+종목명을 살리고 다른 기사의 정보는 섞지 말 것.
 영문 원문을 복사하지 말 것. 긴 한국어 글도 해당 종목을 중심으로 25~42자의 완결된 제목으로 요약한다."""
-    for attempt, batch in enumerate([10, 4, 1]):
+    for attempt, batch in enumerate([5, 3, 1]):
         todo = [k for k in source if k not in done]
         if not todo or time.monotonic() >= deadline:
             break
@@ -144,51 +188,40 @@ def translate(fetch, news, deadline):
 def analyze(fetch,day,stocks,idx,brief,news):
     stop = time.monotonic()+715
     titles=translate(fetch,news,stop-315)
-    # Feed the closing commentary before individual articles, including the explanations
-    # that follow the opening market summary.
-    articles={}
-    for item,title in zip(news,titles):
-        group=articles.setdefault(item["t"],[])
-        if len(group)<3 and title:
-            group.append(title)
-    data={"거래일":day,"지수":idx,"종목":[[s["t"],s.get("close"),s.get("pct")] for s in stocks],
-          "시황원문":[text[:700] for text in brief[:2]],"기사":articles}
-    fields=["head"]+[f"{k}{i}" for k in SECTIONS for i in (1,2,3)]
-    for s in stocks:
-        fields.extend([s["t"]+"_short",s["t"]+"_why"])
-    prompt="""미국 증시 마감 보고서를 쓴다. 기사 제목과 당일 시황 원문에만 근거한다.
-head는 완결된 한글 주제 12자 이내. 다음 9개 필드는 각각 26~38자 한국어 문장 하나로 쓴다.
-sum1 지수 마감 흐름, sum2 장중 전환점, sum3 마감 배경.
-up1 강세 종목과 상승폭, up2 구체적 호재와 사업 영향, up3 다른 강세 업종과 이유.
-down1 약세 종목과 낙폭, down2 구체적인 악재, down3 매출 또는 비용에 미칠 영향.
-세 문장의 내용은 서로 달라야 한다. 종목 나열 금지. 기사와 등락의 인과관계는 단정하지 마라. 확인되지 않은 재료나 전망은 쓰지 않는다.
-각 티커_short는 16자 이내 핵심 소식, 티커_why는 해당 회사의 사건과 의미를 70~95자 두 문장으로 설명한다.
-주가와 등락률은 입력 지수·종목의 두 번째 값(종가), 세 번째 값(등락률)를 우선한다. null이면 해당 종목의 등락 방향과 숫자를 생략한다."""
-    values=generate(fetch,prompt,data,fields,1200,stop-85)
-    mood={"head":values.get("head","")}
-    if not korean(mood["head"],2) or len(mood["head"])>18:
-        mood["head"]="미국 증시 마감"
-    for k in SECTIONS:
-        mood[k]="\n".join(values.get(k+str(i),"") for i in (1,2,3))
+    translated=translated_news(news,titles,[])
+    mood=anchored_sections(brief,idx,stocks,translated)
+    first={s["t"]:next((n["title"] for n in translated if n["t"]==s["t"]),"")
+           for s in stocks}
+    # Only ask for missing sections. Keep excerpts and closing prices intact.
     missing=[k for k in SECTIONS if not complete_section(mood[k])]
+    fields=["head"]+list(first)+[k+str(i) for k in missing for i in (1,2,3)]
+    data={"마감":idx,"시황":mood,"종목별 제목":first}
+    prompt="""head에는 당일 시장의 핵심 이슈 한 가지를 한글 14자 이하로 쓴다.
+각 종목 코드에는 해당 코드에 연결된 제목만 한글 16자 이내로 요약한다.
+기업명과 주가 등락 설명은 생략하고 구체적인 상품이나 사건을 남긴다. 추정은 쓰지 않는다."""
     if missing:
-        retry=generate(fetch,prompt+" 각 필드에 최소 26자의 서로 다른 문장을 쓰세요.",data,
-                       [k+str(i) for k in missing for i in (1,2,3)],850,stop)
-        for k in missing:
-            improved="\n".join(retry.get(k+str(i),"") for i in (1,2,3))
-            if complete_section(improved):
-                mood[k]=improved
+        data["자료"]=[v[:630] for v in brief[:2]]
+        prompt+=" sum은 마감 개요, up은 호재, down은 악재다. 요청한 각 번호에 실제 자료에서 확인한 서로 다른 사실을 27~40자 한 문장으로 쓴다."
+    values=generate(fetch,prompt,data,fields,220+200*len(missing),stop)
+    head=values.get("head","")
+    mood["head"]=head if korean(head,3) and len(head)<=18 else "미국 증시 마감"
+    for k in missing:
+        lines=[values.get(k+str(i),"") for i in (1,2,3)]
+        if k=="up":
+            lines=[x for x in lines if not re.search(r"하락|약세|급락|감소",x)]
+        if k=="down":
+            lines=[x for x in lines if not re.search(r"상승|강세|급등|호재",x)]
+        mood[k]="\n".join(x for x in lines if not re.search(r"미칠 영향|상승 요인|하락 요인|마감 개요|구체적 호재",x))
     for s in stocks:
         t=s["t"]
-        short,why=values.get(t+"_short",""),values.get(t+"_why","")
-        pct=s.get("pct")
-        if pct is not None:
-            conflict=r"상승|강세|급등|올랐" if pct<0 else r"하락|약세|급락|내렸" if pct>0 else r"상승|하락"
-            if re.search(conflict,short):
-                short=""
-            if re.search(r"(?:주가[가는]?|종가[가로는]?|전일 대비)\s*[+−-]?[\d.% ]*(?:"+conflict+")",why):
-                why=""
-        s["short"]=short if korean(short,3) and len(short)<=18 else "관련 뉴스 보기"
-        s["why"]=why if korean(why) and 35<=len(why)<=125 else ""
-
+        short=values.get(t,"")
+        s["short"]=short if (first[t] and korean(short,3) and len(short)<=18
+                         and not re.search(r"상승|하락|급락|급등|강세|약세",short)) else "관련 뉴스 보기"
+        s["why"]=""
+        if first[t] and s.get("pct") is not None and s.get("close"):
+            verb="올라" if s["pct"]>0 else "내려"
+            price=(f'전일보다 {abs(s["pct"]):.2f}% {verb} ' if s["pct"] else "전일과 같은 ")+f'{s["close"]:.2f}달러에 마감했다.'
+            if s.get("low") and s.get("high"):
+                price=f'장중 {s["low"]:.2f}~{s["high"]:.2f}달러 사이에서 거래됐고 '+price
+            s["why"]=first[t].rstrip(".")+"\n"+price
     return mood,titles

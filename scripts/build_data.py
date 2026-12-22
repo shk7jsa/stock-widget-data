@@ -183,12 +183,20 @@ if __name__ == "__main__":
         packs = list(pool.map(collect,tickers))
     market_posts=[p[0] for p in posts if re.search(r"미 증시|미국 증시|특징 종목|미국장|뉴욕증시|나스닥",p[0])]
     market_posts.sort(key=lambda text: (not bool(re.search(r"미 증시|특징 종목",text[:40])), -len(text)))
-    brief=[text[:1450] for text in market_posts[:2]]+[text[:350] for text in market_posts[2:4]]
+    market_posts.extend(text for text,channel,url in posts if channel=="ehdwl"
+                        and text not in market_posts and "한국 증시 관련" not in text)
+    brief=market_posts[:6]
+    sources=[url for text,channel,url in posts if text in brief]
     stocks,news,seen = [],[],set()
     for (s,items),pattern in zip(packs,names):
         stocks.append(s)
         t=s["t"]
-        related=[p for p in posts if re.search(t+"|"+pattern,p[0],re.I)]
+        related=[]
+        for text,channel,url in posts:
+            # A name in a long list of unrelated companies isn't a company story.
+            lead=re.sub(r"^[^가-힣a-zA-Z0-9]+","",text).split("]")[0].split(" - ")[0]
+            if len(lead)<=125 and re.search(t+"|"+pattern,lead,re.I):
+                related.append((lead,channel,url))
         for title,src,url,*extra in related[:1]+items+related[1:]:
             if title and re.search(t+"|"+pattern,title,re.I) and url and url.startswith("https://") and url not in seen:
                 seen.add(url)
@@ -271,7 +279,7 @@ if __name__ == "__main__":
     if any(s["pc"] is None for s in stocks):
         notices.append("일부 풋/콜 미제공")
     report=dict(day=day,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),idx=idx,stocks=stocks,
-                mood=mood,econ=econ,news=news,notice=" · ".join(notices))
+                mood=mood,marketSources=sources,econ=econ,news=news,notice=" · ".join(notices))
     if same:
         for s in stocks:
             prior=previous.get(s["t"],{})

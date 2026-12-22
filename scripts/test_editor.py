@@ -48,7 +48,7 @@ class CopyTests(unittest.TestCase):
 
     def test_conflicting_closing_direction(self):
         stocks=[dict(t="SPCX",pct=-1.45)]
-        text={"SPCX_short":"발사 소식에 상승",
+        text={"SPCX":"발사 소식에 상승",
               "SPCX_why":"스페이스X가 스타십의 16번째 시험비행에 나섰다는 보도와 함께 주가가 상승했다."}
         with patch("editor.generate",return_value=text):
             analyze(None,"2026-12-21",stocks,[],[],[])
