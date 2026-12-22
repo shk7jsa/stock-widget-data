@@ -242,6 +242,10 @@ if __name__ == "__main__":
             s["why"]=". ".join([n["title"] for n in news if n["t"]==s["t"]][:2])
     result=all(complete_section(mood[k]) for k in SECTIONS)
     print("Market sections:",{k:len(mood[k].splitlines()) for k in SECTIONS},"Korean articles:",len(news))
+    if os.getenv("PREVIEW")=="true":
+        print("Market review:",mood)
+        for t in tickers:
+            print("Example",t,next((n["title"] for n in news if n["t"]==t),""))
     notices=[]
     if old.get("day")==day:
         if sum(e.get("act")!="–" for e in old.get("econ",[]))>sum(e.get("act")!="–" for e in econ):
