@@ -1,16 +1,16 @@
 {
   "day": "2026-12-21",
-  "at": "2026-12-21T21:47:14+00:00",
+  "at": "2026-12-22T02:02:05+00:00",
   "idx": [
     {
       "name": "S&P500",
-      "close": null,
-      "pct": null
+      "close": 7349.16,
+      "pct": 0.66
     },
     {
       "name": "나스닥",
-      "close": null,
-      "pct": null
+      "close": 25017.28,
+      "pct": 0.52
     }
   ],
   "stocks": [
@@ -18,8 +18,8 @@
       "t": "GOOGL",
       "pc": 0.39,
       "event": "",
-      "short": "Google $899 랩톱 약",
-      "why": "Google가 $899 랩톱에서 중요한 약점을 수정해 알파벳 주가 상승",
+      "short": "제미나이 비용 절감 기대",
+      "why": "제미나이 헬륨이 적은 비용으로 복잡한 코딩 작업을 처리한다는 평가가 나왔다. 장중 296.69달러까지 오른 뒤 상승폭을 줄여 290.16달러에 마감했다.",
       "close": 290.16,
       "low": 288.48,
       "high": 296.69,
@@ -30,167 +30,175 @@
       "t": "AMZN",
       "pc": 0.51,
       "event": "",
-      "short": "20년 핵발전 계약 체결",
-      "why": "아마존이 1,872MW 핵발전 계약 체결로 Vistra 주가 5% 상승",
-      "close": null,
-      "low": null,
-      "high": null,
-      "chg": null,
-      "pct": null
+      "short": "원전 전력 20년 계약",
+      "why": "아마존은 비스트라와 20년간 원전 전력 1,872MW를 확보하는 계약을 맺었다. 외부 AI 비서를 통한 쇼핑 제휴도 발표했고, 주가는 장중 고점 부근에서 마감했다.",
+      "close": 269.62,
+      "low": 267.03,
+      "high": 270.2,
+      "chg": 5.24,
+      "pct": 1.98
     },
     {
       "t": "NVDA",
       "pc": 0.56,
       "event": "",
-      "short": "삼성전기 루빈 GPU 샘플 생",
-      "why": "삼성전기가 엔비디아 루빈 GPU용 FC-BGA 샘플 생산 시작, 2027년 하반기 양산 예정",
-      "close": null,
-      "low": null,
-      "high": null,
-      "chg": null,
-      "pct": null
+      "short": "중국 규제 우려에 등락",
+      "why": "중국향 H200 매출을 이미 실적 전망에서 제외해 추가 충격은 작을 수 있다는 평가가 나왔다. 장중 145.93달러까지 올랐지만 한때 하락 전환한 뒤 0.16% 상승에 그쳤다.",
+      "close": 141.44,
+      "low": 140.19,
+      "high": 145.93,
+      "chg": 0.22,
+      "pct": 0.16
     },
     {
       "t": "SPCX",
       "pc": 0.68,
       "event": "",
-      "short": "스페이스X 16번째 시험비행 ",
-      "why": "스페이스X가 스타십의 16번째 시험비행 발사 성공으로 주가 상승",
-      "close": null,
-      "low": null,
-      "high": null,
-      "chg": null,
-      "pct": null
+      "short": "스타십 발사에도 하락",
+      "why": "스타십 16차 시험비행 발사 소식에도 주가는 장중 156.76달러에서 150.83달러까지 밀렸다. 종가는 전일보다 1.45% 낮았고 하락의 직접 원인은 확인되지 않았다.",
+      "close": 151.77,
+      "low": 150.83,
+      "high": 156.76,
+      "chg": -2.23,
+      "pct": -1.45
     }
   ],
   "mood": {
-    "head": "미 증시 반도체 ",
-    "sum": "미 상원 통과한 대중국 반도체 수출통제 법안으로 반도체 장비 업체 하락, 대형 기술주 강세로 미 증시 견조한 흐름",
-    "up": "알파벳(+2.61%), MS, 아마존, GM, 포드 강세",
-    "down": "KLA(-3.78%), AMAT(-3.20%), 램리서치(-3.07%) 하락"
+    "head": "빅테크 강세, 장비주 약세",
+    "sum": "S&P 500은 0.66%, 나스닥은 0.52% 올랐다.\n미 국채 10년물 금리가 5%를 넘자 나스닥은 장중 상승분을 반납했다.\n장 막판 에너지·산업재로 매수세가 번지며 두 지수 모두 상승 마감했다.",
+    "up": "알파벳은 제미나이 헬륨의 코딩 비용 절감 효과가 주목받으며 2.72% 올랐다.\n아마존도 원전 전력 구매 계약을 발표한 날 1.98% 상승했다.\nMS와 메타도 각각 1% 넘게 올라 지수 상승을 도왔다.",
+    "down": "미 상원을 통과한 대중 수출 규제안에 반도체 장비주가 약세를 보였다.\n기존 장비의 수리와 소프트웨어 갱신에도 허가가 필요해지면 서비스 매출이 줄 수 있다.\nKLA는 3.78%, 램리서치는 3.07% 내렸다."
   },
-  "econ": [],
+  "econ": [
+    {
+      "name": "시카고 연은 국가활동지수",
+      "act": "-0.15",
+      "fc": "–",
+      "prev": "0.00",
+      "dir": 0
+    }
+  ],
   "news": [
     {
       "t": "GOOGL",
-      "title": "12/21 미 증시, 반도체 규제 법안 불구 대형 기술주 강세에 견조한 흐름 속 수급 영향은 지속 미 증시는 연말 수급 개선 기대와 알파벳(+2.61%) 강세에 힘입어 상승 출발. 그러나 미 상원을 통과한 대중국 반도체 수출통제 법안이 기존에 판매한 장비의 유지보수까지",
+      "title": "구글이 이끈 장 초반 상승세, 국채 금리 5% 돌파에 한때 주춤",
       "src": "ehdwl",
       "url": "https://t.me/ehdwl/11422"
     },
     {
       "t": "GOOGL",
-      "title": "Google fixes a major weakness in its $899 laptop bet",
-      "src": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=20f63f4b22e3bbacc271553e69e3b97bdac79094ce6ebbf3971d2b388733420c"
+      "title": "899달러 구글북, 앱스 랩으로 리눅스 데스크톱 앱 설치 지원",
+      "src": "TheStreet",
+      "url": "https://www.thestreet.com/investing/google-fixes-a-major-weakness-in-its-899-laptop-bet"
     },
     {
       "t": "GOOGL",
-      "title": "Alphabet Stock Jumps as Google Unleashes New Gemini AI Model",
-      "src": "Yahoo",
+      "title": "구글, 여러 AI 에이전트의 협업과 코딩에 특화한 제미나이 헬륨 공개",
+      "src": "GuruFocus",
       "url": "https://finnhub.io/api/news?id=472272f4f64ec773f760db4cb09eac4adccf91fe25c300d3b408305121c0732d"
     },
     {
       "t": "GOOGL",
-      "title": "Stock Market Midday, Dec. 21: Markets Edge Higher, Google's Gemini Helium Lifts Alphabet",
-      "src": "Yahoo",
+      "title": "제미나이 헬륨의 비용 절감 효과에 주목한 투자자들, 알파벳 주가 강세",
+      "src": "The Motley Fool",
       "url": "https://finnhub.io/api/news?id=c627d523ee9298cf910aa632eae15bcde35ac9e54893203aa83c4e27b80aa0c3"
     },
     {
       "t": "GOOGL",
-      "title": "Ingram Micro Expands Google Cloud Alliance: A New Growth Catalyst?",
-      "src": "Yahoo",
+      "title": "잉그램 마이크로, 구글 클라우드와 중소기업용 AI 솔루션 유통 확대",
+      "src": "Yahoo Finance",
       "url": "https://finnhub.io/api/news?id=ba132523af85f14571ca3ed6c79f8aca672fecee5aa81789c9ebc3eb2cf8883a"
     },
     {
       "t": "AMZN",
-      "title": "*특징 종목: 램리서치, AMD, 퀄컴 하락 Vs. 알파벳, MS, 아마존, GM, 포드 강세 반도체 장비: 대중국 수출통제 강화에 유지보수 매출 위축에 하락 KLA(-3.78%), AMAT(-3.20%), 램리서치(-3.07%)는 미 상원이 대중국 반도체 수출통제 법",
+      "title": "아마존, 문자로 상품을 추천받고 자사 쇼핑몰에서 결제하는 서비스 추진",
       "src": "ehdwl",
       "url": "https://t.me/ehdwl/11423"
     },
     {
       "t": "AMZN",
-      "title": "Amazon Signs a 20-Year, 1,872 MW Nuclear Deal, Sending Vistra Stock Up 5%",
-      "src": "Yahoo",
+      "title": "아마존과 비스트라, 펜실베이니아 원전 부지에 소형모듈원자로 12기 검토",
+      "src": "GuruFocus",
       "url": "https://finnhub.io/api/news?id=0539d6c3ba90353c46eadb0d3d385605ba7496f81151e1780589bb7dab16b585"
     },
     {
       "t": "AMZN",
-      "title": "Amazon Stock Rises as It Locks In 1,872 MW of Nuclear Power",
-      "src": "Yahoo",
+      "title": "아마존의 원전 전력 구매, 2027년 시작해 2029년 1,872MW로 확대",
+      "src": "GuruFocus",
       "url": "https://finnhub.io/api/news?id=bf22954737d45e9f9ef038c5fa40eb95a6d6626414fead4d75fa87f3f105cf11"
     },
     {
       "t": "AMZN",
-      "title": "Amazon Ends Ban On Outside AI Agents With Partnership With Startup Instinct",
-      "src": "Yahoo",
+      "title": "아마존, 외부 AI 비서 인스팅트에 알렉사 쇼핑 추천 기능 개방",
+      "src": "Stocktwits",
       "url": "https://finnhub.io/api/news?id=1dab303bf2022d847932a8ddea98aa6b3f668f714f9b492a36b028ac8a9ef773"
     },
     {
       "t": "AMZN",
-      "title": "Vistra Jumped Nearly 7% on a 20-Year Amazon Nuclear Deal. The Stock Makes Up About 3% of the Utilities ETF XLU",
-      "src": "Yahoo",
+      "title": "아마존과 20년 공급 계약 맺은 비스트라 급등, 유틸리티 ETF에도 영향",
+      "src": "24/7 Wall St.",
       "url": "https://finnhub.io/api/news?id=c946bb97fbb4284abaab71a06487d0cdb07658226e9b7290574149e35abf2b40"
     },
     {
       "t": "NVDA",
-      "title": "[삼성전기, 엔비디아 루빈 GPU용 FC-BGA 샘플 생산 개시…2027년 하반기 양산 예정] * 엔비디아 차세대 GPU용 패키지 기판 생산 - 삼성전기는 12월 18일 세종사업장에서 엔비디아 차세대 루빈(Rubin) GPU용 FC-BGA 샘플 생산 기념식 개최 - 아",
+      "title": "삼성전기, 엔비디아 루빈용 기판 시제품 생산 시작…2027년 하반기 양산 계획",
       "src": "hana_us_stock",
       "url": "https://t.me/hana_us_stock/11406"
     },
     {
       "t": "NVDA",
-      "title": "Nvidia's $422,000 Tax Bill On A $2.4 Million Sale",
-      "src": "Yahoo",
+      "title": "엔비디아 주식 240만 달러 매도 시 세금 42만 달러가 예상되는 부부 사례",
+      "src": "Trefis",
       "url": "https://finnhub.io/api/news?id=b69b6b60b70334267b585ac493a70d76ef70e3578a375ea1589e7c0d8a61b9a2"
     },
     {
       "t": "NVDA",
-      "title": "28 of 30 Chip Stocks Are Now Beating Nvidia",
-      "src": "Yahoo",
+      "title": "올해 필라델피아 반도체지수 30종목 중 28개가 엔비디아 수익률 앞서",
+      "src": "24/7 Wall St.",
       "url": "https://finnhub.io/api/news?id=703f49351a93b998dfaee7437eb64b2906a29073b3f2d1f6bc3461beecd47759"
     },
     {
       "t": "NVDA",
-      "title": "Cathie Wood Dumps Nearly $50 Million Worth of Nvidia Stock",
-      "src": "Yahoo",
+      "title": "캐시 우드의 아크, 지난주 엔비디아 주식 4,890만 달러어치 매도",
+      "src": "GuruFocus",
       "url": "https://finnhub.io/api/news?id=07f95a699f0d48df3a3a58f492b6c0d62c9e35769036b26e63e5e2f114e39931"
     },
     {
       "t": "NVDA",
-      "title": "Huang apologizes to Nvidia staff, says he’s \"all in\"",
-      "src": "Yahoo",
+      "title": "젠슨 황, 엔비디아 임직원에게 사과하고 조직 신뢰 회복 약속",
+      "src": "Investing.com",
       "url": "https://finnhub.io/api/news?id=2274bbac01b42f562774fc7384147548d4853821b3c1765a661c8c373df33053"
     },
     {
       "t": "SPCX",
-      "title": "💡 💡 💡 💡 💡 💡 스페이스X가 스타십의 16번째 시험비행을 위한 발사에 성공.",
+      "title": "스페이스X, 스타십 16번째 시험비행을 위한 발사에 성공",
       "src": "insidertracking",
       "url": "https://t.me/insidertracking/72195"
     },
     {
       "t": "SPCX",
-      "title": "Why Is SpaceX Worth 34 Times Paccar?",
-      "src": "Yahoo",
+      "title": "매출 비슷한 스페이스X와 트럭 제조사 파카, 기업가치는 왜 34배 차이 날까",
+      "src": "Trefis",
       "url": "https://finnhub.io/api/news?id=184b413a0fa7f222542960428d5589e0b5ba4758b9bbdb35a4dd6ceb2d92f708"
     },
     {
       "t": "SPCX",
-      "title": "This SpaceX Solar Supplier Is Up 3,300% This Year. Elon Musk’s Company Could Become Its Biggest Shareholder",
-      "src": "Yahoo",
+      "title": "스페이스X, 독일 태양광 장비사 징굴루스 주식을 주당 2유로에 살 권리 확보",
+      "src": "Benzinga",
       "url": "https://finnhub.io/api/news?id=ccb63b56faf9fb0e4001f1d9667bb6449f8844446f159b6d11587022867db5cc"
     },
     {
       "t": "SPCX",
-      "title": "Elon Musk’s SpaceX Could Reach $500 in 2027, Says JPMorgan. Here’s the One Shift Behind the Call",
-      "src": "Yahoo",
+      "title": "JP모건, AI 사업 성장 기대에 스페이스X 목표가 240달러에서 500달러로 상향",
+      "src": "24/7 Wall St.",
       "url": "https://finnhub.io/api/news?id=04732126adea0c735e482bc3eb115029103bd5ca52e27a260dbec17e2bb7dbce"
     },
     {
       "t": "SPCX",
-      "title": "SpaceX shares arrive in Trump Accounts ahead of schedule - CNBC",
-      "src": "Yahoo",
+      "title": "미국 아동용 투자계좌에 스페이스X 주식 지급, 예정보다 하루 앞당겨 시작",
+      "src": "CNBC·인베스팅닷컴",
       "url": "https://finnhub.io/api/news?id=165ceeb2c20c801c0a68741c0cdd8486940bd4bcc78903b2ea0b2e85fc4b1948"
     }
   ],
-  "notice": "경제지표 미수신 · 일부 지수는 기기에서 조회"
+  "notice": ""
 }
