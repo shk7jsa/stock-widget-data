@@ -70,6 +70,15 @@ class CopyTests(unittest.TestCase):
         self.assertIn("에너지",sections["up"])
         self.assertIn("국채 금리",sections["sum"])
 
+    def test_cent_differences_do_not_change_published_copy(self):
+        old=dict(close=290.16,pct=2.72,chg=7.67)
+        quote=dict(close=290.15,pct=2.71,chg=7.66)
+        build_data.keep_consistent_close(quote,old)
+        self.assertEqual(quote,old)
+        changed=dict(close=292.11,pct=3.41)
+        build_data.keep_consistent_close(changed,old)
+        self.assertEqual(changed["close"],292.11)
+
     def test_close_after_market_only(self):
         today = datetime(2026,12,21,17,tzinfo=build_data.NY)
         end = today.replace(hour=16).timestamp()

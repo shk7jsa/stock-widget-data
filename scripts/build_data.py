@@ -117,6 +117,16 @@ def telegram(channel):
     return out
 
 
+def keep_consistent_close(stock, prior):
+    # Do not change an already posted close for the same session on cent-level
+    # feed discrepancies. Keep the matching change and percentage together.
+    a, b = stock.get("close"), prior.get("close")
+    if a and b and abs(a-b)<=.020001 and prior.get("pct") is not None:
+        for field in ("close","pct","chg"):
+            if prior.get(field) is not None:
+                stock[field]=prior[field]
+
+
 def collect(t):
     stock = dict(t=t, pc=None, event="", short="", why="", **prices[t])
     q = fin("quote?symbol="+t) or {}
@@ -228,6 +238,10 @@ if __name__ == "__main__":
         free=[]
     econ=free if any(x["act"]!="–" for x in free) else (econ[:4] or free)
     print("Collected news:", {t:sum(x["t"]==t for x in news) for t in tickers})
+    if old.get("day")==day:
+        posted={x["t"]:x for x in old.get("stocks",[])}
+        for stock in stocks:
+            keep_consistent_close(stock,posted.get(stock["t"],{}))
     mood,titles=analyze(fetch,day,stocks,idx,brief,news)
     same=old.get("day")==day and os.getenv("PREVIEW")!="true"
     news=translated_news(news,titles,old.get("news",[]) if same else [])

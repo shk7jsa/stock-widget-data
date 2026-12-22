@@ -179,6 +179,9 @@ def translate(fetch, news, deadline):
             out = generate(fetch,instruction,data,keys,65*len(keys)+80,min(deadline,time.monotonic()+175))
             for k in keys:
                 value=out.get(k,"")
+                value=re.sub(r"\bNVIDIA\b","엔비디아",value,flags=re.I)
+                if re.search(r"Gemini Helium",source[k][1]+" "+source[k][2],re.I):
+                    value=re.sub(r"(?:Gemini|제미나이)\s*(?:Helium|헬리(?:움|엄|윰|음|륨)?|헬륨)", "제미나이 헬륨",value,flags=re.I)
                 if headline(value) and value not in done.values():
                     done[k]=value
         print("Korean headlines after pass",attempt+1,len(done),"/",len(news))
@@ -204,6 +207,11 @@ def analyze(fetch,day,stocks,idx,brief,news):
         prompt+=" sum은 마감 개요, up은 호재, down은 악재다. 요청한 각 번호에 실제 자료에서 확인한 서로 다른 사실을 27~40자 한 문장으로 쓴다."
     values=generate(fetch,prompt,data,fields,220+200*len(missing),stop)
     head=values.get("head","")
+    topic=next((m[1].strip() for text in brief if (m:=re.search(r"변화요인\s*[:：]\s*([^,·]{4,18})[,·]",text))),None)
+    if topic and korean(topic,3):
+        head=topic
+    elif re.search(r"반납|전환|급락|급등",head):
+        head="미국 증시 마감"
     mood["head"]=head if korean(head,3) and len(head)<=18 else "미국 증시 마감"
     for k in missing:
         lines=[values.get(k+str(i),"") for i in (1,2,3)]
