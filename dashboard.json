@@ -1,204 +1,212 @@
 {
-  "day": "2026-12-21",
-  "at": "2026-12-22T02:02:05+00:00",
+  "day": "2026-12-22",
+  "at": "2026-12-22T21:42:39+00:00",
   "idx": [
     {
       "name": "S&P500",
-      "close": 7349.16,
-      "pct": 0.66
+      "close": 7318.07,
+      "pct": -0.42
     },
     {
       "name": "나스닥",
-      "close": 25017.28,
-      "pct": 0.52
+      "close": null,
+      "pct": null
     }
   ],
   "stocks": [
     {
       "t": "GOOGL",
-      "pc": 0.39,
+      "pc": 0.52,
       "event": "",
-      "short": "제미나이 비용 절감 기대",
-      "why": "제미나이 헬륨이 적은 비용으로 복잡한 코딩 작업을 처리한다는 평가가 나왔다. 장중 296.69달러까지 오른 뒤 상승폭을 줄여 290.16달러에 마감했다.",
-      "close": 290.16,
-      "low": 288.48,
-      "high": 296.69,
-      "chg": 7.67,
-      "pct": 2.72
+      "short": "관련 뉴스 보기",
+      "why": "Google의 200억 달러 AI 예산에 대한 우려\n장중 286.72~290.17달러 사이에서 거래됐고 전일보다 0.08% 내려 289.92달러에 마감했다.",
+      "close": 289.92,
+      "low": 286.72,
+      "high": 290.17,
+      "chg": -0.24,
+      "pct": -0.08
     },
     {
       "t": "AMZN",
-      "pc": 0.51,
+      "pc": 0.4,
       "event": "",
-      "short": "원전 전력 20년 계약",
-      "why": "아마존은 비스트라와 20년간 원전 전력 1,872MW를 확보하는 계약을 맺었다. 외부 AI 비서를 통한 쇼핑 제휴도 발표했고, 주가는 장중 고점 부근에서 마감했다.",
-      "close": 269.62,
-      "low": 267.03,
-      "high": 270.2,
-      "chg": 5.24,
-      "pct": 1.98
+      "short": "관련 뉴스 보기",
+      "why": "AMZN, 클라우드 사업 확장 기대, 20년간 보유할 대형 성장 주식\n장중 269.88~273.02달러 사이에서 거래됐고 전일보다 1.19% 올라 272.83달러에 마감했다.",
+      "close": 272.83,
+      "low": 269.88,
+      "high": 273.02,
+      "chg": 3.21,
+      "pct": 1.19
     },
     {
       "t": "NVDA",
-      "pc": 0.56,
+      "pc": 0.68,
       "event": "",
-      "short": "중국 규제 우려에 등락",
-      "why": "중국향 H200 매출을 이미 실적 전망에서 제외해 추가 충격은 작을 수 있다는 평가가 나왔다. 장중 145.93달러까지 올랐지만 한때 하락 전환한 뒤 0.16% 상승에 그쳤다.",
-      "close": 141.44,
-      "low": 140.19,
-      "high": 145.93,
-      "chg": 0.22,
-      "pct": 0.16
+      "short": "관련 뉴스 보기",
+      "why": "엔비디아, AI 인프라 기업, 크레딧 스프레드 추이. 엔비디아 반락 시도, AI 인프라 시장 전망",
+      "close": null,
+      "low": null,
+      "high": null,
+      "chg": null,
+      "pct": null
     },
     {
       "t": "SPCX",
-      "pc": 0.68,
+      "pc": 0.42,
       "event": "",
-      "short": "스타십 발사에도 하락",
-      "why": "스타십 16차 시험비행 발사 소식에도 주가는 장중 156.76달러에서 150.83달러까지 밀렸다. 종가는 전일보다 1.45% 낮았고 하락의 직접 원인은 확인되지 않았다.",
-      "close": 151.77,
-      "low": 150.83,
-      "high": 156.76,
-      "chg": -2.23,
-      "pct": -1.45
+      "short": "관련 뉴스 보기",
+      "why": "SPCX: 신용평가사 간 AI 반도체 담보 금융 투자 이견, 440억 달러 규모 조달에 영향. SPCX: 2027년 종가 예측, 투자 위험 부각",
+      "close": null,
+      "low": null,
+      "high": null,
+      "chg": null,
+      "pct": null
     }
   ],
   "mood": {
-    "head": "빅테크 강세, 장비주 약세",
-    "sum": "S&P 500은 0.66%, 나스닥은 0.52% 올랐다.\n미 국채 10년물 금리가 5%를 넘자 나스닥은 장중 상승분을 반납했다.\n장 막판 에너지·산업재로 매수세가 번지며 두 지수 모두 상승 마감했다.",
-    "up": "알파벳은 제미나이 헬륨의 코딩 비용 절감 효과가 주목받으며 2.72% 올랐다.\n아마존도 원전 전력 구매 계약을 발표한 날 1.98% 상승했다.\nMS와 메타도 각각 1% 넘게 올라 지수 상승을 도왔다.",
-    "down": "미 상원을 통과한 대중 수출 규제안에 반도체 장비주가 약세를 보였다.\n기존 장비의 수리와 소프트웨어 갱신에도 허가가 필요해지면 서비스 매출이 줄 수 있다.\nKLA는 3.78%, 램리서치는 3.07% 내렸다."
+    "sum": "S&P500 지수는 전일 대비 -0.42%인 7,318.07에 마감했다.\n한편, 12월 소비자신뢰지수는 92.2로 예상(101.8)을 크게 하회.\n앤트로픽은 나스닥100 편입 이후 차익실현 매물이 지속되며 급락.",
+    "up": "아마존 주가는 1.19% 올라 272.83달러로 마감했다.\n이란 혁명수비대가 호르무즈 해협에서 유조선 4척에 화재가 발생했다고 주장하자 국제유가는 장중 3% 넘게 상승.\n호주 달러는 통화정책의사록 공개 후 조기 금리 인하 기대가 약화되자 강세.",
+    "down": "알파벳 주가는 0.08% 내려 289.92달러로 마감했다.\n가계소득에 대한 순기대치는 +6.2%p를 유지했고 1년 기대인플레이션은 5.4%로 3개월 연속 하락.\n인텔은 중국에서 대규모 AI 반도체 구매 약정 확보 보도에도 부진.",
+    "head": "미-중 무역 갈등 재확산"
   },
+  "marketSources": [
+    "https://t.me/ehdwl/11426",
+    "https://t.me/ehdwl/11427",
+    "https://t.me/ehdwl/11428",
+    "https://t.me/ehdwl/11429",
+    "https://t.me/insidertracking/72250",
+    "https://t.me/insidertracking/72256"
+  ],
   "econ": [
     {
-      "name": "시카고 연은 국가활동지수",
-      "act": "-0.15",
-      "fc": "–",
-      "prev": "0.00",
+      "name": "소비자신뢰",
+      "act": "–",
+      "prev": "103.3",
+      "fc": "101.6",
       "dir": 0
     }
   ],
   "news": [
     {
       "t": "GOOGL",
-      "title": "구글이 이끈 장 초반 상승세, 국채 금리 5% 돌파에 한때 주춤",
-      "src": "ehdwl",
-      "url": "https://t.me/ehdwl/11422"
+      "url": "https://finnhub.io/api/news?id=b067fe64dcf6796e0ee2fa603eeee62970386f48d0de16cf50d1f7b67ed9ba73",
+      "src": "Yahoo",
+      "title": "Google의 200억 달러 AI 예산에 대한 우려"
     },
     {
       "t": "GOOGL",
-      "title": "899달러 구글북, 앱스 랩으로 리눅스 데스크톱 앱 설치 지원",
-      "src": "TheStreet",
-      "url": "https://www.thestreet.com/investing/google-fixes-a-major-weakness-in-its-899-laptop-bet"
+      "url": "https://finnhub.io/api/news?id=d1b487fbd32fecb613c5b009948556743b4e52e23acc1aeef521ec4ad75fdb1c",
+      "src": "Yahoo",
+      "title": "AI 주식이 네이버를 2027년에 이어붙일 수 있을까? (힌트: 알파벳 또는 브로드컴이 아니라)"
     },
     {
       "t": "GOOGL",
-      "title": "구글, 여러 AI 에이전트의 협업과 코딩에 특화한 제미나이 헬륨 공개",
-      "src": "GuruFocus",
-      "url": "https://finnhub.io/api/news?id=472272f4f64ec773f760db4cb09eac4adccf91fe25c300d3b408305121c0732d"
+      "url": "https://finnhub.io/api/news?id=2215be26a10ad6d5e3c09b50ce18fa55522ee5f1a657e4442e1292288a4526ae",
+      "src": "Yahoo",
+      "title": "Former Google 엔지니어는 AI 위험에 대해 고립, 2명 더는 같은 이유로 퇴사"
     },
     {
       "t": "GOOGL",
-      "title": "제미나이 헬륨의 비용 절감 효과에 주목한 투자자들, 알파벳 주가 강세",
-      "src": "The Motley Fool",
-      "url": "https://finnhub.io/api/news?id=c627d523ee9298cf910aa632eae15bcde35ac9e54893203aa83c4e27b80aa0c3"
+      "url": "https://finnhub.io/api/news?id=8b5823b6fea42a45e43c93e80836e8607a6c8486f019be7c083742ed894c407d",
+      "src": "Yahoo",
+      "title": "음성 인식 시장 2034년 515억 달러로 확대"
     },
     {
       "t": "GOOGL",
-      "title": "잉그램 마이크로, 구글 클라우드와 중소기업용 AI 솔루션 유통 확대",
-      "src": "Yahoo Finance",
-      "url": "https://finnhub.io/api/news?id=ba132523af85f14571ca3ed6c79f8aca672fecee5aa81789c9ebc3eb2cf8883a"
+      "url": "https://finnhub.io/api/news?id=31d9cb7b748eb6ecdeefd69bc26a517641bdfc01c439792b23ecf9bf28b1d4a7",
+      "src": "Yahoo",
+      "title": "알파벳이 2026년에 높아질 수 있는 3 가지 요인, 황 인터뷰 요약"
     },
     {
       "t": "AMZN",
-      "title": "아마존, 문자로 상품을 추천받고 자사 쇼핑몰에서 결제하는 서비스 추진",
-      "src": "ehdwl",
-      "url": "https://t.me/ehdwl/11423"
+      "url": "https://finnhub.io/api/news?id=c24fe9901b02fd7bdb434223ee7ce68ce6dfe11cc1d2d9db6ae440acbb497a1a",
+      "src": "Yahoo",
+      "title": "AMZN, 클라우드 사업 확장 기대, 20년간 보유할 대형 성장 주식"
     },
     {
       "t": "AMZN",
-      "title": "아마존과 비스트라, 펜실베이니아 원전 부지에 소형모듈원자로 12기 검토",
-      "src": "GuruFocus",
-      "url": "https://finnhub.io/api/news?id=0539d6c3ba90353c46eadb0d3d385605ba7496f81151e1780589bb7dab16b585"
+      "url": "https://finnhub.io/api/news?id=2d267093e164382531312804134ebff1226788261aa6922e436838f5103ba466",
+      "src": "Yahoo",
+      "title": "AMZN, Vistra 보유로 수익성 확보 가능성, AI의 전력 수요에 기반한 투자"
     },
     {
       "t": "AMZN",
-      "title": "아마존의 원전 전력 구매, 2027년 시작해 2029년 1,872MW로 확대",
-      "src": "GuruFocus",
-      "url": "https://finnhub.io/api/news?id=bf22954737d45e9f9ef038c5fa40eb95a6d6626414fead4d75fa87f3f105cf11"
+      "url": "https://finnhub.io/api/news?id=f2f36682b57b06387fdb41b649947553d88719f76f46ed910ea2e742cb3e1ace",
+      "src": "Yahoo",
+      "title": "AMZN, 파산 위험 줄이기 위한 Vistra와 X-energy 협약 체결"
     },
     {
       "t": "AMZN",
-      "title": "아마존, 외부 AI 비서 인스팅트에 알렉사 쇼핑 추천 기능 개방",
-      "src": "Stocktwits",
-      "url": "https://finnhub.io/api/news?id=1dab303bf2022d847932a8ddea98aa6b3f668f714f9b492a36b028ac8a9ef773"
+      "url": "https://finnhub.io/api/news?id=597cc7fcdcfc86145585e55aa5f540ec64cadafc97368df3947f4776fd7d054e",
+      "src": "Yahoo",
+      "title": "AMZN, COST, WMT, TGT 주목: 미국 연휴 소비 증가, 마스터카드 데이터 기반"
     },
     {
       "t": "AMZN",
-      "title": "아마존과 20년 공급 계약 맺은 비스트라 급등, 유틸리티 ETF에도 영향",
-      "src": "24/7 Wall St.",
-      "url": "https://finnhub.io/api/news?id=c946bb97fbb4284abaab71a06487d0cdb07658226e9b7290574149e35abf2b40"
+      "url": "https://finnhub.io/api/news?id=37f7dafc51c313466579d2b90648d7e080a88f5b3232d5897749ce4ede90c1db",
+      "src": "Yahoo",
+      "title": "AMZN, 인스트 앤트와 협력, 실시간 쇼핑봇 활용 가능성"
     },
     {
       "t": "NVDA",
-      "title": "삼성전기, 엔비디아 루빈용 기판 시제품 생산 시작…2027년 하반기 양산 계획",
+      "url": "https://t.me/hana_us_stock/11419",
       "src": "hana_us_stock",
-      "url": "https://t.me/hana_us_stock/11406"
+      "title": "엔비디아, AI 인프라 기업, 크레딧 스프레드 추이"
     },
     {
       "t": "NVDA",
-      "title": "엔비디아 주식 240만 달러 매도 시 세금 42만 달러가 예상되는 부부 사례",
-      "src": "Trefis",
-      "url": "https://finnhub.io/api/news?id=b69b6b60b70334267b585ac493a70d76ef70e3578a375ea1589e7c0d8a61b9a2"
+      "url": "https://finnhub.io/api/news?id=15ba60bd51acfebc37f2a75c9e311b22ac3b3bed1442778413bd348fd3fd7f17",
+      "src": "Yahoo",
+      "title": "엔비디아 반락 시도, AI 인프라 시장 전망"
     },
     {
       "t": "NVDA",
-      "title": "올해 필라델피아 반도체지수 30종목 중 28개가 엔비디아 수익률 앞서",
-      "src": "24/7 Wall St.",
-      "url": "https://finnhub.io/api/news?id=703f49351a93b998dfaee7437eb64b2906a29073b3f2d1f6bc3461beecd47759"
+      "url": "https://finnhub.io/api/news?id=01d6d5eac31e74a166cf3182d7a0a2d4c0f09ca0144cc62b916587e9946537f0",
+      "src": "Yahoo",
+      "title": "엔비디아 주가 41% 하락, 반락 시도 진행 중"
     },
     {
       "t": "NVDA",
-      "title": "캐시 우드의 아크, 지난주 엔비디아 주식 4,890만 달러어치 매도",
-      "src": "GuruFocus",
-      "url": "https://finnhub.io/api/news?id=07f95a699f0d48df3a3a58f492b6c0d62c9e35769036b26e63e5e2f114e39931"
+      "url": "https://finnhub.io/api/news?id=3375185770a99b5e9851ba1915831e0cec63bdd9a9c2c5a5e29cf19212d72f59",
+      "src": "Yahoo",
+      "title": "엔비디아, 반락 시도, 기술 판매 하락"
     },
     {
       "t": "NVDA",
-      "title": "젠슨 황, 엔비디아 임직원에게 사과하고 조직 신뢰 회복 약속",
-      "src": "Investing.com",
-      "url": "https://finnhub.io/api/news?id=2274bbac01b42f562774fc7384147548d4853821b3c1765a661c8c373df33053"
+      "url": "https://finnhub.io/api/news?id=a6244ffb88884835cca385f5defa26c6698db3e3d1bc9a320e262316bf786867",
+      "src": "Yahoo",
+      "title": "엔비디아, 금융 등급 하락, AI 인프라 시장 전망"
     },
     {
       "t": "SPCX",
-      "title": "스페이스X, 스타십 16번째 시험비행을 위한 발사에 성공",
-      "src": "insidertracking",
-      "url": "https://t.me/insidertracking/72195"
+      "url": "https://t.me/hana_us_stock/11427",
+      "src": "hana_us_stock",
+      "title": "SPCX: 신용평가사 간 AI 반도체 담보 금융 투자 이견, 440억 달러 규모 조달에 영향"
     },
     {
       "t": "SPCX",
-      "title": "매출 비슷한 스페이스X와 트럭 제조사 파카, 기업가치는 왜 34배 차이 날까",
-      "src": "Trefis",
-      "url": "https://finnhub.io/api/news?id=184b413a0fa7f222542960428d5589e0b5ba4758b9bbdb35a4dd6ceb2d92f708"
+      "url": "https://finnhub.io/api/news?id=c545325975438dd35ac5b69176519dc2c08f1b251352b4faaabcdf7368a6d987",
+      "src": "Yahoo",
+      "title": "SPCX: 2027년 종가 예측, 투자 위험 부각"
     },
     {
       "t": "SPCX",
-      "title": "스페이스X, 독일 태양광 장비사 징굴루스 주식을 주당 2유로에 살 권리 확보",
-      "src": "Benzinga",
-      "url": "https://finnhub.io/api/news?id=ccb63b56faf9fb0e4001f1d9667bb6449f8844446f159b6d11587022867db5cc"
+      "url": "https://finnhub.io/api/news?id=8a1f36f2906d61d4471c31e53a370e7efcc18896d6783e72e4c6b33d78a0de19",
+      "src": "Yahoo",
+      "title": "스파이크와 테슬라의 2027년 전망"
     },
     {
       "t": "SPCX",
-      "title": "JP모건, AI 사업 성장 기대에 스페이스X 목표가 240달러에서 500달러로 상향",
-      "src": "24/7 Wall St.",
-      "url": "https://finnhub.io/api/news?id=04732126adea0c735e482bc3eb115029103bd5ca52e27a260dbec17e2bb7dbce"
+      "url": "https://finnhub.io/api/news?id=150acdbf911057ea3f261b8ebc612651b0228ed7a1ef6b8ea651c2602dad98bc",
+      "src": "Yahoo",
+      "title": "SPCX: SpaceX의 데이터 센터 비용 증가, Citrini의 3개 주식 수익 가능성 예상"
     },
     {
       "t": "SPCX",
-      "title": "미국 아동용 투자계좌에 스페이스X 주식 지급, 예정보다 하루 앞당겨 시작",
-      "src": "CNBC·인베스팅닷컴",
-      "url": "https://finnhub.io/api/news?id=165ceeb2c20c801c0a68741c0cdd8486940bd4bcc78903b2ea0b2e85fc4b1948"
+      "url": "https://finnhub.io/api/news?id=52fec0b9e0f7ee83b6ae4190ea4a251e968faf64003a9c6b526a0c03a2266827",
+      "src": "Yahoo",
+      "title": "SPCX: SpaceX의 상장이 Rocket Lab 주식에 미치는 영향, 투자 기대감 부족"
     }
   ],
-  "notice": ""
+  "notice": "발표치 미수신 · Forex Factory 일정 기준 · 일부 지수는 기기에서 조회"
 }
