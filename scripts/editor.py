@@ -1,6 +1,7 @@
 """Produce Korean copy from market briefs, prices and article excerpts."""
 import json
 from itertools import combinations
+from newsroom import canonical, similar, tidy, faithful, blurb, close_driver, sourced_sentence, cause_label, NOISE
 import re
 import time
 
@@ -15,7 +16,7 @@ def korean(text, minimum=8):
 
 
 def headline(text):
-    return (korean(text) and 12 <= len(text) <= 55 and "\n" not in text
+    return (korean(text) and not re.search(NOISE,text) and 12 <= len(text) <= 55 and "\n" not in text
             and not text.endswith(("...", "…")) and not re.search(r"https?://", text))
 
 
@@ -28,8 +29,10 @@ def complete_section(text):
 def complete_report(report):
     news = report.get("news", [])
     return (all(complete_section(report.get("mood", {}).get(k)) for k in SECTIONS)
-            and all(headline(n.get("title")) and n.get("url") for n in news)
-            and len({n["url"] for n in news}) == len(news) == 20
+            and all(headline(n.get("title")) and canonical(n.get("url","")) for n in news)
+            and len({n["title"] for n in news})==20
+            and len({canonical(n["url"]) for n in news}) == len(news) == 20
+            and not any(a["t"]==b["t"] and similar(a["t"],a["title"],b["title"]) for a,b in combinations(news,2))
             and all(sum(n.get("t")==ticker for n in news)==5
                     for ticker in ("GOOGL","AMZN","NVDA","SPCX")))
 
@@ -40,10 +43,11 @@ def translated_news(items, titles, prior):
     news = []
     seen = set()
     def add(item, title):
-        if (headline(title) and item["url"] not in seen
+        if (headline(title) and canonical(item["url"]) and canonical(item["url"]) not in seen
+                and not any(n["title"]==title or (n["t"]==item["t"] and similar(item["t"],title,n["title"])) for n in news)
                 and sum(n["t"]==item["t"] for n in news)<5):
             news.append(dict(t=item["t"],url=item["url"],src=item["src"],title=title))
-            seen.add(item["url"])
+            seen.add(canonical(item["url"]))
     for item,title in zip(items,titles):
         if not headline(title):
             title=existing.get((item["t"],item["url"]),item["title"])
@@ -161,47 +165,46 @@ def generate(fetch, prompt, data, fields, limit, deadline):
 
 def translate(fetch, news, deadline):
     # Separate translation from market synthesis. Keys always refer to the same URL.
-    source = {f"기사{i:02}":[n["t"],n["title"],n.get("context","")[:105]] for i,n in enumerate(news)}
-    done = {k:v[1] for k,v in source.items() if headline(v[1])}
-    prompt = """한국 경제신문의 번역 편집자로서 각 기사 제목을 자연스러운 한국어로 번역한다.
-각 키의 값은 종목 코드, 원문 제목, 해당 기사의 참고용 요약이다. 요약에서 확인한 구체적인 내용을 반영한다. 같은 키에 그 기사의 한국어 제목 한 줄만 쓴다.
-기업명은 한글로, 원문의 금액과 단위, 시점, 전망 여부를 정확하게 유지한다.
-종목명을 살리고 다른 기사의 정보는 섞지 말 것.
-영문 원문을 복사하지 말 것. 긴 한국어 글도 해당 종목을 중심으로 25~42자의 완결된 제목으로 요약한다."""
-    for attempt, batch in enumerate([5, 3, 1]):
-        todo = [k for k in source if k not in done]
-        if not todo or time.monotonic() >= deadline:
-            break
-        for start in range(0,len(todo),batch):
-            keys = todo[start:start+batch]
-            data = {k:source[k] for k in keys}
-            instruction = prompt if not attempt else "다음 기사마다 한글로 상세한 제목을 작성하세요. 영어 출력 금지. "+prompt
-            out = generate(fetch,instruction,data,keys,65*len(keys)+80,min(deadline,time.monotonic()+175))
-            for k in keys:
-                value=out.get(k,"")
-                value=re.sub(r"\bNVIDIA\b","엔비디아",value,flags=re.I)
-                if re.search(r"Gemini Helium",source[k][1]+" "+source[k][2],re.I):
-                    value=re.sub(r"(?:Gemini|제미나이)\s*(?:Helium|헬리(?:움|엄|윰|음|륨)?|헬륨)", "제미나이 헬륨",value,flags=re.I)
-                if headline(value) and value not in done.values():
-                    done[k]=value
-        print("Korean headlines after pass",attempt+1,len(done),"/",len(news))
-    return [done.get(k,"") for k in source]
+    titles=[""]*len(news)
+    for i,n in enumerate(news):
+        if headline(n["title"]):
+            titles[i]=n["title"]
+    prompt="""금융 기사 한 건을 한국어 신문 제목으로 번역한다. 종목에 대한 원문만 사용한다.
+주어와 서술어를 맞춘다. 핵심 사건을 20~42자로 쓴다. 회사명은 한글로 쓴다.
+금액과 등락률은 생략한다. 투자 의견, 과거 사례와 전망을 현재 사실로 바꾸지 않는다.
+원문으로 뒷받침할 수 없거나 종목이 주인공이 아니면 빈 문자열로 답한다."""
+    # One source per request prevents contamination between stories.
+    # Share the translation budget among tickers even on a slow runner.
+    queues=[[i for i,n in enumerate(news) if n["t"]==t]
+            for t in dict.fromkeys(n["t"] for n in news)]
+    order=[q[j] for j in range(max(map(len,queues),default=0)) for q in queues if j<len(q)]
+    for attempt in range(2):
+        for i in order:
+            n=news[i]
+            if titles[i] or time.monotonic()>=deadline:
+                continue
+            accepted=translated_news(news,titles,[])
+            if sum(x["t"]==n["t"] for x in accepted)>=5:
+                continue
+            key=f"기사{i:02}"
+            data={key:[n["t"],n["title"],n.get("context","")[:160]]}
+            request=prompt if not attempt else prompt+" 핵심 사건 하나만 자연스럽게 요약한다."
+            out=generate(fetch,request,data,[key],110,min(deadline,time.monotonic()+40))
+            title=tidy(out.get(key,""))
+            if headline(title) and faithful(title,n["title"]):
+                titles[i]=title
+    return titles
 
 
-def analyze(fetch,day,stocks,idx,brief,news):
+def analyze(fetch,day,stocks,idx,brief,news,company_notes=None):
     stop = time.monotonic()+715
     titles=translate(fetch,news,stop-315)
     translated=translated_news(news,titles,[])
     mood=anchored_sections(brief,idx,stocks,translated)
-    first={s["t"]:next((n["title"] for n in translated if n["t"]==s["t"]),"")
-           for s in stocks}
-    # Only ask for missing sections. Keep excerpts and closing prices intact.
     missing=[k for k in SECTIONS if not complete_section(mood[k])]
-    fields=["head"]+list(first)+[k+str(i) for k in missing for i in (1,2,3)]
-    data={"마감":idx,"시황":mood,"종목별 제목":first}
-    prompt="""head에는 당일 시장의 핵심 이슈 한 가지를 한글 14자 이하로 쓴다.
-각 종목 코드에는 해당 코드에 연결된 제목만 한글 16자 이내로 요약한다.
-기업명과 주가 등락 설명은 생략하고 구체적인 상품이나 사건을 남긴다. 추정은 쓰지 않는다."""
+    fields=["head"]+[k+str(i) for k in missing for i in (1,2,3)]
+    data={"마감":idx,"시황":mood}
+    prompt="head에는 당일 시장의 핵심 이슈 한 가지를 한글 14자 이하로 쓴다."
     if missing:
         data["자료"]=[v[:630] for v in brief[:2]]
         prompt+=" sum은 마감 개요, up은 호재, down은 악재다. 요청한 각 번호에 실제 자료에서 확인한 서로 다른 사실을 27~40자 한 문장으로 쓴다."
@@ -221,15 +224,15 @@ def analyze(fetch,day,stocks,idx,brief,news):
             lines=[x for x in lines if not re.search(r"상승|강세|급등|호재",x)]
         mood[k]="\n".join(x for x in lines if not re.search(r"미칠 영향|상승 요인|하락 요인|마감 개요|구체적 호재",x))
     for s in stocks:
-        t=s["t"]
-        short=values.get(t,"")
-        s["short"]=short if (first[t] and korean(short,3) and len(short)<=18
-                         and not re.search(r"상승|하락|급락|급등|강세|약세",short)) else "관련 뉴스 보기"
-        s["why"]=""
-        if first[t] and s.get("pct") is not None and s.get("close"):
-            verb="올라" if s["pct"]>0 else "내려"
-            price=(f'전일보다 {abs(s["pct"]):.2f}% {verb} ' if s["pct"] else "전일과 같은 ")+f'{s["close"]:.2f}달러에 마감했다.'
-            if s.get("low") and s.get("high"):
-                price=f'장중 {s["low"]:.2f}~{s["high"]:.2f}달러 사이에서 거래됐고 '+price
-            s["why"]=first[t].rstrip(".")+"\n"+price
+        stock_news=[n for n in translated if n["t"]==s["t"]]
+        notes=company_notes or brief
+        driver=close_driver(s["t"],notes)
+        if driver:
+            s["short"],s["why"]=driver
+        else:
+            s["short"],s["why"]=blurb(s,stock_news)
+            cause=sourced_sentence(s["t"],notes,s.get("pct"))
+            if cause and not any(cause.rstrip(".")==n["title"].rstrip(".") for n in stock_news):
+                s["short"]=cause_label(s["t"],cause) or s["short"]
+                s["why"]=cause
     return mood,titles

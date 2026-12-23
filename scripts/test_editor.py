@@ -26,18 +26,19 @@ class CopyTests(unittest.TestCase):
         news = [dict(t="GOOGL",title="Google fixes a major weakness in its $899 laptop bet",
                      url="https://example.org/laptop",src="A",context="Linux apps"),
                 dict(t="AMZN",title="Amazon signs power deal",url="https://example.org/power",src="B")]
-        ko1 = "구글, 899달러 노트북에서 리눅스 앱 설치 지원"
+        ko1 = "구글, 노트북에서 리눅스 앱 설치 지원"
         ko2 = "아마존, 데이터센터에 원전 전력 구매 계약"
         requests = []
         def respond(url,headers,payload,timeout):
             data = json.loads(payload["messages"][1]["content"])
             requests.append(data)
-            result = {"기사01":ko2, "기사00":news[0]["title"]} if len(requests)==1 else {"기사00":ko1}
+            self.assertEqual(len(data),1)
+            result = {"기사01":ko2} if "기사01" in data else {"기사00":news[0]["title"] if len(requests)==1 else ko1}
             return {"message":{"content":json.dumps(result)}}
         titles = translate(respond,news,time.monotonic()+30)
         self.assertEqual(titles,[ko1,ko2])
-        self.assertEqual(list(requests[1]),["기사00"])
-        self.assertIn("Linux apps",requests[1]["기사00"])
+        self.assertEqual([list(r)[0] for r in requests],["기사00","기사01","기사00"])
+        self.assertIn("Linux apps",requests[2]["기사00"])
         result = translated_news(news,titles,[])
         self.assertEqual([n["url"] for n in result],[n["url"] for n in news])
         self.assertNotIn("context",result[0])

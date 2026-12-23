@@ -12,12 +12,13 @@ from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
+from newsroom import korean_feed, priority, similar, tidy, canonical, NOISE, blurb
 from editor import analyze, translated_news, complete_section, supplement, SECTIONS
 
 NY = ZoneInfo("America/New_York")
 now = dt.datetime.now(NY)
 tickers = ["GOOGL", "AMZN", "NVDA", "SPCX"]
-names = ["Alphabet|Google|구글|알파벳", "Amazon|아마존", "Nvidia|엔비디아", "SpaceX|Starship|Starlink|스페이스X|스타십|스타링크"]
+names = ["Alphabet|Google|구글|알파벳", "Amazon|아마존|AWS", "Nvidia|엔비디아", "SpaceX|Starship|Starlink|스페이스X|스타십|스타링크"]
 key = os.getenv("FINNHUB_API_KEY")
 target = Path("dashboard.json")
 
@@ -113,7 +114,7 @@ def telegram(channel):
         stamp = re.search(r'datetime="([^"]+)', part)
         msg = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', part, re.S)
         if stamp and msg and dt.datetime.fromisoformat(stamp[1]).astimezone(NY).date().isoformat() == day:
-            out.append((clean(msg[1])[:2600], channel, "https://t.me/"+part.split('"')[0]))
+            out.append((clean(msg[1])[:6000], channel, "https://t.me/"+part.split('"')[0]))
     return out
 
 
@@ -149,15 +150,15 @@ def collect(t):
         if day<=e["d"]<=end and t in e.get("s","") and e.get("k")!="econ":
             stock["event"] = (e["d"][5:].replace("-","/")+" "+e["n"])[:20]
             break
-    candidates = []
+    candidates = korean_feed(t,day,fetch)
     items = fin(f"company-news?symbol={t}&from={day}&to={now.date()}")
     for n in items if isinstance(items,list) else []:
-        if n.get("datetime") and date(n["datetime"])>=day:
+        if n.get("datetime") and date(n["datetime"])==day:
             candidates.append((n.get("headline"),n.get("source"),n.get("url"),n.get("summary")))
     rss = fetch(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US",raw=True)
     try:
         for n in ET.fromstring(rss or "").iter("item"):
-            if date(parsedate_to_datetime(n.findtext("pubDate")).timestamp())>=day:
+            if date(parsedate_to_datetime(n.findtext("pubDate")).timestamp())==day:
                 candidates.append((n.findtext("title"),"Yahoo Finance",n.findtext("link"),n.findtext("description")))
     except (ET.ParseError,ValueError,TypeError):
         pass
@@ -191,6 +192,8 @@ if __name__ == "__main__":
         channels = ["ehdwl","hana_us_stock","insidertracking","d_ticker"]
         posts = [p for group in pool.map(telegram,channels) for p in group]
         packs = list(pool.map(collect,tickers))
+    company_notes=[v for v,c,u in posts if c=="ehdwl"]
+    posts=[(text[:2600],channel,url) for text,channel,url in posts]
     market_posts=[p[0] for p in posts if re.search(r"미 증시|미국 증시|특징 종목|미국장|뉴욕증시|나스닥",p[0])]
     market_posts.sort(key=lambda text: (not bool(re.search(r"미 증시|특징 종목",text[:40])), -len(text)))
     market_posts.extend(text for text,channel,url in posts if channel=="ehdwl"
@@ -204,12 +207,16 @@ if __name__ == "__main__":
         related=[]
         for text,channel,url in posts:
             # A name in a long list of unrelated companies isn't a company story.
-            lead=re.sub(r"^[^가-힣a-zA-Z0-9]+","",text).split("]")[0].split(" - ")[0]
+            bracket=re.search(r"\[([^\]]{12,110})\]",text)
+            lead=tidy(bracket[1] if bracket else re.sub(r"^[^가-힣a-zA-Z0-9]+","",text).split(" - ")[0])
             if len(lead)<=125 and re.search(t+"|"+pattern,lead,re.I):
                 related.append((lead,channel,url))
-        for title,src,url,*extra in related[:1]+items+related[1:]:
-            if title and re.search(t+"|"+pattern,title,re.I) and url and url.startswith("https://") and url not in seen:
-                seen.add(url)
+        candidates=sorted(related+items,key=lambda x:-priority(t,x[0] or ""))
+        for title,src,url,*extra in candidates:
+            if title and re.search(t+"|"+pattern,title,re.I) and url and canonical(url) and canonical(url) not in seen:
+                if re.search(NOISE,title) or any(n["t"]==t and similar(t,title,n["title"]) for n in news):
+                    continue
+                seen.add(canonical(url))
                 match=re.search(t+"|"+pattern,title,re.I)
                 snippet=title[max(0,match.start()-35):match.start()+185] if len(title)>220 else title
                 item=dict(t=t,title=snippet,src=(src or "뉴스")[:17],url=url)
@@ -219,7 +226,7 @@ if __name__ == "__main__":
                     if summary:
                         item["context"]=summary if len(summary)<=190 else summary[:190].rsplit(" ",1)[0]
                 news.append(item)
-            if sum(n["t"]==t for n in news)>=5:
+            if sum(n["t"]==t for n in news)>=14:
                 break
     raw = fin(f"calendar/economic?from={day}&to={day}") or {}
     econ=[]
@@ -242,7 +249,7 @@ if __name__ == "__main__":
         posted={x["t"]:x for x in old.get("stocks",[])}
         for stock in stocks:
             keep_consistent_close(stock,posted.get(stock["t"],{}))
-    mood,titles=analyze(fetch,day,stocks,idx,brief,news)
+    mood,titles=analyze(fetch,day,stocks,idx,brief,news,company_notes=company_notes)
     same=old.get("day")==day and os.getenv("PREVIEW")!="true"
     news=translated_news(news,titles,old.get("news",[]) if same else [])
     if same and not complete_section(mood["sum"]) and old.get("mood",{}).get("head"):
@@ -254,14 +261,8 @@ if __name__ == "__main__":
                 mood[k]=previous_text
         mood[k]=supplement(k,mood[k],idx,stocks,news)
     for s in stocks:
-        if same:
-            prior=next((x for x in old["stocks"] if x["t"]==s["t"]),{})
-            if not s.get("short") or s["short"]=="관련 뉴스 보기":
-                s["short"]=prior.get("short") or "관련 뉴스 보기"
-            if not s["why"] and len(prior.get("why") or "")>=35:
-                s["why"]=prior["why"]
-        if not s["why"]:
-            s["why"]=". ".join([n["title"] for n in news if n["t"]==s["t"]][:2])
+        if not s.get("short") or not s.get("why"):
+            s["short"],s["why"]=blurb(s,[n for n in news if n["t"]==s["t"]])
     result=all(complete_section(mood[k]) for k in SECTIONS)
     print("Market sections:",{k:len(mood[k].splitlines()) for k in SECTIONS},"Korean articles:",len(news))
     if os.getenv("PREVIEW")=="true":

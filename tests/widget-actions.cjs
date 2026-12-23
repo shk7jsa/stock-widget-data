@@ -72,6 +72,10 @@ async function tap(id){
 }
 ;(async()=>{
   await render()
+  for(const stock of fixture.stocks){
+    assert(stock.short && stock.short!=="관련 뉴스 보기")
+    assert(labels.includes("📌 "+stock.short))
+  }
   for(const id of ["market","econ","GOOGL","AMZN","NVDA","SPCX"]){
     await tap(id)
     assert(buttons.has("home"))
@@ -81,6 +85,9 @@ async function tap(id){
     if(id.length>=4&&id===id.toUpperCase()){
       const news=fixture.news.filter(n=>n.t===id).slice(0,5)
       assert(news.every(n=>labels.includes(n.title)))
+      const detail=fixture.stocks.find(s=>s.t===id).why
+      assert(detail && labels.includes("📌 "+detail))
+      assert(news.every(n=>!detail.includes(n.title)))
       assert.deepEqual(links,news.map(n=>n.url).filter(u=>/^https:\/\//.test(u)))
     }
     await tap("home")
