@@ -1,9 +1,8 @@
 """Gate UTC schedules at the New York close, including DST changes."""
 import datetime as dt
 import os
-from report_store import LIVE, read
+from report_store import LIVE, full, market_complete, read
 from zoneinfo import ZoneInfo
-from editor import complete_report
 
 NY = ZoneInfo("America/New_York")
 
@@ -47,16 +46,10 @@ def plan(now, report, scheduled=True):
         return "skip"
     if report.get("day")!=local.date().isoformat():
         return "build"
-    stocks=report.get("stocks",[])
-    idx=report.get("idx",[])
-    if (not complete_report(report) or len(stocks)!=4 or len(idx)!=2
-            or any(i.get("close") is None or i.get("pct") is None for i in idx)
-            or any(s.get("close") is None or s.get("pc") is None
-                   or not s.get("why") or not s.get("short") for s in stocks)):
+    if not market_complete(report):
         return "build"
-    if not report.get("econ") or any(e.get("act") in (None,"","–") for e in report["econ"]):
-        return "economy"
-    return "skip"
+    return "skip" if full(report) else "economy"
+
 
 
 if __name__=="__main__":

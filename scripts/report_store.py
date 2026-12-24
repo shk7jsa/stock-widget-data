@@ -55,13 +55,18 @@ def read(path):
         return None
 
 
-def full(data):
-    return bool(data and complete_report(data) and data["mood"]["head"]
+def market_complete(data):
+    return bool(data and len(data.get("idx",[]))==2 and len(data.get("stocks",[]))==4
+                and complete_report(data) and data["mood"].get("head")
                 and all(number(i.get("close")) and number(i.get("pct")) for i in data["idx"])
                 and all(s.get("short") and s.get("why") and
                         all(number(s.get(k)) for k in ("close","low","high","pct","chg","pc"))
-                        for s in data["stocks"])
-                and data.get("econ") and all(e.get("act") not in (None,"","–","-") for e in data["econ"]))
+                        for s in data["stocks"]))
+
+
+def full(data):
+    return bool(market_complete(data) and data.get("econ")
+                and all(e.get("act") not in (None,"","–","-") for e in data["econ"]))
 
 
 def save(path, data):

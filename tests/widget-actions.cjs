@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict")
 const fs=require("node:fs")
 const code=fs.readFileSync("scriptable/StockDashboard.js","utf8")
-const fixture=JSON.parse(fs.readFileSync("dashboard.json"))
+const fixture=JSON.parse(fs.readFileSync("dashboard.last-good.json"))
 const store=new Map()
 const fm={documentsDirectory:()=>"docs",joinPath:(a,b)=>a+"/"+b,
   readString:key=>store.get(key),writeString:(key,value)=>store.set(key,value)}
@@ -34,14 +34,32 @@ class Stack{
   get url(){return this.link}
   layoutVertically(){} layoutHorizontally(){} centerAlignContent(){} addSpacer(){}
 }
-let phase=0,feed=fixture
+let phase=0,feed=fixture,spare=null,closingDay=null
 const urls=[]
 class Request{
   constructor(url){this.url=url}
   async loadJSON(){
     requests++
     urls.push(this.url)
+    if(this.url.includes("dashboard.last-good.json")){
+      assert.equal(this.headers.Accept,"application/vnd.github.raw+json")
+      return structuredClone(spare)
+    }
     if(this.url.includes("dashboard.json"))return structuredClone(feed)
+    if(closingDay&&this.url.includes("interval=1d")){
+      const ts=Date.parse(closingDay+"T21:00:00Z")/1000
+      return {chart:{result:[{timestamp:[ts-86400,ts],indicators:{quote:[
+        {close:[100,120],low:[95,110],high:[110,130]}]}}]}}
+    }
+    if(phase===3){
+      if(this.url.includes("coinbase.com"))return {open:"47000.00",last:"47470.00"}
+      if(this.url.includes("api.stock.naver.com")){
+        const id=this.url.includes(".IXIC")?".IXIC":".INX"
+        return [{worldIndexSymbol:id,localTradedAt:new Date().toISOString(),
+          closePrice:id===".IXIC"?"25,100.21":"7,205.10",fluctuationsRatio:"0.82"}]
+      }
+      return null
+    }
     if(phase===2)return null
     if(this.url.includes("open-meteo"))return {current:{temperature_2m:7+phase,weather_code:0}}
     if(this.url.includes("coingecko"))return {bitcoin:{usd:48000+phase,usd_24h_change:1}}
@@ -111,6 +129,12 @@ async function tap(id){
   store.set(path,JSON.stringify(direct))
   feed=null
   await tap("refresh")
+  assert(labels.includes(fixture.mood.head))
+  assert(labels.some(x=>x.includes("저장본")))
+  // A first install with no prior full snapshot can still show verified prices.
+  store.delete(path+".good")
+  store.set(path,JSON.stringify(direct))
+  await tap("refresh")
   assert(labels.includes("시세만 수신 · 시황 대기"))
   assert(labels.some(s=>s.includes("전일 종가")&&s.includes("뉴스 미수신")))
   assert(!labels.some(s=>s.includes("상세 시세 보기")))
@@ -135,6 +159,49 @@ async function tap(id){
   assert(labels.includes("7,001.00")&&labels.some(x=>x.includes("S&P ⚠")))
   assert(labels.some(x=>x.includes("BTC ⚠"))&&labels.some(x=>x.includes("⚠ 8°")))
   assert(buttons.has("econ"))
+  // No usable main file, no network. The protected snapshot still renders.
+  store.set(path,"{bad")
+  await tap("refresh")
+  assert(labels.includes(fixture.mood.head))
+  assert(labels.some(s=>s.includes("저장본")))
+  await tap("NVDA")
+  assert.equal(links.length,5)
+  await tap("home")
+  // First install with a malformed primary feed and a healthy backup endpoint.
+  store.delete(path)
+  store.delete(path+".good")
+  spare=fixture
+  feed={...fixture,econ:[null]}
+  await tap("refresh")
+  assert(labels.includes(fixture.mood.head))
+  assert(urls.some(s=>s.includes("dashboard.last-good.json")))
+  // A later normal render restores the primary and repopulates the local backup.
+  feed=fixture
+  spare=null
+  await tap("refresh")
+  assert(labels.includes(fixture.mood.head))
+  assert(!labels.some(s=>s.includes("저장본")))
+  assert.equal(JSON.parse(store.get(path+".good")).day,fixture.day)
+  const originalClock=Date.now
+  try{
+    const next=Date.parse(fixture.day)+86400000
+    closingDay=new Date(next).toISOString().slice(0,10)
+    Date.now=()=>next+22*3600000
+    feed=null
+    await render()
+    assert(labels.includes(fixture.mood.head))
+    assert(labels.some(x=>x.includes("저장본")))
+    assert.equal(JSON.parse(store.get(path)).day,fixture.day)
+    assert(!labels.includes("$120.00"))
+  }finally{Date.now=originalClock;closingDay=null}
+  console.log("Passed: local and remote backup, corrupt primary, later prices never mix with older news")
+  phase=3
+  await tap("refresh")
+  assert(labels.includes("$47,470")&&labels.some(x=>x.includes("1.00%")))
+  assert(labels.includes("25,100.21")&&labels.includes("7,205.10"))
+  assert(labels.some(x=>x.includes("나스닥 ⚠")))
+  console.log("Passed: alternative index and BTC feeds")
+  phase=2
   layout="native"
   await render()
   await tap("market")
