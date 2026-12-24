@@ -18,8 +18,11 @@ def plan(now, report, scheduled=True):
     if report.get("day")!=local.date().isoformat():
         return "build"
     stocks=report.get("stocks",[])
-    if (not complete_report(report) or len(stocks)!=4 or
-            any(s.get("close") is None or not s.get("why") for s in stocks)):
+    idx=report.get("idx",[])
+    if (not complete_report(report) or len(stocks)!=4 or len(idx)!=2
+            or any(i.get("close") is None or i.get("pct") is None for i in idx)
+            or any(s.get("close") is None or s.get("pc") is None
+                   or not s.get("why") or not s.get("short") for s in stocks)):
         return "build"
     if not report.get("econ") or any(e.get("act") in (None,"","–") for e in report["econ"]):
         return "economy"

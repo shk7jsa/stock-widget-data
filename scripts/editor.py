@@ -78,9 +78,6 @@ def verified_lines(key, idx, stocks, news):
         name = names[s["t"]]
         verb = "올라" if positive else "내려"
         yield f'{name} 주가는 {abs(s["pct"]):.2f}% {verb} {s["close"]:.2f}달러로 마감했다.'
-        story = next((n for n in news if n["t"]==s["t"] and headline(n["title"])),None)
-        if story:
-            yield "관련 보도 · "+story["title"]
     for s in movers:
         if s.get("high") and s.get("low"):
             yield f'{names[s["t"]]} 주가는 장중 {s["low"]:.2f}~{s["high"]:.2f}달러 사이에서 움직였다.'
@@ -105,29 +102,68 @@ def market_evidence(brief):
     """Select short, self-contained observations in the original Korean."""
     groups={k:[] for k in SECTIONS}
     for post in brief:
+        # Sector headings sometimes carry the reason before a list of movers.
+        for sector,detail in re.findall(r"([가-힣A-Z]{2,12}): ([^.:]{4,36}?차익실현 매물 (?:지속|출회)) [가-힣A-Z]{2,15}\(-[0-9.]+%\)",post):
+            reason=detail.split("차익실현")[0].strip()
+            if reason.endswith(("따른","이후","인한")):
+                groups["down"].append(f"{sector} 관련주에 {reason} 차익 실현 매물이 나왔다.")
+        # The opening headline and the first sentence often share a line.
+        post=re.sub(r"^\d+/\d+ 미 증시,.{1,100}?(?=미 증시는 )","",post)
+        post=re.sub(r"지수 상승이 확대\(다우 [^)]+\)","지수 상승 폭이 커졌다",post)
         sentences=re.split(r"(?<=\.)\s+",post)
         for sentence in sentences:
             sentence=re.sub(r"^(?:여기에|특히|실제|반면|다만|한편|이런 가운데|그러나|더불어)\s+","",sentence)
+            # Extract a stock sentence following a section title, retaining its own subject.
+            if ":" in sentence:
+                m=re.search(r"([가-힣A-Z]{2,15}\([+-][\d.]+%\)(?:은|는|이|가) .+)$",sentence)
+                if m:
+                    sentence=m[1]
             sentence=re.sub(r"\([+-][\d.]+%\)","",sentence)
+            sentence=sentence.replace("급격하게 매물 출회되며","매물이 쏟아지며")
+            sentence=sentence.replace("하락 전환.","하락세로 돌아섰다.").replace("상승 전환.","상승세로 돌아섰다.")
             if not (26<=len(sentence)<=74 and korean(sentence) and sentence.endswith(".")):
                 continue
             if re.search(r"[:*]|https|Vs\.|^(?:이에 |해당 |그동안 |지난 |앞서 |또한 |이와 |이날 |이후 |관련 |기존 )",sentence):
                 continue
-            if re.search(r"나스닥|S&P ?500|다우|지수는 |미 증시",sentence):
+            # A falling yield, currency or option ratio is not a falling stock.
+            if re.search(r"풋/?콜|프리미엄|시간 외|시간외|달러대로|계약의 (풋|콜)옵션|달러화|통화정책의사록|국제유가|유로화|호주 달러", sentence):
+                continue
+            if re.search(r"나스닥|S&P ?500|다우|지수는 |지수 상승 폭|미 증시",sentence):
                 k="sum"
-            elif re.search(r"(상승|강세|급등|반등|견조한 흐름)\.$",sentence):
+            elif re.search(r"(상승|강세|급등|반등|견조한 흐름|상승세로 돌아섰다)\.$",sentence):
                 k="up"
-            elif re.search(r"(하락|약세|부진|급락|하락 마감)\.$",sentence):
+            elif re.search(r"(하락|약세|부진|급락|하락 마감|하락세로 돌아섰다)\.$",sentence):
                 k="down"
             else:
                 continue
+            sentence=re.sub(r"(상승|급등|반등|하락|급락|전환|부진|출발)\.$",r"\1했다.",sentence)
+            sentence=re.sub(r"(강세|약세)\.$",r"\1를 보였다.",sentence)
             if sentence not in groups[k]:
                 groups[k].append(sentence)
     return groups
 
 
+def brief_moves(brief):
+    """Reserve additional signed moves from the closing brief for thin sections."""
+    groups={"up":[], "down":[]}
+    names=set()
+    pattern=r"(?<![가-힣A-Za-z0-9])([가-힣A-Z]{2,15})\(([+-]\d{1,2}\.\d{1,2})%\)"
+    for post in brief:
+        for name,change in re.findall(pattern,post):
+            if name in names or not korean(name,2) or re.search(
+                    r"지수|증시|유가|환율|금리|달러|선물|비율|나스닥|네트웍스$|인터넷$|알파벳|아마존|엔비디아|스페이스X",name):
+                continue
+            if not float(change):
+                continue
+            names.add(name)
+            key,verb=("up","상승") if float(change)>0 else ("down","하락")
+            groups[key].append(f"{name} 주가는 전날보다 {change[1:]}% {verb}했다.")
+    return groups
+
+
 def anchored_sections(brief,idx,stocks,news):
     evidence=market_evidence(brief)
+    moves=brief_moves(brief)
     sections={}
     for k in SECTIONS:
         facts=list(verified_lines(k,idx,stocks,news))
@@ -140,7 +176,13 @@ def anchored_sections(brief,idx,stocks,news):
                 sections[k]=text
                 break
         if k not in sections:
-            sections[k]=supplement(k,"\n".join(evidence[k][:1]),idx,stocks,news)
+            candidates=[*evidence[k][:3],*(first if k!="sum" else []),*moves.get(k,[])[:4]]
+            sections[k]=supplement(k,"\n".join(candidates[:3]),idx,stocks,news)
+            if not complete_section(sections[k]) and len(candidates)>3:
+                for group in combinations(candidates,3):
+                    if complete_section("\n".join(group)):
+                        sections[k]="\n".join(group)
+                        break
     return sections
 
 
@@ -222,7 +264,12 @@ def analyze(fetch,day,stocks,idx,brief,news,company_notes=None):
             lines=[x for x in lines if not re.search(r"하락|약세|급락|감소",x)]
         if k=="down":
             lines=[x for x in lines if not re.search(r"상승|강세|급등|호재",x)]
-        mood[k]="\n".join(x for x in lines if not re.search(r"미칠 영향|상승 요인|하락 요인|마감 개요|구체적 호재",x))
+        clean=[x for x in lines if korean(x,6) and not re.search(r"미칠 영향|상승 요인|하락 요인|마감 개요|구체적 호재",x)]
+        # Keep sourced sentences when local inference fails or produces a fragment.
+        combined=list(dict.fromkeys([*mood[k].splitlines(),*clean]))
+        mood[k]=supplement(k,"\n".join(combined),idx,stocks,translated)
+        if not complete_section(mood[k]):
+            mood[k]="\n".join(combined[:2])
     for s in stocks:
         stock_news=[n for n in translated if n["t"]==s["t"]]
         notes=company_notes or brief

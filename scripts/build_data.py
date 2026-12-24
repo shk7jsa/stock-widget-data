@@ -3,6 +3,8 @@ import datetime as dt
 import html
 import json
 import os
+import math
+from functools import lru_cache
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -66,9 +68,41 @@ def recent_close(t):
         return None, {}
 
 
+@lru_cache(maxsize=6)
+def naver_close(t):
+    """Only use dated, completed US sessions, never intraday or extended quotes."""
+    index = t.startswith("^")
+    symbol = {"^GSPC":".INX", "^IXIC":".IXIC"}.get(t, t+".O")
+    kind = "index" if index else "stock"
+    rows = fetch(f"https://api.stock.naver.com/{kind}/{symbol}/price?pageSize=5&page=1", timeout=6)
+    def number(value):
+        return float(str(value).replace(",", ""))
+    try:
+        a,b = rows[:2]
+        stamp = dt.datetime.fromisoformat(a["localTradedAt"]).astimezone(NY)
+        prev = dt.datetime.fromisoformat(b["localTradedAt"]).astimezone(NY)
+        if (stamp > now or stamp.date() <= prev.date() or stamp.weekday() >= 5
+                or stamp.hour < 16 or (index and a["worldIndexSymbol"] != symbol)):
+            return None, {}
+        close, prior = number(a["closePrice"]), number(b["closePrice"])
+        low, high = number(a["lowPrice"]), number(a["highPrice"])
+        chg = number(a["compareToPreviousClosePrice"])
+        if not (0 < low <= close <= high and prior > 0 and abs(close-prior-chg) <= .011
+                and all(math.isfinite(x) for x in (close,prior,low,high,chg))):
+            return None, {}
+        print("Naver close",t,stamp.date(),close)
+        return str(stamp.date()), dict(close=close,low=low,high=high,chg=round(chg,2),
+                                       pct=round(100*chg/prior,2))
+    except (AttributeError,TypeError,KeyError,ValueError,IndexError):
+        return None, {}
+
+
 def chart(t):
     d,values=daily(t)
     if now.hour>=16 and d!=str(now.date()):
+        alternate,values2=naver_close(t)
+        if alternate==str(now.date()):
+            return alternate,values2
         latest,q=recent_close(t)
         if latest and (not d or latest>d):
             return latest,q
@@ -89,6 +123,9 @@ def daily(t):
                              chg=round(c-p, 2), low=round(q["low"][i], 2), high=round(q["high"][i], 2))
         except (TypeError, KeyError, IndexError, ValueError):
             continue
+    alternate,values=naver_close(t)
+    if alternate and (alternate==str(now.date()) or now.hour<16):
+        return alternate,values
     try:
         if t.startswith("^"):
             series = {"^GSPC":"SP500","^IXIC":"NASDAQCOM"}[t]
@@ -100,7 +137,7 @@ def daily(t):
         a,b = rows[:2]
         return a["t"],dict(close=a["c"],low=a["l"],high=a["h"],chg=round(a["c"]-b["c"],2),pct=round(100*(a["c"]/b["c"]-1),2))
     except (AttributeError,ValueError,IndexError,KeyError,TypeError):
-        return None, {}
+        return alternate,values
 
 
 def clean(s):
@@ -128,20 +165,55 @@ def keep_consistent_close(stock, prior):
                 stock[field]=prior[field]
 
 
+def check_close(stock, q, day):
+    """Finnhub timestamps before the bell must never erase a posted close."""
+    try:
+        stamp=dt.datetime.fromtimestamp(q["t"],NY)
+        if str(stamp.date())!=day or stamp.hour!=16 or stamp.minute or stamp>now:
+            return
+        c,h,l,p=(q[k] for k in ("c","h","l","pc"))
+        if not (0<l<=c<=h and p>0 and all(math.isfinite(x) for x in (c,h,l,p))):
+            return
+    except (KeyError,ValueError,TypeError,OverflowError,OSError):
+        return
+    t=stock["t"]
+    if stock.get("close"):
+        if abs(c-stock["close"])<=.020001:
+            return
+        alternate,prices2=naver_close(t)
+        if alternate==day and min(abs(prices2["close"]-x) for x in (c,stock["close"]))<=.020001:
+            print(t, "closing price confirmed by Naver")
+            stock.update(prices2)
+            return
+        prior=stock["close"]-(stock.get("chg") or 0)
+        if abs(prior-p)>.020001 or stamp.minute!=0 or stamp.second!=0:
+            print("::warning::",t,"conflicting closing prices, awaiting verification")
+            for k in ("close","low","high","chg","pct"):
+                stock[k]=None
+            return
+        print(t, "using Finnhub closing print with matching previous close")
+    stock.update(close=round(c,2),low=round(l,2),high=round(h,2),
+                 chg=round(c-p,2),pct=round(100*(c/p-1),2))
+
+
+def option_ratio(t, day, text):
+    # OptionCharts can still show the preceding session after the bell.
+    match=re.search(r"\("+re.escape(t)+r"\) options traded [\d.,]+[KMB]? contracts on "
+                    r"([A-Za-z]{3} \d{1,2}, \d{4}), with a put[- /]call ratio of (\d+(?:\.\d+)?)",text,re.I)
+    if match:
+        try:
+            if str(dt.datetime.strptime(match[1],"%b %d, %Y").date())==day:
+                return float(match[2])
+        except ValueError:
+            pass
+    return None
+
+
 def collect(t):
     stock = dict(t=t, pc=None, event="", short="", why="", **prices[t])
-    q = fin("quote?symbol="+t) or {}
-    if q.get("c") and q.get("t") and date(q["t"]) == day:
-        if stock.get("close") and abs(q["c"]-stock["close"]) > .02:
-            print(t, "close mismatch")
-            for k in ("close","low","high","chg","pct"):
-                stock[k] = None
-        elif not stock.get("close") and q.get("pc") and dt.datetime.fromtimestamp(q["t"],NY).hour>=16:
-            stock.update(close=q["c"],low=q["l"],high=q["h"],chg=q.get("d"),pct=q.get("dp"))
+    check_close(stock, fin("quote?symbol="+t) or {}, day)
     opt = clean(fetch("https://optioncharts.io/options/"+t, raw=True) or "")
-    ratio = re.search(r"put[- /]call ratio of (\d+(?:\.\d+)?)", opt, re.I)
-    if ratio and (now.date()-dt.date.fromisoformat(day)).days<=2 and (day<str(now.date()) or now.hour>=16):
-        stock["pc"] = float(ratio[1])
+    stock["pc"] = option_ratio(t, day, opt)
     earnings = fin(f"calendar/earnings?symbol={t}&from={day}&to={end}") or {}
     dates = [e["date"] for e in earnings.get("earningsCalendar",[]) if e.get("symbol")==t and day<=e["date"]<=end]
     if dates:
@@ -165,7 +237,8 @@ def collect(t):
     return stock, candidates
 
 
-if __name__ == "__main__":
+def main():
+    global day, end, calendar, prices
     print("Finnhub configured:",bool(key))
     calendar = json.loads(Path("data.json").read_text()).get("events",[])
     with ThreadPoolExecutor(6) as pool:
@@ -183,11 +256,12 @@ if __name__ == "__main__":
             print("::warning::No new session yet or market closed. Retaining previous report.")
             raise SystemExit(0)
         end = str(dt.date.fromisoformat(day)+dt.timedelta(days=14))
+        same=old.get("day")==day and os.getenv("PREVIEW")!="true"
         prices = {k:v if d==day else {} for k,(d,v) in quotes.items()}
         idx = [dict(name=n,close=prices[t].get("close"),pct=prices[t].get("pct")) for n,t in zip(["S&P500","나스닥"],symbols)]
-        if old.get("day")==day:
+        if same:
             for i,x in enumerate(idx):
-                if x["close"] is None:
+                if x["close"] is None and i<len(old.get("idx",[])):
                     idx[i]=old["idx"][i]
         channels = ["ehdwl","hana_us_stock","insidertracking","d_ticker"]
         posts = [p for group in pool.map(telegram,channels) for p in group]
@@ -245,12 +319,15 @@ if __name__ == "__main__":
         free=[]
     econ=free if any(x["act"]!="–" for x in free) else (econ[:4] or free)
     print("Collected news:", {t:sum(x["t"]==t for x in news) for t in tickers})
-    if old.get("day")==day:
+    if same:
         posted={x["t"]:x for x in old.get("stocks",[])}
         for stock in stocks:
-            keep_consistent_close(stock,posted.get(stock["t"],{}))
+            prior=posted.get(stock["t"],{})
+            keep_consistent_close(stock,prior)
+            if not stock.get("close") and prior.get("close"):
+                for field in ("close","low","high","pct","chg"):
+                    stock[field]=prior.get(field)
     mood,titles=analyze(fetch,day,stocks,idx,brief,news,company_notes=company_notes)
-    same=old.get("day")==day and os.getenv("PREVIEW")!="true"
     news=translated_news(news,titles,old.get("news",[]) if same else [])
     if same and not complete_section(mood["sum"]) and old.get("mood",{}).get("head"):
         mood["head"]=old["mood"]["head"]
@@ -270,7 +347,7 @@ if __name__ == "__main__":
         for t in tickers:
             print("Example",t,next((n["title"] for n in news if n["t"]==t),""))
     notices=[]
-    if old.get("day")==day:
+    if same:
         if sum(e.get("act")!="–" for e in old.get("econ",[]))>sum(e.get("act")!="–" for e in econ):
             econ=old["econ"]
         previous={x["t"]:x for x in old["stocks"]}
@@ -286,7 +363,12 @@ if __name__ == "__main__":
     if any(x["close"] is None for x in idx):
         notices.append("일부 지수는 기기에서 조회")
     if not result:
-        raise SystemExit("Market text incomplete. Keep published data and retry at the next slot.")
+        missing=[label for k,label in zip(SECTIONS,("개요","상승 요인","하락 요인"))
+                 if not complete_section(mood[k])]
+        notices.append("시황 보완 필요 · "+", ".join(missing))
+        print("::warning::Short market sections:",missing,"publishing verified data for retry")
+    if any(not s.get("close") for s in stocks):
+        notices.append("일부 종가는 기기에서 조회")
     if len(news)<20:
         notices.append(f"확인된 뉴스 {len(news)}건")
     if not key:
@@ -298,8 +380,12 @@ if __name__ == "__main__":
     if same:
         for s in stocks:
             prior=previous.get(s["t"],{})
-            for field in ("close","low","high","pct","chg","short","why"):
+            for field in ("short","why"):
                 if s.get(field) in (None,""):
                     s[field]=prior.get(field)
     target.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     print(day,report["notice"],"Validated market text:",result)
+
+
+if __name__ == "__main__":
+    main()
