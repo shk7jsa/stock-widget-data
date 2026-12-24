@@ -22,10 +22,42 @@ now = dt.datetime.now(NY)
 tickers = ["GOOGL", "AMZN", "NVDA", "SPCX"]
 names = ["Alphabet|Google|구글|알파벳", "Amazon|아마존|AWS", "Nvidia|엔비디아", "SpaceX|Starship|Starlink|스페이스X|스타십|스타링크"]
 key = os.getenv("FINNHUB_API_KEY")
-target = Path("dashboard.json")
+target = Path(os.getenv("DASHBOARD_TARGET","dashboard.json"))
+
+
+def optional(label, function, fallback, *args, **kwargs):
+    """Isolate provider failures, including an unexpected response shape."""
+    try:
+        return function(*args, **kwargs)
+    except Exception as exc:
+        print("::warning::",label,"unavailable:",type(exc).__name__)
+        return fallback
+
+
+def quote_for(t):
+    result=optional(t+" quote",chart,None,t)
+    if result is None:
+        result=optional(t+" secondary quote",naver_close,(None,{}),t)
+    return result
+
+
+def pack_for(t):
+    base=dict(t=t,pc=None,event="",short="",why="",**prices[t])
+    return optional(t+" details",collect,(base,[]),t)
+
+
+def calendar_events():
+    data=json.loads(Path("data.json").read_text())
+    return [e for e in data.get("events",[]) if isinstance(e,dict)
+            and isinstance(e.get("d"),str) and isinstance(e.get("n"),str)]
+
 
 
 def fetch(url, headers=None, raw=False, payload=None, timeout=12):
+    if os.getenv("DASHBOARD_FAST")=="1":
+        if url.startswith("http://127.0.0.1:"):
+            return None
+        timeout=min(4,timeout)
     try:
         req = Request(url, headers={"User-Agent": "Mozilla/5.0 AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", **(headers or {})},
                       data=json.dumps(payload).encode() if payload else None)
@@ -160,7 +192,13 @@ def telegram(channel):
     for part in page.split('data-post="')[1:]:
         stamp = re.search(r'datetime="([^"]+)', part)
         msg = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', part, re.S)
-        if stamp and msg and dt.datetime.fromisoformat(stamp[1]).astimezone(NY).date().isoformat() == day:
+        if not stamp or not msg:
+            continue
+        try:
+            post_day=dt.datetime.fromisoformat(stamp[1]).astimezone(NY).date().isoformat()
+        except ValueError:
+            continue
+        if post_day == day:
             out.append((clean(msg[1])[:6000], channel, "https://t.me/"+part.split('"')[0]))
     return out
 
@@ -225,24 +263,27 @@ def collect(t):
     opt = clean(fetch("https://optioncharts.io/options/"+t, raw=True) or "")
     stock["pc"] = option_ratio(t, day, opt)
     earnings = fin(f"calendar/earnings?symbol={t}&from={day}&to={end}") or {}
-    dates = [e["date"] for e in earnings.get("earningsCalendar",[]) if e.get("symbol")==t and day<=e["date"]<=end]
+    events=earnings.get("earningsCalendar") if isinstance(earnings,dict) else None
+    dates = [e["date"] for e in events or [] if isinstance(e,dict) and e.get("symbol")==t
+             and isinstance(e.get("date"),str) and day<=e["date"]<=end]
     if dates:
         stock["event"] = min(dates)[5:].replace("-","/")+" 실적 발표 예정"
     for e in calendar:
         if day<=e["d"]<=end and t in e.get("s","") and e.get("k")!="econ":
             stock["event"] = (e["d"][5:].replace("-","/")+" "+e["n"])[:20]
             break
-    candidates = korean_feed(t,day,fetch)
+    candidates = optional(t+" Korean feed",korean_feed,[],t,day,fetch)
     items = fin(f"company-news?symbol={t}&from={day}&to={now.date()}")
     for n in items if isinstance(items,list) else []:
-        if n.get("datetime") and date(n["datetime"])==day:
+        if (isinstance(n,dict) and n.get("datetime") and optional(t+" news date",date,None,n["datetime"])==day
+                and all(isinstance(n.get(k),str) for k in ("headline","url"))):
             candidates.append((n.get("headline"),n.get("source"),n.get("url"),n.get("summary")))
     rss = fetch(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US",raw=True)
     try:
         for n in ET.fromstring(rss or "").iter("item"):
             if date(parsedate_to_datetime(n.findtext("pubDate")).timestamp())==day:
                 candidates.append((n.findtext("title"),"Yahoo Finance",n.findtext("link"),n.findtext("description")))
-    except (ET.ParseError,ValueError,TypeError):
+    except (ET.ParseError,ValueError,TypeError,AttributeError,OverflowError,OSError):
         pass
     return stock, candidates
 
@@ -250,10 +291,10 @@ def collect(t):
 def main():
     global day, end, calendar, prices
     print("Finnhub configured:",bool(key))
-    calendar = json.loads(Path("data.json").read_text()).get("events",[])
+    calendar = optional("event calendar",calendar_events,[])
     with ThreadPoolExecutor(6) as pool:
         symbols = ["^GSPC","^IXIC"]+tickers
-        quotes = dict(zip(symbols,pool.map(chart,symbols)))
+        quotes = dict(zip(symbols,pool.map(quote_for,symbols)))
         old = json.loads(target.read_text()) if target.exists() else {}
         dates = [d for d, values in quotes.values() if d and d<=str(now.date()) and (now.hour>=16 or d<str(now.date()))]
         day = max((d for d in dates if dates.count(d)>=2),default=None)
@@ -274,8 +315,8 @@ def main():
                 if x["close"] is None and i<len(old.get("idx",[])):
                     idx[i]=old["idx"][i]
         channels = ["ehdwl","hana_us_stock","insidertracking","d_ticker"]
-        posts = [p for group in pool.map(telegram,channels) for p in group]
-        packs = list(pool.map(collect,tickers))
+        posts = [p for group in pool.map(lambda c:optional(c,telegram,[],c),channels) for p in group]
+        packs = list(pool.map(pack_for,tickers))
     company_notes=[v for v,c,u in posts if c=="ehdwl"]
     posts=[(text[:2600],channel,url) for text,channel,url in posts]
     market_posts=[p[0] for p in posts if re.search(r"미 증시|미국 증시|특징 종목|미국장|뉴욕증시|나스닥",p[0])]
@@ -314,10 +355,13 @@ def main():
                 break
     raw = fin(f"calendar/economic?from={day}&to={day}") or {}
     econ=[]
-    for e in raw.get("economicCalendar") or []:
-        if e.get("country")!="US" or e.get("actual") is None:
+    for e in (raw.get("economicCalendar") or []) if isinstance(raw,dict) else []:
+        if (not isinstance(e,dict) or e.get("country")!="US" or not isinstance(e.get("event"),str)
+                or not isinstance(e.get("actual"),(int,float))):
             continue
         a,b=e["actual"],e.get("estimate")
+        if not isinstance(b,(int,float)):
+            b=None
         def val(x):
             return "–" if x is None else str(x)+(e.get("unit") or "")
         econ.append(dict(name=e["event"],act=val(a),fc=val(b),prev=val(e.get("prev")),dir=0 if b is None else int(a>b)-int(a<b)))
@@ -337,7 +381,14 @@ def main():
             if not stock.get("close") and prior.get("close"):
                 for field in ("close","low","high","pct","chg"):
                     stock[field]=prior.get(field)
-    mood,titles=analyze(fetch,day,stocks,idx,brief,news,company_notes=company_notes)
+    copy=optional("Korean analysis",analyze,None,fetch,day,stocks,idx,brief,news,company_notes=company_notes)
+    if copy is None:
+        from editor import anchored_sections
+        mood=anchored_sections(brief,idx,stocks,[])
+        mood["head"]="미국 증시 마감"
+        titles=[""]*len(news)
+    else:
+        mood,titles=copy
     news=translated_news(news,titles,old.get("news",[]) if same else [])
     if same and not complete_section(mood["sum"]) and old.get("mood",{}).get("head"):
         mood["head"]=old["mood"]["head"]
@@ -360,14 +411,17 @@ def main():
             print("Example",t,next((n["title"] for n in news if n["t"]==t),""))
     notices=[]
     if same:
-        if sum(e.get("act")!="–" for e in old.get("econ",[]))>sum(e.get("act")!="–" for e in econ):
-            econ=old["econ"]
+        from economy import merge_releases
+        econ=merge_releases(old.get("econ",[]),econ)
         previous={x["t"]:x for x in old["stocks"]}
         for s in stocks:
             prior=previous.get(s["t"],{})
             if s["pc"] is None:
                 s["pc"]=prior.get("pc")
             s["event"]=s["event"] or prior.get("event","")
+            if (s.get("close")==prior.get("close") and prior.get("short") and prior.get("why")
+                    and (not company_notes or s["short"].startswith("전일 대비"))):
+                s["short"],s["why"]=prior["short"],prior["why"]
     if econ and all(x["act"]=="–" for x in econ):
         notices.append("발표치 미수신 · Forex Factory 일정 기준")
     if not econ and not raw:

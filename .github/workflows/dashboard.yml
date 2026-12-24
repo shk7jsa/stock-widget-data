@@ -38,13 +38,10 @@ jobs:
         env:
           ECONOMY_ONLY: ${{ inputs.economy_only }}
         run: python scripts/session.py
-      - name: Refresh economic data
-        if: steps.session.outputs.task == 'economy'
-        run: python scripts/refresh_economy.py
       - name: Start local Korean summarizer
         if: steps.session.outputs.task == 'build'
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 3
         run: |
           docker run -d --name local-ai -p 127.0.0.1:11434:11434 -e OLLAMA_NO_CLOUD=1 ollama/ollama:0.12.6
           for i in {1..15}; do
@@ -53,12 +50,15 @@ jobs:
           done
           docker exec local-ai ollama pull qwen3:1.7b > /dev/null 2>&1
           docker exec local-ai ollama list
-      - run: python -u scripts/build_data.py
-        if: steps.session.outputs.task == 'build'
+      - name: Collect in isolation and retry a failed refresh
+        id: collect
+        if: steps.session.outputs.task != 'skip'
+        run: python -u scripts/run_dashboard.py "${{ steps.session.outputs.task }}"
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           PREVIEW: ${{ inputs.preview }}
       - name: Check generated report
+        if: steps.session.outputs.task != 'skip'
         run: |
           python - <<'PYTHON'
           import json,re
@@ -75,23 +75,32 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           gh auth setup-git
-          git add dashboard.json
+          git add dashboard.json dashboard.last-good.json
           git diff --cached --quiet && exit 0
           git commit -m 'Update US market dashboard'
           expected=$(git rev-parse HEAD:dashboard.json)
+          good=$(git rev-parse HEAD:dashboard.last-good.json)
           for delay in 0 5 15; do
             sleep "$delay"
             git fetch origin main || continue
             # A lost response may follow a successful push.
-            if [ "$(git rev-parse FETCH_HEAD:dashboard.json)" != "$expected" ]; then
+            if [ "$(git rev-parse FETCH_HEAD:dashboard.json)" != "$expected" ] ||
+               [ "$(git rev-parse FETCH_HEAD:dashboard.last-good.json)" != "$good" ]; then
               git rebase FETCH_HEAD || exit 1
               git push origin HEAD:main || continue
             fi
             actual=$(gh api "repos/${GITHUB_REPOSITORY}/contents/dashboard.json?ref=main" --jq '.sha') || continue
-            if [ "$actual" = "$expected" ]; then
+            saved=$(gh api "repos/${GITHUB_REPOSITORY}/contents/dashboard.last-good.json?ref=main" --jq '.sha') || continue
+            if [ "$actual" = "$expected" ] && [ "$saved" = "$good" ]; then
               echo "Verified main/dashboard.json $actual"
               exit 0
             fi
           done
           echo "::error::Unable to confirm dashboard publication on main"
+          exit 1
+
+      - name: Flag recovery from an older session
+        if: steps.collect.outputs.restored == 'true'
+        run: |
+          echo "::error::Recovered backup. Latest session still requires a retry."
           exit 1

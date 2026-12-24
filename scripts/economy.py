@@ -281,3 +281,13 @@ def economic_rows(day,fetch):
             result.append(dict(name=label,act="–",prev=e.get("previous") or "–",fc=e.get("forecast") or "–",dir=0))
     print("Economic releases",day,"Nasdaq matches",scores,"Investing.com",sum(bool(x) for x in verified.values()),"FF schedule",len(due),result[:4])
     return result[:4]
+
+
+def merge_releases(prior, fresh):
+    """Keep same-session published values when another source only lists estimates."""
+    rows={}
+    for item in [*prior,*fresh]:
+        name=item["name"]
+        if name not in rows or number(item.get("act")):
+            rows[name]=item
+    return sorted(rows.values(),key=lambda x:not number(x.get("act")))[:4]

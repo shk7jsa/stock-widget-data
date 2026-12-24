@@ -1,5 +1,6 @@
 """Produce Korean copy from market briefs, prices and article excerpts."""
 import json
+import os
 from itertools import combinations
 from newsroom import canonical, similar, tidy, faithful, blurb, close_driver, sourced_sentence, cause_label, NOISE
 import re
@@ -188,7 +189,7 @@ def anchored_sections(brief,idx,stocks,news):
 
 
 def generate(fetch, prompt, data, fields, limit, deadline):
-    if time.monotonic() > deadline:
+    if os.getenv("DASHBOARD_FAST")=="1" or time.monotonic() > deadline:
         return {}
     schema = {"type":"object","properties":{k:{"type":"string"} for k in fields},
               "required":fields,"additionalProperties":False}
@@ -240,8 +241,8 @@ def translate(fetch, news, deadline):
 
 
 def analyze(fetch,day,stocks,idx,brief,news,company_notes=None):
-    stop = time.monotonic()+715
-    titles=translate(fetch,news,stop-315)
+    stop = time.monotonic()+235
+    titles=translate(fetch,news,stop-45)
     translated=translated_news(news,titles,[])
     mood=anchored_sections(brief,idx,stocks,translated)
     missing=[k for k in SECTIONS if not complete_section(mood[k])]
