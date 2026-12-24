@@ -34,14 +34,14 @@ class Stack{
   get url(){return this.link}
   layoutVertically(){} layoutHorizontally(){} centerAlignContent(){} addSpacer(){}
 }
-let phase=0
+let phase=0,feed=fixture
 const urls=[]
 class Request{
   constructor(url){this.url=url}
   async loadJSON(){
     requests++
     urls.push(this.url)
-    if(this.url.includes("dashboard.json"))return structuredClone(fixture)
+    if(this.url.includes("dashboard.json"))return structuredClone(feed)
     if(phase===2)return null
     if(this.url.includes("open-meteo"))return {current:{temperature_2m:7+phase,weather_code:0}}
     if(this.url.includes("coingecko"))return {bitcoin:{usd:48000+phase,usd_24h_change:1}}
@@ -97,12 +97,41 @@ async function tap(id){
   phase=1
   urls.length=0
   await tap("refresh")
-  assert.equal(urls.length,4)
+  assert.equal(urls.length,5)
+  assert.equal(urls.filter(u=>u.includes("dashboard.json?refresh=")).length,1)
+  assert(!urls.some(u=>u.includes("interval=1d")))
   assert.equal(urls.filter(u=>u.includes("interval=1m")).length,2)
   for(const v of ["7,001.00","24,001.00","$48,001","8°"])assert(labels.some(x=>x.includes(v)),v)
   assert.deepEqual(JSON.parse(store.get("docs/stock-board-v1.json")).idx,fixture.idx)
+  // The screenshot case. A direct price-only cache exists before the
+  // delayed report gets published. The button must replace it on the same day.
+  const path="docs/stock-board-v1.json"
+  const direct={day:fixture.day,at:fixture.at,idx:fixture.idx,direct:true,
+    stocks:fixture.stocks.map(({t,close,chg,low,high,pct})=>({t,close,chg,low,high,pct}))}
+  store.set(path,JSON.stringify(direct))
+  feed=null
+  await tap("refresh")
+  assert(labels.includes("시세만 수신 · 시황 대기"))
+  assert(labels.some(s=>s.includes("전일 종가")&&s.includes("뉴스 미수신")))
+  assert(!labels.some(s=>s.includes("상세 시세 보기")))
+  feed=fixture
+  await tap("refresh")
+  assert(labels.includes(fixture.mood.head))
+  for(const s of fixture.stocks){
+    assert(labels.includes("📌 "+s.short))
+    assert(labels.some(x=>x.includes("풋/콜 "+s.pc.toFixed(2))))
+  }
+  assert.deepEqual(JSON.parse(store.get(path)).news,fixture.news)
+  // A stale response or a network outage cannot roll back a full report.
+  feed={...fixture,day:"2025-01-02",mood:{head:"과거 기사"}}
+  await tap("refresh")
+  assert(labels.includes(fixture.mood.head))
+  feed=null
   phase=2
   await tap("refresh")
+  assert(labels.includes(fixture.mood.head))
+  assert.deepEqual(JSON.parse(store.get(path)).news,fixture.news)
+  console.log("Passed: refresh restores same-session report, avoids stale or unavailable feeds")
   assert(labels.includes("7,001.00")&&labels.some(x=>x.includes("S&P ⚠")))
   assert(labels.some(x=>x.includes("BTC ⚠"))&&labels.some(x=>x.includes("⚠ 8°")))
   assert(buttons.has("econ"))

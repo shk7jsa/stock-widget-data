@@ -10,7 +10,7 @@ const signed = x=>valid(x)?(x>0?"+":"")+fmt(x):"–"
 const pct = x=>valid(x)?signed(x)+"%":"–"
 const white="#F2F2F4", gray="#ACAEB8", yellow="#FFD60A"
 const tone=x=>x>0?"#FF6259":x<0?"#5AA9FF":gray
-const pc=x=>valid(x)?fmt(x)+" "+(x<.7?"콜 우세":x>1?"풋 우세":"중립"):"–"
+const pc=x=>valid(x)?fmt(x)+" "+(x<.7?"콜 우세":x>1?"풋 우세":"중립"):"미수신"
 const seoul=new Date(now+9*3600000).toISOString()
 const ny=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"})
 function eastern(ms){
@@ -84,7 +84,12 @@ async function market(){
   let old=null
   try{old=JSON.parse(fm.readString(path))}catch(e){}
   if(!usable(old)) old=null
-  let [feed,rows]=await Promise.all([json(FEED+"?refresh="+(manual?now:Math.floor(now/300000))),Promise.all(symbols.map(quote))])
+  // A button tap fetches the published report alongside the four live readings.
+  // Leave the six historical chart requests to a normal background render.
+  let [feed,rows]=await Promise.all([
+    json(FEED+"?refresh="+(manual?now:Math.floor(now/300000))),
+    action==="refresh"?[]:Promise.all(symbols.map(quote))
+  ])
   if(!usable(feed)) feed=null
 
   const day=rows.filter(Boolean).map(r=>r.day).sort().pop()
@@ -93,13 +98,24 @@ async function market(){
       const fresh=rows[i]
       const cached=old?.day===feed.day?(i<2?old.idx[i]:old.stocks[i-2]):null
       const q=fresh?.day===feed.day?fresh:cached
-      if((!valid(x.close)||manual&&fresh?.day===feed.day)&&valid(q?.close))Object.assign(x,{close:q.close,pct:q.pct,low:q.low,high:q.high,chg:q.chg})
+      if(!valid(x.close)&&valid(q?.close))Object.assign(x,{close:q.close,pct:q.pct,low:q.low,high:q.high,chg:q.chg})
+      if(i>=2&&cached&&!old.direct){
+        if(!valid(x.pc)&&valid(cached.pc))x.pc=cached.pc
+        for(const k of ["short","why","event"])if(!x[k]&&cached[k])x[k]=cached[k]
+      }
     }
     feed.idx.forEach(fill)
     feed.stocks.forEach((s,i)=>fill(s,i+2))
+    if(old?.day===feed.day&&!old.direct){
+      feed.mood=feed.mood||{}
+      for(const k of ["head","sum","up","down"]){
+        if(!feed.mood[k]&&old.mood?.[k])feed.mood[k]=old.mood[k]
+      }
+      if(!feed.news?.length&&old.news?.length)feed.news=old.news
+    }
   }
   let d=feed, source="마감 보고서"
-  if(old&&(!d||old.day>d.day||old.day===d.day&&!old.direct&&old.at>d.at)){d=old;source="저장본"}
+  if(old&&(!d||old.day>d.day||old.day===d.day&&!old.direct&&Date.parse(old.at)>Date.parse(d.at))){d=old;source="저장본"}
   if(day&&(!d||day>d.day||day===d.day&&d.direct)){
     const values=rows.map((r,i)=>r&&r.day===day?r:d&&d.day===day?(i<2?d.idx[i]:d.stocks[i-2]):{t:symbols[i]})
     if(values.slice(0,2).every(r=>valid(r.close))){
@@ -172,18 +188,19 @@ async function current(key,url,validData){
 }
 async function run(){
 
-  const cached=(quick||action==="refresh")&&readState(path)
+  const cached=quick&&readState(path)
   const local=quick&&usable(cached)
   // A tap runs a short action followed by a separate WidgetKit render.
-  // Do not block the action on six historical charts or the news feed.
+  // The next render reads the report saved by the button action.
   const readLive=(key,url,validate)=>local?(readState(path+"."+key)||{stored:true}):current(key,url,validate)
   const [{d,source},btcResult,wxResult,...quotes]=await Promise.all([
-    local||action==="refresh"?{d:cached||{},source:"저장본"}:market(),
+    local?{d:cached,source:"저장본"}:market(),
     readLive("btc","https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw&include_24hr_change=true",x=>valid(x?.bitcoin?.usd)),
     readLive("weather","https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FSeoul",x=>valid(x?.current?.temperature_2m)),
     ...symbols.slice(0,2).map((symbol,i)=>readLive("index"+i,()=>liveIndex(symbol),x=>valid(x?.close)&&valid(x?.pct)))
   ])
   if(action==="refresh"){
+    if(usable(d)&&source==="마감 보고서")fm.writeString(path,JSON.stringify(d))
     fm.writeString(statePath,JSON.stringify({page:"home",at:Date.now(),refreshed:true}))
     return
   }
@@ -198,6 +215,12 @@ async function run(){
   const stale=!!d.day&&now-Date.parse(d.at)>76*3600000
   const label=(stale?"⚠ 갱신 확인 · ":"")+source+(d.day?" · "+d.day.slice(5).replace("-","/")+" 마감":"")
   const mood=d.mood||{}
+  function stockNote(x){
+    if(x.short&&!["상세 시세 보기","관련 뉴스 보기"].includes(x.short))return x.short
+    const article=Array.isArray(d.news)&&d.news.find(n=>n.t===x.t&&n.title)
+    if(article)return article.title
+    return valid(x.close)&&valid(x.chg)?"전일 종가 $"+fmt(x.close-x.chg)+" · 뉴스 미수신":"종목 뉴스 미수신"
+  }
   const indices=quotes.map(({data,stored},i)=>{
     const usableQuote=data&&data.day>=d.day
     const x=usableQuote?data:d.idx[i]
@@ -399,7 +422,7 @@ async function run(){
       if(!interactive)bar.url=link("market")
       const pending=weekdayKST>=2&&weekdayKST<=6&&minutes>=420&&minutes<960&&d.day!==new Date(midnight-1+9*3600000).toISOString().slice(0,10)
       text(bar,stale||!d.day||pending||d.direct?"⚠ "+(d.day?d.day.slice(5).replace("-","/")+" 마감  ":"연결 확인  "):"시황  ",1,yellow,true)
-      text(bar,mood.head||"미국장 상세 보기",.99)
+      text(bar,mood.head||(d.direct?"시세만 수신 · 시황 대기":"시황 미수신"),.99)
       bar.addSpacer()
       if(interactive)compactButton(bar,"›","market")
       else text(bar,"〉",1,gray)
@@ -450,7 +473,7 @@ async function run(){
           text(band,"  📅 "+x.event+"  ",.96,yellow,true)
           container.addSpacer()
         }
-        text(box,"📌 "+(x.short||"상세 시세 보기"),.98,"#D1D1D6")
+        text(box,"📌 "+stockNote(x),.98,"#D1D1D6")
       }
     }
     if(manual&&!config.runsInWidget){
@@ -473,7 +496,7 @@ async function run(){
   if(d.notice)html+="<p>"+esc(d.notice)+"</p>"
   if(!mood.head)html+='<p>해당 거래일의 보고서가 아직 없습니다. GitHub Actions의 Dashboard 실행 결과를 확인하세요.</p>'
   let summary='<section><h2>'+esc(mood.head?"시황 · "+mood.head:"시장 시황")+'</h2>'
-  for(const [k,title] of [["sum","개요"],["up","상승 요인"],["down","하락 요인"]])if(mood[k])summary+='<h3>'+title+'</h3>'+esc(mood[k])
+  for(const [k,title] of [["sum","개요"],["up","상승 요인"],["down","하락 요인"]])if(mood[k])summary+='<h3>'+title+'</h3>'+esc(mood[k]).replace(/\n/g,"<br>")
   if(d.econ?.length)summary+='<h3>미국 경제지표</h3>'
   for(const e of Array.isArray(d.econ)?d.econ:[])summary+='<p>'+esc(e.name)+'<br>예상 '+esc(e.fc)+' · <strong style="color:'+tone(e.dir)+'">결과 '+esc(e.act)+'</strong> · 이전 '+esc(e.prev)+'</p>'
   summary+='</section>'

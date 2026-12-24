@@ -126,7 +126,7 @@ def market_evidence(brief):
             if re.search(r"[:*]|https|Vs\.|^(?:이에 |해당 |그동안 |지난 |앞서 |또한 |이와 |이날 |이후 |관련 |기존 )",sentence):
                 continue
             # A falling yield, currency or option ratio is not a falling stock.
-            if re.search(r"풋/?콜|프리미엄|시간 외|시간외|달러대로|계약의 (풋|콜)옵션|달러화|통화정책의사록|국제유가|유로화|호주 달러", sentence):
+            if re.search(r"풋/?콜|프리미엄|천연가스는|금 선물|원유 선물|시간 외|시간외|달러대로|계약의 (풋|콜)옵션|달러화|통화정책의사록|국제유가|유로화|호주 달러", sentence):
                 continue
             if re.search(r"나스닥|S&P ?500|다우|지수는 |지수 상승 폭|미 증시",sentence):
                 k="sum"
@@ -163,6 +163,7 @@ def brief_moves(brief):
 
 def anchored_sections(brief,idx,stocks,news):
     evidence=market_evidence(brief)
+    evidence["sum"].sort(key=lambda line:("장 마감" not in line,"미 증시" not in line))
     moves=brief_moves(brief)
     sections={}
     for k in SECTIONS:

@@ -9,6 +9,7 @@ from unittest.mock import patch
 import build_data as build
 from editor import anchored_sections, complete_section
 from session import plan
+from economy import economic_rows, marketwatch
 
 DAY="2026-12-23"
 NOW=dt.datetime(2026,12,23,16,45,tzinfo=build.NY)
@@ -31,6 +32,12 @@ class RecoveryTests(unittest.TestCase):
                     build.naver_close.cache_clear()
                     self.assertEqual(build.naver_close("^IXIC"),(None,{}))
 
+    def test_christmas_eve_and_post_thanksgiving_bell(self):
+        self.assertEqual(build.closing_hour(dt.date(2026,12,23)),16)
+        self.assertEqual(build.closing_hour(dt.date(2026,12,24)),13)
+        self.assertEqual(build.closing_hour(dt.date(2026,11,27)),13)
+        self.assertEqual(build.closing_hour(dt.date(2026,11,20)),16)
+
     def test_conflicting_quotes(self):
         stock=dict(t="AMZN",close=272.50,chg=-.33)
         final=dict(h=273.50,l=270.01,c=273.24,pc=272.83,t=NOW.replace(minute=0).timestamp())
@@ -48,6 +55,21 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(build.option_ratio("NVDA",DAY,text),.69)
         self.assertIsNone(build.option_ratio("NVDA","2026-12-22",text))
         self.assertIsNone(build.option_ratio("GOOGL",DAY,text))
+
+    def test_dated_releases_when_other_sources_fail(self):
+        claims=dict(report="Weekly Jobless Claims",date=DAY,dateGMT=DAY+"T13:30:00Z",
+                    actual="181K",forecast="190K",previous="181K")
+        events=[claims,dict(claims,report="New Home Sales",actual=None),
+                dict(claims,report="Durable Goods",dateGMT="2026-12-22T15:00:00Z"),
+                dict(claims,report="3rd estimate GDP",date="2026-12-22")]
+        data={"props":{"pageProps":{"calendarData":[dict(id=DAY,events=events)]}}}
+        def fetch(url,**kwargs):
+            if "marketwatch.com" in url:
+                return '<script id="__NEXT_DATA__">'+json.dumps(data)+'</script>'
+        self.assertEqual(economic_rows(DAY,fetch),
+                         [dict(name="신규 실업수당",act="181K",fc="190K",prev="181K",dir=-1)])
+        self.assertEqual(marketwatch("2026-12-22",fetch),[])
+        self.assertEqual(marketwatch(DAY,lambda *args,**kw:"<html>blocked</html>"),[])
 
     def test_negative_evidence_when_watchlist_is_green(self):
         brief=["양자컴퓨터: 최근 급등에 따른 차익실현 매물 지속 아이온큐(-4.56%), 리게티컴퓨팅(-6.41%), 브로드컴(+2.75%)."]

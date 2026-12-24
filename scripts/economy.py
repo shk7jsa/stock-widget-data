@@ -107,6 +107,53 @@ def tradingview(day,fetch):
     print("TradingView releases:",len(out))
     return [x[1] for x in sorted(out,key=lambda x:-x[0])]
 
+# Keep release, forecast and comparison together. GDP revisions compare with
+# the preceding estimate in this calendar, not the preceding quarter.
+MW_NAMES = {
+    "PCE Core Price Idx, M/M%": "근원 PCE 전월비",
+    "Advance GDP": "GDP 성장률", "1st estimate GDP": "GDP 성장률",
+    "2nd estimate GDP": "GDP 성장률", "3rd estimate GDP": "GDP 성장률",
+    "Weekly Jobless Claims": "신규 실업수당",
+    "Durable Goods": "내구재 주문",
+    "Conference Bd - Consumer Confidence": "소비자신뢰",
+    "New Home Sales": "신규주택판매", "Existing Home Sales": "기존주택판매",
+    "PCE Price Idx, M/M%": "PCE 전월비", "PCE Price Idx, Y/Y%": "PCE 전년비",
+    "PCE Core Price Idx, Y/Y%": "근원 PCE 전년비",
+    "Personal Income, M/M%": "개인소득 전월비", "Consumer Spending, M/M%": "개인소비 전월비",
+    "Wholesale Inventories": "도매재고", "Retail Inventories": "소매재고",
+    "Advance U.S. Trade Balance in Goods": "상품 무역수지 잠정치",
+    "Chicago Business Barometer - ISM-Chicago Business Survey - Chicago PMI": "시카고 PMI",
+    "Unemployment Rate": "실업률", "Nonfarm Payrolls": "비농업 고용",
+    "CPI, M/M%": "CPI 전월비", "Core CPI, M/M%": "근원 CPI 전월비",
+    "PPI, M/M%": "PPI 전월비", "Retail Sales, M/M%": "소매판매 전월비",
+    "ISM Manufacturing Index": "ISM 제조업", "ISM Services Index": "ISM 서비스업",
+    "Housing Starts": "주택착공", "Building Permits": "건축허가",
+}
+
+
+def marketwatch(day,fetch):
+    page=fetch("https://www.marketwatch.com/economy-politics/calendar",raw=True,timeout=8) or ""
+    match=re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>',page,re.S)
+    if not match:
+        return []
+    try:
+        days=json.loads(match[1])["props"]["pageProps"]["calendarData"]
+        by_name={}
+        for group in days:
+            if group.get("id")!=day:
+                continue
+            for event in group["events"]:
+                name=MW_NAMES.get(event.get("report"))
+                if not name or event.get("date")!=day or nyday(event.get("dateGMT"))!=day:
+                    continue
+                release=row(name,event.get("actual"),event.get("forecast"),event.get("previous"))
+                if release:
+                    by_name[name]=release
+        return [by_name[k] for k in dict.fromkeys(MW_NAMES.values()) if k in by_name]
+    except (ValueError,TypeError,AttributeError,KeyError):
+        return []
+
+
 def economic_rows(day,fetch):
     def nas(date):
         result=fetch("https://api.nasdaq.com/api/calendar/economicevents?date="+date) or {}
@@ -149,6 +196,12 @@ def economic_rows(day,fetch):
             result.append(item)
     if len(result)<4:
         for extra in tradingview(day,fetch):
+            if all(extra["name"]!=x["name"] for x in result):
+                result.append(extra)
+    if len(result)<4:
+        fallback=marketwatch(day,fetch)
+        print("MarketWatch dated releases:",len(fallback))
+        for extra in fallback:
             if all(extra["name"]!=x["name"] for x in result):
                 result.append(extra)
     if not result:

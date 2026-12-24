@@ -68,6 +68,16 @@ def recent_close(t):
         return None, {}
 
 
+def closing_hour(day):
+    # Short sessions are collected at the usual 16:00 gate. Accept their
+    # official 13:00 timestamps without accepting 13:00 quotes on normal days.
+    if (day.month==12 and day.day==24 and day.weekday()<4
+            or day.month==11 and day.weekday()==4 and 23<=day.day<=29
+            or day.month==7 and day.day==3 and day.weekday()<4):
+        return 13
+    return 16
+
+
 @lru_cache(maxsize=6)
 def naver_close(t):
     """Only use dated, completed US sessions, never intraday or extended quotes."""
@@ -82,7 +92,7 @@ def naver_close(t):
         stamp = dt.datetime.fromisoformat(a["localTradedAt"]).astimezone(NY)
         prev = dt.datetime.fromisoformat(b["localTradedAt"]).astimezone(NY)
         if (stamp > now or stamp.date() <= prev.date() or stamp.weekday() >= 5
-                or stamp.hour < 16 or (index and a["worldIndexSymbol"] != symbol)):
+                or stamp.hour < closing_hour(stamp.date()) or (index and a["worldIndexSymbol"] != symbol)):
             return None, {}
         close, prior = number(a["closePrice"]), number(b["closePrice"])
         low, high = number(a["lowPrice"]), number(a["highPrice"])
@@ -169,7 +179,7 @@ def check_close(stock, q, day):
     """Finnhub timestamps before the bell must never erase a posted close."""
     try:
         stamp=dt.datetime.fromtimestamp(q["t"],NY)
-        if str(stamp.date())!=day or stamp.hour!=16 or stamp.minute or stamp>now:
+        if str(stamp.date())!=day or stamp.hour!=closing_hour(stamp.date()) or stamp.minute or stamp>now:
             return
         c,h,l,p=(q[k] for k in ("c","h","l","pc"))
         if not (0<l<=c<=h and p>0 and all(math.isfinite(x) for x in (c,h,l,p))):
@@ -186,7 +196,7 @@ def check_close(stock, q, day):
             stock.update(prices2)
             return
         prior=stock["close"]-(stock.get("chg") or 0)
-        if abs(prior-p)>.020001 or stamp.minute!=0 or stamp.second!=0:
+        if abs(prior-p)>.020001 or stamp.second!=0:
             print("::warning::",t,"conflicting closing prices, awaiting verification")
             for k in ("close","low","high","chg","pct"):
                 stock[k]=None
@@ -344,6 +354,8 @@ def main():
     print("Market sections:",{k:len(mood[k].splitlines()) for k in SECTIONS},"Korean articles:",len(news))
     if os.getenv("PREVIEW")=="true":
         print("Market review:",mood)
+        print("Prices and put/call:",[(s["t"],s.get("close"),s.get("pc")) for s in stocks])
+        print("Unique links:",len({canonical(n["url"]) for n in news}))
         for t in tickers:
             print("Example",t,next((n["title"] for n in news if n["t"]==t),""))
     notices=[]
