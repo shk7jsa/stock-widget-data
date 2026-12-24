@@ -9,7 +9,7 @@ from unittest.mock import patch
 import build_data as build
 from editor import anchored_sections, complete_section
 from session import plan
-from economy import economic_rows, marketwatch
+from economy import economic_rows, marketwatch, official_releases
 
 DAY="2026-12-23"
 NOW=dt.datetime(2026,12,23,16,45,tzinfo=build.NY)
@@ -70,6 +70,30 @@ class RecoveryTests(unittest.TestCase):
                          [dict(name="신규 실업수당",act="181K",fc="190K",prev="181K",dir=-1)])
         self.assertEqual(marketwatch("2026-12-22",fetch),[])
         self.assertEqual(marketwatch(DAY,lambda *args,**kw:"<html>blocked</html>"),[])
+
+    def test_agency_release_dates_monthly_units_and_revisions(self):
+        events={"Final GDP q/q":dict(forecast="4.3%"),"Core PCE Price Index m/m":{},
+                "Core Durable Goods Orders m/m":dict(forecast="0.4%"),
+                "Durable Goods Orders m/m":dict(forecast="-0.7%")}
+        def fetch(url,**kw):
+            if url.endswith("current-releases"):
+                return '<a href="/news/2026/personal-income-and-outlays-november-2026">Release</a>'
+            if "personal-income" in url:
+                return ("December 23, 2026 BEA 26—57 Personal Income and Outlays "
+                        "From the preceding month, the PCE price index increased 0.1 percent. "
+                        "Excluding food and energy, the PCE price index increased 0.2 percent. "
+                        "From the same month one year ago, it increased 3.4 percent.")
+            if "gross-domestic" in url:
+                return "Q3 2026 (3rd) +4.3% Q2 2026 +2.2% Real gross domestic product Current release: December 23, 2026"
+            if "census.gov" in url:
+                return ("FOR IMMEDIATE RELEASE: Wednesday, December 23, 2026 Monthly Advance Report on Durable Goods "
+                        "New orders for manufactured durable goods in November decreased $5.7 billion or 1.6 percent. "
+                        "This followed a 0.1 percent October increase.")
+        data=official_releases(DAY,fetch,events)
+        self.assertEqual([x["act"] for x in data],["0.2%","4.3%","-1.6%"])
+        self.assertEqual([x["prev"] for x in data],["–","2.2%","0.1%"])
+        self.assertEqual(data[2]["fc"],"-0.7%")
+        self.assertEqual(official_releases("2026-12-22",fetch,events),[])
 
     def test_negative_evidence_when_watchlist_is_green(self):
         brief=["양자컴퓨터: 최근 급등에 따른 차익실현 매물 지속 아이온큐(-4.56%), 리게티컴퓨팅(-6.41%), 브로드컴(+2.75%)."]

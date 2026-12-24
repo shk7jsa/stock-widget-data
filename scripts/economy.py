@@ -1,5 +1,6 @@
 """US releases by New York date. Never infer a date from an undated Nasdaq row."""
 import datetime as dt
+import html
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -154,6 +155,65 @@ def marketwatch(day,fetch):
         return []
 
 
+def official_releases(day,fetch,events):
+    """Use dated agency releases. Schedule data supplies forecasts, never actuals."""
+    date=dt.date.fromisoformat(day)
+    stamp=date.strftime("%B ")+str(date.day)+date.strftime(", %Y")
+    def clean(page):
+        raw=re.sub(r"<!--.*?-->|<(script|style).*?</\1>", " ",page or "", flags=re.I|re.S)
+        return " ".join(html.unescape(re.sub("<[^>]*>"," ",raw)).split())
+    def item(name,title,act,previous=None):
+        event=events.get(title,{})
+        return row(name,act,event.get("forecast"),previous or event.get("previous"))
+    def change(match):
+        return ("-" if match[1]=="decreased" else "")+match[2]+"%"
+    def gdp():
+        text=clean(fetch("https://www.bea.gov/data/gdp/gross-domestic-product",raw=True,timeout=7))
+        if "Current release: "+stamp not in text:
+            return []
+        m=re.search(r"Q[1-4] \d{4} \([^)]+\) ([+-]?[\d.]+%) Q[1-4] \d{4} ([+-]?[\d.]+%) Real gross domestic product",text)
+        if not m:
+            return []
+        alias=next((k for k in events if k.endswith("GDP q/q")),"")
+        return [item("GDP 성장률",alias,m[1].lstrip("+"),m[2].lstrip("+"))]
+    def pce():
+        releases=fetch("https://www.bea.gov/news/current-releases",raw=True,timeout=7) or ""
+        link=re.search(r'href="(/news/\d{4}/personal-income-and-outlays-[a-z]+-\d{4})"',releases)
+        if not link:
+            return []
+        text=clean(fetch("https://www.bea.gov"+link[1],raw=True,timeout=7))
+        if not re.search(stamp+r" BEA [\d—–-]+ Personal Income and Outlays",text):
+            return []
+        month=text.partition("From the preceding month,")[2].partition("From the same month one year ago")[0][:380]
+        m=re.search(r"Excluding food and energy, the PCE price index (increased|decreased) ([\d.]+) percent",month)
+        results=[item("근원 PCE 전월비","Core PCE Price Index m/m",change(m))] if m else []
+        m=re.search(r"personal consumption expenditures \(PCE\) (increased|decreased) \$[\d,.]+ billion \(([\d.]+) percent\)",text)
+        if m:
+            results.append(item("개인소비 전월비","Personal Spending m/m",change(m)))
+        return results
+    def durable():
+        text=clean(fetch("https://www.census.gov/manufacturing/m3/adv/current/index.html",raw=True,timeout=7))
+        if not re.search(r"FOR IMMEDIATE RELEASE: \w+, "+stamp+" Monthly Advance Report on Durable Goods",text):
+            return []
+        m=re.search(r"New orders for manufactured durable goods in [^.]{1,140}? (increased|decreased) \$[\d,.]+ billion or ([\d.]+) percent",text)
+        if not m:
+            return []
+        prev=re.search(r"This followed a ([\d.]+) percent \w+ (increase|decrease)",text[m.end():m.end()+220])
+        earlier=(("-" if prev[2]=="decrease" else "")+prev[1]+"%") if prev else None
+        return [item("내구재 주문","Durable Goods Orders m/m",change(m),earlier)]
+    sources=[]
+    if any(k.endswith("GDP q/q") for k in events):
+        sources.append(gdp)
+    if "Core PCE Price Index m/m" in events:
+        sources.append(pce)
+    if "Durable Goods Orders m/m" in events:
+        sources.append(durable)
+    with ThreadPoolExecutor(3) as pool:
+        found=[v for group in pool.map(lambda source:source(),sources) for v in group if v]
+    order=["근원 PCE 전월비","GDP 성장률","내구재 주문","개인소비 전월비"]
+    return sorted(found,key=lambda r:order.index(r["name"]))
+
+
 def economic_rows(day,fetch):
     def nas(date):
         result=fetch("https://api.nasdaq.com/api/calendar/economicevents?date="+date) or {}
@@ -163,8 +223,12 @@ def economic_rows(day,fetch):
     with ThreadPoolExecutor(4) as pool:
         pages=list(pool.map(nas,[day,following]))
         ff=fetch("https://nfs.faireconomy.media/ff_calendar_thisweek.json") or []
-        scheduled=[e["title"] for e in ff if isinstance(e,dict) and e.get("country")=="USD" and nyday(e.get("date"))==day]
-        due={en for en,_,_,alias in SERIES if any(name.lower().endswith(alias.lower()) for name in scheduled)}
+        events={e["title"]:e for e in ff if isinstance(e,dict) and e.get("country")=="USD"
+                and e.get("title") and nyday(e.get("date"))==day}
+        def scheduled(alias):
+            return events.get(alias) or next((v for k,v in events.items()
+                   if k.lower().endswith(alias.lower()) and not k.startswith("Core ")),None)
+        due={en for en,_,_,alias in SERIES if scheduled(alias)}
         names={r["eventName"] for page in pages for r in page}
         tasks={en:pool.submit(investing,fetch,slug,label,day) for en,label,slug,_ in SERIES
                if slug and (en in names or en in due or not names and not due)}
@@ -204,12 +268,16 @@ def economic_rows(day,fetch):
         for extra in fallback:
             if all(extra["name"]!=x["name"] for x in result):
                 result.append(extra)
+    if len(result)<4:
+        for extra in official_releases(day,fetch,events):
+            if all(extra["name"]!=x["name"] for x in result):
+                result.append(extra)
     if not result:
         # The weekly feed is a schedule. Its previous reading can be a preliminary value.
         for en,label,_,alias in SERIES:
             if en not in due or "5-Year" in en:
                 continue
-            e=next(x for x in ff if x.get("country")=="USD" and nyday(x.get("date"))==day and x["title"].lower().endswith(alias.lower()))
+            e=scheduled(alias)
             result.append(dict(name=label,act="–",prev=e.get("previous") or "–",fc=e.get("forecast") or "–",dir=0))
     print("Economic releases",day,"Nasdaq matches",scores,"Investing.com",sum(bool(x) for x in verified.values()),"FF schedule",len(due),result[:4])
     return result[:4]
