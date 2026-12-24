@@ -11,12 +11,17 @@ on:
         description: Test without publishing
         default: false
   schedule:
-    # 05:07/05:29 KST during DST, 06:07/06:29 KST year-round.
-    # The session gate skips pre-close runs and already complete sessions.
-    - cron: '7,29 20,21 * * 1-5'
+    # Separate close and catch-up slots. The NY gate skips early/completed sessions.
+    - cron: '3 20,21 * * 1-5'
+    - cron: '19 20,21 * * 1-5'
+    - cron: '36 20,21 * * 1-5'
+    - cron: '50 21 * * 1-5'
+    - cron: '17 22,23 * * 1-5'
 permissions:
   contents: write
-concurrency: stock-dashboard
+concurrency:
+  group: ${{ inputs.preview && 'stock-dashboard-preview' || 'stock-dashboard' }}
+  cancel-in-progress: false
 jobs:
   report:
     runs-on: ubuntu-latest
@@ -73,5 +78,20 @@ jobs:
           git add dashboard.json
           git diff --cached --quiet && exit 0
           git commit -m 'Update US market dashboard'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          expected=$(git rev-parse HEAD:dashboard.json)
+          for delay in 0 5 15; do
+            sleep "$delay"
+            git fetch origin main || continue
+            # A lost response may follow a successful push.
+            if [ "$(git rev-parse FETCH_HEAD:dashboard.json)" != "$expected" ]; then
+              git rebase FETCH_HEAD || exit 1
+              git push origin HEAD:main || continue
+            fi
+            actual=$(gh api "repos/${GITHUB_REPOSITORY}/contents/dashboard.json?ref=main" --jq '.sha') || continue
+            if [ "$actual" = "$expected" ]; then
+              echo "Verified main/dashboard.json $actual"
+              exit 0
+            fi
+          done
+          echo "::error::Unable to confirm dashboard publication on main"
+          exit 1
