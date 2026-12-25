@@ -16,9 +16,9 @@ class CopyTests(unittest.TestCase):
         self.assertFalse(complete_section("알파벳 상승\n아마존 상승\n메타 상승"))
         stock = dict(t="SPCX",close=151.77,pct=-1.45,high=156.76,low=150.83)
         section = supplement("down",line,[],[stock],[])
-        self.assertTrue(complete_section(section))
-        self.assertIn("1.45% 내려",section)
-        self.assertIn(line,section)
+        self.assertEqual(section,line)
+        self.assertNotIn("1.45%",section)
+        self.assertNotIn("151.77",section)
         self.assertEqual(supplement("up","",[],[stock],[]),"")
         self.assertEqual(supplement("down",section,[],[stock],[]),section)
 
@@ -54,7 +54,9 @@ class CopyTests(unittest.TestCase):
               "SPCX_why":"스페이스X가 스타십의 16번째 시험비행에 나섰다는 보도와 함께 주가가 상승했다."}
         with patch("editor.generate",return_value=text):
             analyze(None,"2026-12-21",stocks,[],[],news)
-        self.assertIn("1.45% 내려",stocks[0]["why"])
+        self.assertNotIn("1.45%",stocks[0]["why"])
+        self.assertNotIn("151.77",stocks[0]["why"])
+        self.assertIn("확인",stocks[0]["why"])
         self.assertNotIn("상승",stocks[0]["why"])
         self.assertNotIn("상승",stocks[0]["short"])
 
@@ -63,7 +65,8 @@ class CopyTests(unittest.TestCase):
                "장비업체들은 수출 허가 절차가 길어진다는 우려에 하락. 자동차 업체는 판매 실적이 전년보다 개선되며 상승.",
                "에너지 기업들은 공급 계약이 늘면서 실적 기대감에 강세. 유통업체들은 연말 소비 수요가 예상에 못 미치자 약세."]
         idx=[dict(name="S&P500",pct=.66),dict(name="나스닥",pct=.52)]
-        stocks=[dict(t="GOOGL",pct=2.72,close=290.16),dict(t="SPCX",pct=-1.45,close=151.77)]
+        stocks=[dict(t="GOOGL",pct=2.72,close=290.16,short="클라우드 수요 개선",why="클라우드 수요가 늘어나며 실적 기대가 커졌다."),
+                dict(t="SPCX",pct=-1.45,close=151.77,short="위성 발사 일정 지연",why="위성 발사 일정이 지연되면서 비용 부담이 커졌다.")]
         sections=anchored_sections(brief,idx,stocks,[])
         self.assertTrue(all(complete_section(v) for v in sections.values()))
         self.assertIn("수출 허가",sections["down"])

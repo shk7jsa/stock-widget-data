@@ -14,8 +14,9 @@ from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
-from newsroom import korean_feed, priority, similar, tidy, canonical, NOISE, blurb
-from editor import analyze, translated_news, complete_section, supplement, SECTIONS
+from newsroom import korean_feed, priority, similar, tidy, canonical, NOISE
+from drivers import apply_reason, ready
+from editor import analyze, translated_news, complete_section, supplement, headline, SECTIONS
 
 NY = ZoneInfo("America/New_York")
 now = dt.datetime.now(NY)
@@ -317,14 +318,19 @@ def main():
         channels = ["ehdwl","hana_us_stock","insidertracking","d_ticker"]
         posts = [p for group in pool.map(lambda c:optional(c,telegram,[],c),channels) for p in group]
         packs = list(pool.map(pack_for,tickers))
-    company_notes=[v for v,c,u in posts if c=="ehdwl"]
-    posts=[(text[:2600],channel,url) for text,channel,url in posts]
+    # Preserve the entire closing note, including tickers near the end. A weekly
+    # outlook or the Korean market recap is not a US stock closing explanation.
+    excluded=r"한국 증시 관련|주간 변화요인|주간 전망|개장 전 주요"
+    company_notes=[(v,u) for v,c,u in posts if c=="ehdwl" and not re.search(excluded,v[:60])]
+    posts=[(text,channel,url) for text,channel,url in posts if not re.search(excluded,text[:60])]
     market_posts=[p[0] for p in posts if re.search(r"미 증시|미국 증시|특징 종목|미국장|뉴욕증시|나스닥",p[0])]
     market_posts.sort(key=lambda text: (not bool(re.search(r"미 증시|특징 종목",text[:40])), -len(text)))
     market_posts.extend(text for text,channel,url in posts if channel=="ehdwl"
                         and text not in market_posts and "한국 증시 관련" not in text)
     brief=market_posts[:6]
     sources=[url for text,channel,url in posts if text in brief]
+    # Keep original Korean headlines for attribution. Machine-translated
+    # titles are for the reading list only, not proof of a price catalyst.
     stocks,news,seen = [],[],set()
     for (s,items),pattern in zip(packs,names):
         stocks.append(s)
@@ -389,6 +395,11 @@ def main():
         titles=[""]*len(news)
     else:
         mood,titles=copy
+    for s in stocks:
+        articles=[n for n in news if n["t"]==s["t"] and headline(n["title"])]
+        prior=posted.get(s["t"]) if same else None
+        if copy is None or prior or not ready(s):
+            apply_reason(s,company_notes,articles,prior)
     news=translated_news(news,titles,old.get("news",[]) if same else [])
     if same and not complete_section(mood["sum"]) and old.get("mood",{}).get("head"):
         mood["head"]=old["mood"]["head"]
@@ -398,17 +409,15 @@ def main():
             if complete_section(previous_text):
                 mood[k]=previous_text
         mood[k]=supplement(k,mood[k],idx,stocks,news)
-    for s in stocks:
-        if not s.get("short") or not s.get("why"):
-            s["short"],s["why"]=blurb(s,[n for n in news if n["t"]==s["t"]])
     result=all(complete_section(mood[k]) for k in SECTIONS)
     print("Market sections:",{k:len(mood[k].splitlines()) for k in SECTIONS},"Korean articles:",len(news))
     if os.getenv("PREVIEW")=="true":
         print("Market review:",mood)
         print("Prices and put/call:",[(s["t"],s.get("close"),s.get("pc")) for s in stocks])
         print("Unique links:",len({canonical(n["url"]) for n in news}))
-        for t in tickers:
-            print("Example",t,next((n["title"] for n in news if n["t"]==t),""))
+        for s in stocks:
+            print("Driver",s["t"],s["whyKind"],s["short"],s["why"],s["whySources"])
+            print("Headlines",s["t"],[n["title"] for n in news if n["t"]==s["t"]])
     notices=[]
     if same:
         from economy import merge_releases
@@ -419,9 +428,10 @@ def main():
             if s["pc"] is None:
                 s["pc"]=prior.get("pc")
             s["event"]=s["event"] or prior.get("event","")
-            if (s.get("close")==prior.get("close") and prior.get("short") and prior.get("why")
-                    and (not company_notes or s["short"].startswith("전일 대비"))):
-                s["short"],s["why"]=prior["short"],prior["why"]
+    unknown=[s["t"] for s in stocks if not ready(s)]
+    if unknown:
+        notices.append("마감 원인 미확인 · "+", ".join(unknown))
+        print("::warning::No verified closing driver for",unknown)
     if econ and all(x["act"]=="–" for x in econ):
         notices.append("발표치 미수신 · Forex Factory 일정 기준")
     if not econ and not raw:
@@ -443,12 +453,6 @@ def main():
         notices.append("일부 풋/콜 미제공")
     report=dict(day=day,at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),idx=idx,stocks=stocks,
                 mood=mood,marketSources=sources,econ=econ,news=news,notice=" · ".join(notices))
-    if same:
-        for s in stocks:
-            prior=previous.get(s["t"],{})
-            for field in ("short","why"):
-                if s.get(field) in (None,""):
-                    s[field]=prior.get(field)
     target.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     print(day,report["notice"],"Validated market text:",result)
 

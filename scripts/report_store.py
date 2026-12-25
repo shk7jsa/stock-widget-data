@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 from editor import complete_report
+from drivers import ready, RECAP
 from newsroom import canonical
 
 LIVE = Path("dashboard.json")
@@ -24,6 +25,9 @@ def validate(data):
     stocks, idx = data["stocks"], data["idx"]
     if [s["t"] for s in stocks] != TICKERS or len(idx) != 2:
         raise ValueError("invalid symbol list")
+    for stock in stocks:
+        if RECAP.search(str(stock.get("why",""))) or RECAP.search(str(stock.get("short",""))):
+            raise ValueError("missing catalyst: price recap in explanation")
     for q in idx + stocks:
         for field in ("close", "low", "high", "pct", "chg", "pc"):
             if q.get(field) is not None and not number(q[field]):
@@ -59,7 +63,7 @@ def market_complete(data):
     return bool(data and len(data.get("idx",[]))==2 and len(data.get("stocks",[]))==4
                 and complete_report(data) and data["mood"].get("head")
                 and all(number(i.get("close")) and number(i.get("pct")) for i in data["idx"])
-                and all(s.get("short") and s.get("why") and
+                and all(ready(s) and
                         all(number(s.get(k)) for k in ("close","low","high","pct","chg","pc"))
                         for s in data["stocks"]))
 

@@ -98,9 +98,9 @@ class RecoveryTests(unittest.TestCase):
     def test_negative_evidence_when_watchlist_is_green(self):
         brief=["양자컴퓨터: 최근 급등에 따른 차익실현 매물 지속 아이온큐(-4.56%), 리게티컴퓨팅(-6.41%), 브로드컴(+2.75%)."]
         down=anchored_sections(brief,[],[dict(t="AMZN",close=273.24,pct=.15)],[])["down"]
-        self.assertTrue(complete_section(down))
+        self.assertFalse(complete_section(down))
         self.assertIn("차익 실현",down)
-        self.assertIn("4.56%",down)
+        self.assertNotIn("4.56%",down)
         self.assertNotIn("브로드컴",down)
         self.assertNotIn("아마존",down)
 

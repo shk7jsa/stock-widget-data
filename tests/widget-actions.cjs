@@ -136,7 +136,8 @@ async function tap(id){
   store.set(path,JSON.stringify(direct))
   await tap("refresh")
   assert(labels.includes("시세만 수신 · 시황 대기"))
-  assert(labels.some(s=>s.includes("전일 종가")&&s.includes("뉴스 미수신")))
+  assert(labels.some(s=>s.includes("마감 원인 미확인 · 뉴스 미수신")))
+  assert(!labels.some(s=>s.includes("전일 종가")))
   assert(!labels.some(s=>s.includes("상세 시세 보기")))
   feed=fixture
   await tap("refresh")
@@ -146,6 +147,21 @@ async function tap(id){
     assert(labels.some(x=>x.includes("풋/콜 "+s.pc.toFixed(2))))
   }
   assert.deepEqual(JSON.parse(store.get(path)).news,fixture.news)
+  // Price-only recaps used to look complete even with a newer correction available.
+  const legacy=structuredClone(fixture)
+  const spcx=legacy.stocks.find(s=>s.t==="SPCX")
+  spcx.short="전일 대비 0.15% 상승"
+  spcx.why="전일보다 0.15% 올라 155.15달러로 마감했다. 종가는 장중 저가에서 0.25달러 떨어진 수준이었다."
+  store.delete(path+".good")
+  store.set(path,JSON.stringify(legacy))
+  await tap("SPCX")
+  assert(labels.some(x=>x.includes("마감 원인 미확인")))
+  assert(!labels.some(x=>x.includes("전일보다")))
+  await tap("home")
+  await tap("refresh")
+  await tap("SPCX")
+  assert(labels.includes("📌 "+fixture.stocks.find(s=>s.t==="SPCX").why))
+  await tap("home")
   // A stale response or a network outage cannot roll back a full report.
   feed={...fixture,day:"2025-01-02",mood:{head:"과거 기사"}}
   await tap("refresh")

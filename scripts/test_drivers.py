@@ -1,0 +1,93 @@
+import unittest
+from drivers import apply_reason, ready
+from editor import translated_news
+
+URL="https://example.org/closing-brief"
+NOTE=("알파벳(+1.21%)은 클라우드 사업 성장과 TPU 외부 판매 확대가 실적 성장 동력이 될 수 있다는 분석에 상승. "
+      "애플(+0.95%), 아마존(+0.35%)도 강세. 기관들의 포트폴리오 관련 수급 유입이 대형 기술주에 집중. "
+      "엔비디아(+0.72%)는 미중 무역휴전 연장과 수출 허용 발언에 상승. 대중 수출 규제 법안에 서명할 것이라는 발언에 상승폭을 축소. "
+      "스페이스X(+0.15%)는 스타십 완전 회수에 성공한 가운데 윌리엄 블레어가 긍정적인 투자의견을 유지하자 상승했으나 장 후반 상승폭을 대부분 반납.")
+
+
+class Drivers(unittest.TestCase):
+    def test_four_reasons_with_group_and_late_giveback(self):
+        for t,pct,kind,keyword in (("GOOGL",1.21,"company","클라우드"),
+                                   ("AMZN",.35,"market","기관"),
+                                   ("NVDA",.72,"company","수출"),
+                                   ("SPCX",.15,"company","스타십")):
+            with self.subTest(ticker=t):
+                s=dict(t=t,pct=pct,close=155.15)
+                apply_reason(s,[(NOTE,URL)],[])
+                self.assertTrue(ready(s))
+                self.assertEqual(s["whySources"],[URL])
+                self.assertEqual(s["whyKind"],kind)
+                for key in ("short","why"):
+                    self.assertIn(keyword,s[key])
+                    self.assertNotIn("155.15",s[key])
+                    self.assertNotIn("%",s[key])
+                if t=="SPCX":
+                    self.assertIn("윌리엄 블레어",s["why"])
+                if t=="NVDA":
+                    self.assertIn("장 막판",s["why"])
+                if t=="AMZN":
+                    self.assertNotIn("클라우드",s["why"])
+
+    def test_bounds_direction_and_generic_causes(self):
+        note=("아마존(+1.10%)은 클라우드 수요 개선에 상승했지만 장 후반 상승폭을 일부 반납. "
+              "엔비디아(-1.00%)는 반도체 수출 규제 우려에 하락.")
+        s=dict(t="AMZN",pct=1.10)
+        apply_reason(s,[(note,URL)],[])
+        self.assertTrue(ready(s))
+        self.assertEqual(s["short"],"클라우드 수요 개선")
+        self.assertNotIn("규제",s["why"])
+        for pct in (-1.10, 0, None, 2.1):
+            s=dict(t="AMZN",pct=pct)
+            apply_reason(s,[(note,URL)],[])
+            self.assertFalse(ready(s))
+            self.assertEqual(s["whyKind"],"unconfirmed")
+        s=dict(t="NVDA",pct=-1)
+        apply_reason(s,[(note,URL)],[])
+        self.assertEqual(s["short"],"반도체 수출 규제 우려")
+        self.assertNotIn("클라우드",s["why"])
+
+    def test_distinguish_event_from_attribution(self):
+        s=dict(t="AMZN",pct=1)
+        item=dict(title="아마존, 데이터센터 전력 공급 계약 체결",url=URL)
+        apply_reason(s,[],[item])
+        self.assertEqual(s["whyKind"],"context")
+        self.assertIn("확인되지 않았다",s["why"])
+        self.assertFalse(ready(s))
+        item["title"]="아마존, 데이터센터 전력 공급 계약에 주가 상승"
+        apply_reason(s,[],[item])
+        self.assertTrue(ready(s))
+        item["title"]="아마존과의 계약 소식에 한국 부품주 상승"
+        apply_reason(s,[],[item])
+        self.assertFalse(ready(s))
+
+    def test_same_close_retry_keeps_only_verified_cause(self):
+        s=dict(t="SPCX",pct=.15,close=155.15)
+        prior=dict(s,short="전일 대비 0.15% 상승",why="전일보다 0.15% 올라 155.15달러로 마감했다.")
+        self.assertFalse(ready(prior))
+        apply_reason(s,[],[],prior)
+        self.assertIn("미확인",s["short"])
+        self.assertNotIn("155.15",s["why"])
+        apply_reason(s,[(NOTE,URL)],[],prior)
+        self.assertTrue(ready(s))
+        fresh=dict(t="SPCX",pct=.15,close=155.15)
+        apply_reason(fresh,[],[],s)
+        self.assertEqual(fresh,s)
+        self.assertFalse(ready(dict(fresh,whySources=[])))
+        self.assertFalse(ready(dict(fresh,whySources=None)))
+        fresh["close"]=100
+        apply_reason(fresh,[],[],s)
+        self.assertFalse(ready(fresh))
+
+    def test_different_links_do_not_make_three_drone_events(self):
+        titles=["스페이스X, 스타링크로 우크라 드론 억제 인정",
+                "스페이스X, 우크라 드론 속도 제한은 군용 등급 스타실드 사용 허가 없기 때문",
+                "스페이스X, 스타실드 서비스 사용 허가 없어 우크라이나 드론 속도 제한",
+                "소프트뱅크, 스타링크 V2 계약으로 일본서 고속 통신 추진",
+                "스페이스X, 스타십 시험비행에서 기체 회수 성공"]
+        items=[dict(t="SPCX",url=URL+str(i),src="A",title=title) for i,title in enumerate(titles)]
+        result=translated_news(items[:2],titles[:2],items[2:])
+        self.assertEqual([n["title"] for n in result],[titles[0],titles[3],titles[4]])

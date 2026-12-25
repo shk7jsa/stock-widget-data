@@ -11,6 +11,20 @@ NY = ZoneInfo("America/New_York")
 NAMES = {"GOOGL":r"구글|알파벳|제미나이", "AMZN":r"아마존|AWS",
          "NVDA":r"엔비디아|젠슨 황", "SPCX":r"스페이스 ?X|스타십|스타링크"}
 TOPICS = (
+    r"(?:우크라|Ukraine).{0,35}(?:드론|속도 제한|통신 제한|스타실드|접속 차단|speed cap|drone)|(?:스타실드|드론|속도 제한|접속 차단|speed cap|drone).{0,35}(?:우크라|Ukraine)",
+    r"메가스피드|mega ?speed",
+    r"스페이스 ?X.{0,30}(?:칩|반도체).{0,20}(?:구매|주문|조원)|엔비디아.{0,18}(?:칩|반도체).{0,18}(?:구매|주문)|SpaceX.{0,25}(?:chip|Nvidia).{0,15}(?:deal|plan|spend)",
+    r"^(?=.*엔비디아)(?=.*중국).*(?:거래 추적|구매 계약|블랙리스트|사용 포착)",
+    r"제미나이 ?(?:헬륨|helium)|gemini helium",
+    r"^(?=.*중국)(?=.*엔비디아).*(?:자립|시장 잃|대체 칩)",
+    r"스페이스 ?X.{0,20}엔비디아.{0,28}(?:구매|조 ?원|억 달러)",
+    r"(?:스타링크|스페이스X).{0,22}우크라.{0,27}(?:제한|차단|억제|드론)",
+    r"(?:직원|근무|주 80시간).{0,28}(?:사망|피소|소송)|유족.{0,18}(?:소송|제소)",
+    r"마이클 버리|['‘ ]버리[’, ]|Michael Burry",
+    r"스타링크.{0,28}소프트뱅크|소프트뱅크.{0,28}스타링크|softbank.{0,35}starlink",
+    r"(?:뉴욕|NYC).{0,24}(?:배송|배달|delivery).{0,14}(?:규정|규제|rules)",
+    r"댄 아이브스.{0,25}(?:알파벳|구글)|dan ives.{0,30}(?:google|alphabet)",
+
     r"강등|신용 ?등급|credit rating|S&P.{0,27}(?:하향|등급)|신용.{0,12}하향",
     r"더블 ?캐치|통째로 되찾|완전 회수|스타십.{0,8}시험비행|1·2단|발사체.{0,8}회수|스타십.{0,12}회수|(?:스타십|로켓|우주선|1·2단).{0,30}(?:회수|재사용)|double catch",
     r"원전|원자력|비스트라|전력 ?계약|nuclear|vistra",
@@ -30,7 +44,7 @@ TOPICS = (
     r"실적 (?:발표|공개)|분기 (?:매출|이익)|quarterly (?:sales|earnings)",
     r"클라우드.{0,12}(?:매출|성장)|AWS.{0,15}매출",
 )
-NOISE = r"무엇이며|움직이는가$|[A-Z]{3,}.*공급 기대|샤크닌자|주식 종목 모음|먹통|물타기|새벽배송|불똥 튀나|인데 왜|역대급|[·]{3}|美쳤다|크리스마스 선물|반토막|폭락|포토|[.]{3}|\[지금이뉴스\]|협력사[’']|주식 선물 추천|관련 뉴스 보기|반락 시도|이어붙일|주가가 왜|지금 사|사야 할|매수 기회|유망주|주가 예측|[?？]|\.{3}$|[가-힣]株|[가-힣]社|^Former |^\w{2,5}:|폭풍 매수|주가 털|[가-힣] 털렸"
+NOISE = r"아주IB투자|수혜주|관련주 모음|주가 [0-9.,]+달러 마감|문 여는 조건|트레일러 통째|훔쳐|절도범|법원 차지|차지 대리인|^인기 검색|^단독 사진|무엇이며|움직이는가$|[A-Z]{3,}.*공급 기대|샤크닌자|주식 종목 모음|먹통|물타기|새벽배송|불똥 튀나|인데 왜|역대급|[·]{3}|美쳤다|크리스마스 선물|반토막|폭락|포토|[.]{3}|\[지금이뉴스\]|협력사[’']|주식 선물 추천|관련 뉴스 보기|반락 시도|이어붙일|주가가 왜|지금 사|사야 할|매수 기회|유망주|주가 예측|[?？]|\.{3}$|[가-힣]株|[가-힣]社|^Former |^\w{2,5}:|폭풍 매수|주가 털|[가-힣] 털렸"
 PREFIX = re.compile(r"^(?:\[[^\]]{1,20}\]\s*)+")
 def tidy(title):
     title=PREFIX.sub("", " ".join(title.split()))
@@ -44,13 +58,15 @@ def tidy(title):
     title=title.replace(" …","…").replace("AI스타트업","AI 스타트업")
     title=title.replace("수십억달러","수십억 달러").replace("AI칩","AI 칩")
     title=title.replace("中으로","중국으로").replace("수출규제","수출 규제").replace("공급계약","공급 계약")
-    title=title.replace("이란 드론서","이란 드론에서")
+    title=title.replace("이란 드론서","이란 드론에서").replace("예고히자","예고하자")
+    title=re.sub(r"제미나이 ?Helium","제미나이 헬륨",title,flags=re.I)
+    title=title.replace("스타쉴드","스타실드").replace("스페이스 X","스페이스X")
     title=re.sub(r"(?:[ ]*\(종합[0-9]*\)|[ ]+By [^…]+)$","",title)
 
     return re.sub(r"\((?:GOOGL|AMZN|NVDA|SPCX)\)", "", title).strip()
 
 def korean_feed(t,day,fetch):
-    queries={"GOOGL":("구글 AI","알파벳 구글"), "AMZN":("아마존 주가","아마존 AWS","아마존"),
+    queries={"GOOGL":("구글 AI","알파벳 구글"), "AMZN":("아마존 주가","아마존 AWS","아마존","아마존 배송 규제"),
              "NVDA":("엔비디아 주가","엔비디아 AI"), "SPCX":("스페이스X","스타링크")}
     results=[]
     for query in queries[t]:
@@ -79,7 +95,7 @@ def feed_query(t,day,fetch,query):
         title=tidy((item.findtext("title") or "").removesuffix(" - "+src))
         if not re.search(NAMES[t],title[:28]) or re.search(NOISE+"|뉴욕증시|종합지수|서학개미|포토|영상|주식 추천|월가 영수증",title):
             continue
-        if t=="AMZN" and not re.search("아마존[,은이의과·]|아마존닷컴|아마존 (?:제휴|실적|배송|물류|매출|투자)|AWS.{0,25}(?:계약|사업|협력|투자|지원|육성|제휴)",title):
+        if t=="AMZN" and not re.search("아마존[,은이의과·]|아마존닷컴|아마존 (?:제휴|실적|배송|물류|매출|투자|클라우드|규제|지분|소송|이사회)|AWS.{0,25}(?:계약|사업|협력|투자|지원|육성|제휴)",title):
             continue
         if re.search(r"\d+(?:\.\d+)?%[^…]{0,12}(?:급락|급등|하락|상승|털렸)|주가.{0,8}\d+(?:\.\d+)?%|싹쓸이|물타기|\[.+\]$|협력사|인수 및 인계",title):
             continue
@@ -105,6 +121,16 @@ def similar(t,a,b):
         stripped=re.sub(NAMES[t]+r"|주가|관련|시장|전망|"+t,"",s,flags=re.I)
         return re.sub(r"[^a-z0-9가-힣]","",stripped.lower())
     x,y=key(a),key(b)
+    # Reordered headlines from separate wires can describe the same event.
+    def terms(text):
+        text=re.sub(NAMES[t]+r"|"+t," ",text,flags=re.I)
+        words={re.sub(r"(?:에서는|으로|에서|에게|[은는이가을를와과의도])$","",word)
+               for word in re.findall(r"[가-힣a-z0-9]{2,}",text.lower())}
+        return {word for word in words if len(word)>=2 and word not in {"시장","주가","전망","관련","기업","기대","발표"}}
+    left,right=terms(a),terms(b)
+    common=len(left&right)
+    if common>=3 and common>=.65*min(len(left),len(right)):
+        return True
     if x==y or SequenceMatcher(None,x,y).ratio()>=.68:
         return True
     def grams(s):
@@ -119,10 +145,11 @@ def priority(t,title):
     clickbait=bool(re.search("목표가|주가|전망|분석|예측|유망|매수|추천|선물|이유|기회|[!]|쐈다|[0-9]+주씩|패권|시대",title))
     primary=bool(re.match(r"(?:S&P,? )?(?:"+NAMES[t]+r")",title))
     native=12<=len(title)<=55 and len(re.findall("[가-힣]",title))>=8
-    return 5*actionable+3*primary+2*event+lead+3*native-5*clickbait
+    relevant=bool(re.search("실적|투자의견|목표주가|수출|규제|법원|반도체|수주|계약|발사|합병|칩|sales|court|legal|deal|launch|earnings",title,re.I))
+    return 5*actionable+3*primary+2*event+lead+3*native+4*relevant-5*clickbait
 
 def faithful(text,source):
-    if re.search(NOISE,text) or re.search(r"[A-Za-z]{4,}\s+[A-Za-z]{3,}",text):
+    if re.search(NOISE,text) or re.search(r"[A-Za-z]{4,}\s+[A-Za-z]{3,}|\b(?:GOOGL|AMZN|SPCX|NVDA)\b|규제 법원|법원 차지",text):
         return False
     # Never present a drawdown, forecast or rival's move as a daily price change.
     if re.search(r"\d[\d.]*\s*%|\d+\s*(?:만|억|조)?\s*달러|주가.{0,15}(급락|하락|상승|급등)",text):
@@ -140,22 +167,10 @@ def compact(t,title):
     return ""
 
 def blurb(s,items):
-    """No claim of causation from the direction of a price change."""
-    t=s["t"]
-    ranked=sorted(items,key=lambda n:-priority(t,n["title"]))
-    short=next((v for n in ranked if (v:=compact(t,n["title"]))),"")
-    if not short and ranked:
-        # Preserve a complete headline if no standalone clause fits the widget.
-        short=min((n["title"] for n in ranked),key=len)
-    pct,close=s.get("pct"),s.get("close")
-    if close is None or pct is None:
-        return short, "종가를 교차 확인하지 못해 당일 등락률은 표시하지 않습니다."
-    verb="올라" if pct>0 else "내려"
-    move=(f"전일보다 {abs(pct):.2f}% {verb} " if pct else "전일과 같은 ")+f"{close:.2f}달러로 마감했다."
-    lo,hi=s.get("low"),s.get("high")
-    if lo and hi and lo<=close<=hi and hi>lo:
-        move+=f" 종가는 장중 {'고가' if close-lo>hi-close else '저가'}에서 {min(hi-close,close-lo):.2f}달러 떨어진 수준이었다."
-    return short or f"전일 대비 {pct:+.2f}% 마감",move
+    """Unknown is an explicit retry state. A closing quote is never an explanation."""
+    return ("마감 원인 미확인",
+            "당일 마감 해설에서 주가에 영향을 준 구체적인 요인을 확인하지 못했다.")
+
 
 def sourced_sentence(t,brief,pct):
     """Extract one complete sentence tying the company to an event, bounded by the next stock."""
