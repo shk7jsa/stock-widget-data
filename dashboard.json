@@ -1,6 +1,6 @@
 {
   "day": "2026-12-24",
-  "at": "2026-12-24T21:14:33+00:00",
+  "at": "2026-12-25T03:10:09+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -18,185 +18,205 @@
       "t": "GOOGL",
       "pc": 0.34,
       "event": "",
-      "short": "제미나이 개발 과정 공개",
-      "why": "알파벳은 2027년 클라우드 사업 성장과 자체 AI 반도체(TPU)의 외부 판매 확대가 새로운 실적 성장 동력이 될 수 있다는 분석에 상승했다.",
+      "short": "클라우드 성장과 자체 AI 칩 판매 기대",
+      "why": "구글 클라우드가 성장하고 자체 개발한 AI 칩인 TPU를 외부 기업에 더 많이 팔 수 있다는 전망이 나왔다. 검색 광고 외에도 수익원이 늘어날 것이라는 기대가 매수세를 이끌었다.",
       "close": 292.91,
       "low": 290.9,
       "high": 293.52,
       "chg": 3.49,
-      "pct": 1.21
+      "pct": 1.21,
+      "whyKind": "company",
+      "whySources": [
+        "https://t.me/ehdwl/11435",
+        "https://finance.yahoo.com/technology/ai/articles/alphabet-stock-dan-ives-sees-173821249.html"
+      ]
     },
     {
       "t": "AMZN",
       "pc": 0.44,
       "event": "",
-      "short": "20년 원전 전력 계약",
-      "why": "전일보다 0.35% 올라 274.21달러로 마감했다. 종가는 장중 저가에서 1.06달러 떨어진 수준이었다.",
+      "short": "연말 기관 매수세가 대형 기술주에 집중",
+      "why": "연말에 보유 종목의 비중을 조정하는 기관들의 매수세가 대형 기술주에 몰렸다. 아마존도 이 흐름에 힘입은 것으로 보이며, 회사에만 해당하는 뚜렷한 호재는 확인되지 않았다.",
       "close": 274.21,
       "low": 273.15,
       "high": 275.6,
       "chg": 0.97,
-      "pct": 0.35
+      "pct": 0.35,
+      "whyKind": "market",
+      "whySources": [
+        "https://t.me/ehdwl/11435",
+        "https://t.me/ehdwl/11434"
+      ]
     },
     {
       "t": "NVDA",
       "pc": 0.45,
       "event": "",
-      "short": "엔비디아 중국 반도체 거래 추적",
-      "why": "전일보다 0.72% 올라 141.83달러로 마감했다. 종가는 장중 고가에서 1.74달러 떨어진 수준이었다.",
+      "short": "수출 허용 기대에 이어 규제 강화 예고",
+      "why": "미중 무역 휴전 연장과 일부 고성능 칩의 수출 허용 발언이 호재로 작용했다. 장 막판 트럼프 대통령이 대중 수출 규제 법안에 서명하겠다고 밝히자 상승 폭이 줄었다.",
       "close": 141.83,
       "low": 139.88,
       "high": 143.57,
       "chg": 1.02,
-      "pct": 0.72
+      "pct": 0.72,
+      "whyKind": "company",
+      "whySources": [
+        "https://t.me/ehdwl/11435",
+        "https://t.me/hana_us_stock/11446"
+      ]
     },
     {
       "t": "SPCX",
       "pc": 0.48,
       "event": "",
-      "short": "세계 최초 우주 로켓 1·2단부 완전 회수",
-      "why": "전일보다 0.15% 올라 155.15달러로 마감했다. 종가는 장중 저가에서 0.25달러 떨어진 수준이었다.",
+      "short": "스타십 회수 성공에 윌리엄 블레어 호평",
+      "why": "스타십 16차 시험비행에서 추진체와 우주선을 모두 회수한 점이 호재로 작용했다. 윌리엄 블레어는 로켓 재사용이 발사 사업 확대의 핵심이라며 ‘시장수익률 상회’ 의견을 유지했다.",
       "close": 155.15,
       "low": 154.9,
       "high": 157.2,
       "chg": 0.24,
-      "pct": 0.15
+      "pct": 0.15,
+      "whyKind": "company",
+      "whySources": [
+        "https://t.me/ehdwl/11435",
+        "https://t.me/insidertracking/72406",
+        "https://finance.yahoo.com/markets/stocks/articles/spacex-stock-rises-william-blair-173825464.html"
+      ]
     }
   ],
   "mood": {
-    "sum": "S&P500 지수는 전일 대비 +0.71%인 7,430.93에 마감했다.\n나스닥 지수는 전일 대비 +0.63%인 25,187.15에 마감했다.\n관심 종목 4개 중 4개가 올랐고 0개가 내렸다.",
-    "up": "알파벳 주가는 1.21% 올라 292.91달러로 마감했다.\n엔비디아는 미-중 무역휴전 연장과 트럼프 대통령의 일부 고성능 반도체 해외 수출 허용 발언에 상승했다.\nGM과 포드는 미-중 무역휴전 연장에 따른 자동차 부품 및 희토류 공급망 불안 완화 기대 속 상승했다.",
-    "down": "브로드컴은 CEO의 1,721만 달러 규모 지분 매각과 반도체 규제 부담에 하락했다.\n장 후반 트럼프 대통령이 대중국 반도체 수출통제 법안에 서명할 것이라고 예고히자 반도체 기업들이 하락했다.\n연말 수급 개선 MSCI 한국 증시 ETF는 0.51% 하락했다.",
-    "head": "미-중 무역 휴전과 반도체 규제"
+    "head": "미중 무역 휴전과 반도체 수출 규제",
+    "sum": "미국과 중국이 무역 휴전을 6개월 연장하면서 관세 갈등에 대한 우려가 줄었다.\n대형 기술주에 매수세가 몰렸지만 장 막판 반도체 수출 규제가 다시 변수로 떠올랐다.\nS&P 500은 0.71%, 나스닥은 0.63% 상승했다.",
+    "up": "연말에 기관들이 보유 종목의 비중을 조정하며 대형 기술주를 사들였다는 분석이 나왔다.\n알파벳은 클라우드 매출과 자체 AI 칩 판매가 늘어날 것이라는 기대를 받았다.\nGM과 포드는 미중 휴전으로 부품과 희토류 조달 차질에 대한 우려가 줄었다.",
+    "down": "트럼프 대통령이 대중 반도체 수출을 제한하는 법안에 서명하겠다고 밝혔다.\n중국 매출에 대한 우려가 커지면서 AMD와 인텔 등 반도체주가 밀렸다.\n브로드컴에는 최고경영자가 보유 주식 일부를 매각했다는 소식도 부담이 됐다."
   },
   "marketSources": [
     "https://t.me/ehdwl/11434",
     "https://t.me/ehdwl/11435",
-    "https://t.me/ehdwl/11436",
-    "https://t.me/ehdwl/11437",
-    "https://t.me/ehdwl/11438"
+    "https://t.me/insidertracking/72406",
+    "https://t.me/hana_us_stock/11446"
   ],
   "econ": [],
   "news": [
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBkQ2Qzcm41aG1uTTVZNWhYYTM5X0JRWlB1Z0p0S3lfNHcwNDI4MHlPR1N1R1RhbmRBUm9BVXRreHFuSlhzcnpyeDFySXlHQWdRSlU5dw?oc=5",
-      "src": "AI 매터스",
-      "title": "구글 AI 울트라 유료 구독 2배 넘게 증가…제미나이 개발 과정 공개"
+      "title": "댄 아이브스, 구글의 AI 칩 사업 성장에 알파벳 주가 400달러 전망",
+      "src": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-stock-dan-ives-sees-173821249.html"
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBQaERVemg0c092MFphSUp2c2VaUEd3bmN2UGVNX3MyNVZkZ3M4bXZyc0RnUFBLRkdBMzQxZUhldjZVM2RfdW5lUTJncXVWemlMbWg0eg?oc=5",
-      "src": "AI 매터스",
-      "title": "구글, AI 에이전트 행동을 실행 직전에 검사하는 보안 AI 공개"
+      "title": "구글, LG그룹이 파주에 구축한 AI 데이터센터 사용",
+      "src": "딜사이트",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5kb2JQamVKXzdtYXRoRU1DZEpWdXVNQUxTQmttMkNpemx6anNDM3hYYnMyQkVHdHNFRWhqUm1XZWlIQTl6bU5DWTJfaGFCVWM?oc=5"
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1pZHVFZ21NYmNYdXViUE5oVjdtX3VScUtXa0huT1NMaEVtOXNiQnFnRTJkTERGZFE5ZnlaVlJqd291OENod3V5WngwVQ?oc=5",
+      "title": "구글 AI 울트라 유료 구독 건수 두 배 이상 증가",
+      "src": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBkQ2Qzcm41aG1uTTVZNWhYYTM5X0JRWlB1Z0p0S3lfNHcwNDI4MHlPR1N1R1RhbmRBUm9BVXRreHFuSlhzcnpyeDFySXlHQWdRSlU5dw?oc=5"
+    },
+    {
+      "t": "GOOGL",
+      "title": "세일즈포스, 구글 제미나이에서 고객과 영업을 관리하는 서비스 공개",
       "src": "아이뉴스24",
-      "title": "구글 제미나이서 고객 관리·영업까지⋯세일즈포스, '제미나이포스' 공개"
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1pZHVFZ21NYmNYdXViUE5oVjdtX3VScUtXa0huT1NMaEVtOXNiQnFnRTJkTERGZFE5ZnlaVlJqd291OENod3V5WngwVQ?oc=5"
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBsTE9STkptUnhMZnpfc0RRU2V6U3dQZE9MR2FrVTBUaFlhS09CN2doY0oyT0ZPbF95T0hGdS1zR0lRY1FSVUxGcnBBTGNLeDVRaUQtUmhYV2U0OGduZm9Sb3RrUkpkSGVoQ3J4QTFtMTljZDQ?oc=5",
-      "src": "디지털투데이",
-      "title": "구글, '모델 스페셜라이저' 공개…비전문가도 자체 데이터로 LLM 조정"
-    },
-    {
-      "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1odHJkeFkwdGhXVi04ZnAxYTdab0ZJUThHc1h0NVhyWngteExjUHVoTm1Hbzh0cW0xOExObWtPT1k5cy1qQ0s5aGdKeVF2MjhRVG1ETDR1OXlseDJyRkNpYkJDS2EtczJoX2c?oc=5",
-      "src": "천지일보",
-      "title": "구글 플레이 1~3위 ‘뮤즈·피클·버드’…AI 비서가 앱마켓 휩쓸었다"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9iX3g1RUhCR09oSXFXcWFJYldodjVuX1IzZkdmZXJMbXJxa1ZaNHBKMlBSM1lsWGRuUkI0bVBlWGhMd1RSVldZQVhiX19ZNUh3WkVPNkRCdmo3WkFpSVBUTzd0VWFjQWJaRVU5eHVpS2vSAXRBVV95cUxPLUpCNTFNQW1WZVluODA3SEJkcUlTcDdrMnN2d2hWLXpvV1RQaTFVY2Q4Uk5vTXV1RzlDOTJmblhhbW1FN19NdWhBTnNJYkttci00ZzI5cUY3LTNiODQ3TVR2WlA3WEh5cEtRQ2V3MG1EQ09Zcw?oc=5",
-      "src": "더페어",
-      "title": "아마존, 20년 원전 전력 계약…소형모듈원자로 12기 개발 추진"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBKOGhZa3JxMkwzZm9ZS0ttNlJzSHdRZ0lXUndFYU5lLS05VjVENE9nZEdjc2lMTDZ5X1g1RWhydm9CMHl6MjlGaTFaMWUyMEU0aUIyNENYblF5dkJGYjh5dFlmWHZjQVlYSm1qb2lpN2dyYWvSAXdBVV95cUxQT2R2Q0ExMjlRT1RxT29vZC1aOUpfOFV5dWZWaDZueU53QmROSlZHU0pCV1NJX2Y3ZzBMMm1NTE9JbmJxcmhHVFdTV3NVejlSdkcyVWtMNlBvTWFzTDlIRkV6cUVpUEZvSmVHZ2xWRWhSRU43WWplWQ?oc=5",
-      "src": "머니네버슬립",
-      "title": "아마존, 뉴욕 도심 '트럭 임시 배송 거점' 논란"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1Zbk1RTVVYeUhsVUkwODZqc2JnVUVnX2o0d3VPMldJQlJHc0JKS1Bmb3hxTnNsd3VfcXk4Y1paanhXZm91eFBpQ3QwMURuY0JXemZ3Mlh6WkUwM2djMVQ5Q1NlTE8?oc=5",
-      "src": "라디오코리아",
-      "title": "아마존 물류창고서 트레일러 통째로 훔쳐…57번 Fwy서 붙잡혀"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTlhTX3BhdmU4NnFZTG5tWHNGVFNuUUw4ejFRbFZaZDJPUUpldkpYSThOS01JUWJfRmc4X1NfMGs5ckZYa3dzYWh3UFF4QU9GY3BNSkJtZXk5T1BtZkJncEM4c3Uxcmh3ZVlXWlNDaERTSTc3VVZabkNNRmp3OXVMdWNYSzFidy13NjdJaXJCb0s0ZG9ET05N0gGcAUFVX3lxTFA4OVY1SzlJdEppd3J3OFM3ZDJacXVOOGNWRm1pUUxSTVRPZmxNM3p6QTU0eDVHN2w5bEZ3NjNmaWk4dnlrajNfUTlReG9Del91WVN0THpURTI0SUxEZkNBdktlTGdkZjJRNVoxeC1PdDFFbU1Xa3dienNXSkxsYW14ZDh6c0JObUpjS0l1YWZYM1FBX0dQVHdMRjNuaQ?oc=5",
-      "src": "테크수다",
-      "title": "아마존은 추천만 열고 결제는 닫았다, 에이전트 수수료는 최대 50%까지…문 여는 조건이 갈린 주"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://finnhub.io/api/news?id=411744629f11baf7ae9633741db5b59078994a8a9a8de41e81361aeb953b6f58",
-      "src": "Yahoo",
-      "title": "AMZN, Uber 법원 차지 대리인 규제"
-    },
-    {
-      "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1pSXRMSExpaXRBWGdHREE0dVFZRE9XZ3hHcy1BT0xwTF8wOHBWc3dSTWlvbHp4QzdkSVpRcnlyb2hCNlNjdUtyVkhaSFdRSkxIQXlWVA?oc=5",
+      "title": "구글, AI 에이전트가 작업을 실행하기 직전에 위험을 감지하는 기술 공개",
       "src": "AI 매터스",
-      "title": "엔비디아 수출 통제 칩, 중국 기업들이 6,847억 원어치 구매 계약"
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBQaERVemg0c092MFphSUp2c2VaUEd3bmN2UGVNX3MyNVZkZ3M4bXZyc0RnUFBLRkdBMzQxZUhldjZVM2RfdW5lUTJncXVWemlMbWg0eg?oc=5"
+    },
+    {
+      "t": "AMZN",
+      "title": "미 연방법원, 아마존·우버에 적용될 뉴욕시 배달 노동자 보호 규정 시행 잠정 중단",
+      "src": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/economy/policy/articles/amazon-uber-legal-relief-over-173841454.html"
+    },
+    {
+      "t": "AMZN",
+      "title": "아마존, 원전 전력 20년 공급 계약 체결하고 소형모듈원자로 12기 개발 추진",
+      "src": "더페어",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9iX3g1RUhCR09oSXFXcWFJYldodjVuX1IzZkdmZXJMbXJxa1ZaNHBKMlBSM1lsWGRuUkI0bVBlWGhMd1RSVldZQVhiX19ZNUh3WkVPNkRCdmo3WkFpSVBUTzd0VWFjQWJaRVU5eHVpS2vSAXRBVV95cUxPLUpCNTFNQW1WZVluODA3SEJkcUlTcDdrMnN2d2hWLXpvV1RQaTFVY2Q4Uk5vTXV1RzlDOTJmblhhbW1FN19NdWhBTnNJYkttci00ZzI5cUY3LTNiODQ3TVR2WlA3WEh5cEtRQ2V3MG1EQ09Zcw?oc=5"
+    },
+    {
+      "t": "AMZN",
+      "title": "아마존이 보유한 앤트로픽 지분 가치가 주가에 얼마나 반영됐나",
+      "src": "Trefis",
+      "url": "https://www.trefis.com/stock/amzn/articles/638282/own-amazon-for-anthropic-its-stock-has-paid-little/2026-12-24"
+    },
+    {
+      "t": "AMZN",
+      "title": "퍼플렉시티, 아마존과의 AI 쇼핑 대행 소송에서 항소 허가 요청",
+      "src": "MediaPost",
+      "url": "https://www.mediapost.com/publications/article/420324/perplexity-seeks-appeal-in-battle-with-amazon.html"
+    },
+    {
+      "t": "AMZN",
+      "title": "아마존이 샘 올트먼을 다룬 영화의 배급을 포기한 배경",
+      "src": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/video/why-amazon-ultimately-had-to-drop-artificial-the-sam-altman-biopic-142756442.html"
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQUmpGMU01ZEdpcmpzbjlhRUk0WDdXSUVxc3BvenN0dHR2bjc0NVhnY0dxZk5iUXAzM2wtek5xelkyS0JsZm9keWpVNHY2V3pNMDZEMWJkdEF5a0ZHZFRmRG9MOGlQZWRIQjNJbnNNWW1Nd2t5Q1I0U05oaE5BZUk5QkItOWkybk1UTHRYdWRPR0tRckhTMkVDSlo5enhIRENKY2ptS3lOTGk5WXVSZFZ5bFo1czRFdHdUVS1TaXhvQUlLYVVDUFB4ZExQZ3BXZkpyQTFsOEttMDExZGxFUC1lLXRwY3h5TmE3V0VWakh4Sm9tSWNlSEpGMXkxNG9adGZpQm9oMXBlSFk4UnItamV2UnZyanBleFZ6S2Q0b1pPS1lhYWpUSm5IUFBGR214alR6cUtSMXFVODItU0FwaXc?oc=5",
-      "src": "Benzinga",
-      "title": "엔비디아 중국 반도체 거래 추적…대규모 계약·블랙리스트 AI 기업 연루 정황"
+      "title": "트럼프, 첨단 반도체의 중국 수출을 제한하는 법안에 서명 예고",
+      "src": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/articles/ll-sign-trump-says-us-014903080.html"
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUnVhb1dtX1BDYngwanp3OUU2OXVFZUx4aDhGUklZd1VSaTd6WmRPRWdzY0Q4TGNnTXZCdnZsZGY3OFZYTjMzLVA5LUp6WS1VWlIxZnNYUURfcXBza0xfNE1yYjhxWGlveUpkeDZnY3BXLS1CdmtOdW8wM0drc2FSOU1Zaw?oc=5",
-      "src": "조선일보",
-      "title": "중국, 미국 규제에 ‘엔비디아 떼고’ 모델·칩·장비까지 AI 동시 자립 드라이브"
+      "title": "싱가포르, 엔비디아 칩 밀수 의혹으로 메가스피드 기소 예정",
+      "src": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE12aGxCQTM1VktVMm5FS2xDR2lkeU15cW8zNlliOHYxQ28xblZxUFdpUDliamRTdlYzcHhJS1RLX2ZXZUs3MFp4TFZtT29vdTc5eXRGcg?oc=5"
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yT3pQdXQtZTNLV3I5WEhCUnJnTDJvalVRTXhtQVRDbmV5REZVNnFfTTVnTkdMc0JJUnhTaEk4eU1lWVlQd2NDZm9BLTJhdl9oTUFHYWVDYTFLRXdFWDN6bNIBeEFVX3lxTE1ySDNPS2VkdzFnamUtX1Vfckh6dzM2UnJJNWxJenl1QkZZZ3ZsNVFWUFFtX3VXUWJ2LThvLXFOOWs1NWRINjVTVzY1LXBlb0tyaVNsbUdhWkRiV09YTHVVTlFHWkctbXAxMDlkTnJNY3VqcU9mcE1IWA?oc=5",
-      "src": "뉴시스",
-      "title": "미국 규제에 중국 견제까지…엔비디아, 중국 AI 반도체 시장 잃을 위기"
-    },
-    {
-      "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNeVFPOWowYi1TVF95emdPbGZrNVNGa184REl0R0dKckljc083eWUtRGt4eHN5R3otekNhRzM2cHhVdDdJZU1xMmJUQXRVVXgwaVRCUU0wR01pZ1dkS2VSZUNWTDlRNmx2bGEtYkFFVmJGOVNaSnR6WEswR3AyUUpoNg?oc=5",
+      "title": "타이그리스, 규제 위험에 엔비디아 목표주가 낮추고 매수 의견 유지",
       "src": "이데일리",
-      "title": "엔비디아, 규제 리스크에 목표가 하향에도 월가 최고 목표가 유지…'매수'-타이그리스"
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNeVFPOWowYi1TVF95emdPbGZrNVNGa184REl0R0dKckljc083eWUtRGt4eHN5R3otekNhRzM2cHhVdDdJZU1xMmJUQXRVVXgwaVRCUU0wR01pZ1dkS2VSZUNWTDlRNmx2bGEtYkFFVmJGOVNaSnR6WEswR3AyUUpoNg?oc=5"
+    },
+    {
+      "t": "NVDA",
+      "title": "스페이스X의 대규모 AI 칩 구매 가능성에 엔비디아 수요 기대 커져",
+      "src": "Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
+    },
+    {
+      "t": "NVDA",
+      "title": "젠슨 황, 반도체 임대 사업이 주주에게 이익이 될 것으로 전망",
+      "src": "Motley Fool",
+      "url": "https://www.fool.com/investing/2026/12/24/jensen-huang-just-said-nvidia-s-chip-rental-plan-will-turn-out-fantastic-for-shareholders-here-s-where-i-stand-on-the-stock/"
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB1Um5VV1R4UG9GN2NvWFU0YTh5UE8xaDNjRG04RTlIRXJTUlZ1b1NwaWQ2MDlSeEVWWVJ0am43b3h0eFJERHV6dmx4aUZkVjRab2hCbGZrR19IaWF4dHViQ1RqakZGclNM0gFuQVVfeXFMTUppaWRUOXgxaUxrQmJrVUNRd0tCMDA1eXcyZmk3YVhBckZRUnhHa3pTbkdsa0lkSENuV2lZQWtYSnhJR01SU2EwbktPWnpjOUotRDhhWlJseFJhSmEwWWxWLWFwSVRXUnVLUnpJbHc?oc=5",
-      "src": "머니투데이",
-      "title": "스페이스X, 세계 최초 우주 로켓 1·2단부 완전 회수…더블캐치 성공"
+      "title": "윌리엄 블레어, 스타십 첫 동시 회수와 위성 24기 배치에 긍정적 평가",
+      "src": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-stock-rises-william-blair-173825464.html"
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB2dmpjc2E5bXpUYmVzbzF3ZVNIWnllYVExTWgxWG1ha3E4RW5GOUdlZzRheW10NW1mVDBYdU10dFNqNmVJd3lOLXJ2amFaRGlzMl9YSVJpTlVGZGFDbzBxd1dWMFpzMzNKRFBhRS0xdkNIRjJlamhF?oc=5",
-      "src": "서울신문",
-      "title": "스페이스X, 스타링크로 ‘우크라 드론 억제’ 인정"
+      "title": "소프트뱅크, 일본에서 차세대 스타링크 위성통신 서비스 도입 추진",
+      "src": "TIKR",
+      "url": "https://www.tikr.com/blog/starlink-mobile-v2-promises-softbank-users-native-calls-high-speed-apps-streaming-will-verizon-and-att-have-to-sign-up-too?ref=yahoofinance&tlnk=yf-261224-7mmh6875&.tsrc=rss"
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5LVFdua0RTNjQ2ZlJ2Mi1LSV83dEU3ajhRazFTWlUwUHBOdE1JSDR2dlY0bnJCSUJYX1IxaU9hdEtGWjlpRllFc1Z3UW9aUE5Mak1IRGRUUzY1c1pMbzViM2Z6YmpCY3V2Q09acWNubFpEb2J1dVpENtIBeEFVX3lxTE5LVFdua0RTNjQ2ZlJ2Mi1LSV83dEU3ajhRazFTWlUwUHBOdE1JSDR2dlY0bnJCSUJYX1IxaU9hdEtGWjlpRllFc1Z3UW9aUE5Mak1IRGRUUzY1c1pMbzViM2Z6YmpCY3V2Q09acWNubFpEb2J1dVpENg?oc=5",
+      "title": "스페이스X, 27일 팰컨9으로 미 우주군 발사 임무 수행 예정",
+      "src": "인사이더 트래킹",
+      "url": "https://t.me/insidertracking/72405"
+    },
+    {
+      "t": "SPCX",
+      "title": "스페이스X, 우크라이나 드론의 스타링크 속도 제한 배경 설명",
       "src": "뉴시스",
-      "title": "스페이스X \"우크라 드론 속도 제한, 군용 등급 스타실드 사용 허가 없기 때문\""
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5LVFdua0RTNjQ2ZlJ2Mi1LSV83dEU3ajhRazFTWlUwUHBOdE1JSDR2dlY0bnJCSUJYX1IxaU9hdEtGWjlpRllFc1Z3UW9aUE5Mak1IRGRUUzY1c1pMbzViM2Z6YmpCY3V2Q09acWNubFpEb2J1dVpENtIBeEFVX3lxTE5LVFdua0RTNjQ2ZlJ2Mi1LSV83dEU3ajhRazFTWlUwUHBOdE1JSDR2dlY0bnJCSUJYX1IxaU9hdEtGWjlpRllFc1Z3UW9aUE5Mak1IRGRUUzY1c1pMbzViM2Z6YmpCY3V2Q09acWNubFpEb2J1dVpENg?oc=5"
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5XS3ZKd3YzaDZFSEY5TElzR0pwUEhaQ29seU1rOHJDUDRwUDMyUTRldmd3NFd3SlowTW5ybDlqdFVEc0ZTaU5ZVXZXbXBvaE5TX1Rib29tZmxkTUVtN1BMRl9sZm5UN1hQdTFzei11VmMxamViVHkxRtIBeEFVX3lxTE5XS3ZKd3YzaDZFSEY5TElzR0pwUEhaQ29seU1rOHJDUDRwUDMyUTRldmd3NFd3SlowTW5ybDlqdFVEc0ZTaU5ZVXZXbXBvaE5TX1Rib29tZmxkTUVtN1BMRl9sZm5UN1hQdTFzei11VmMxamViVHkxRg?oc=5",
-      "src": "뉴시스",
-      "title": "스페이스X \"스타실드 서비스 사용 허가 없어 우크라이나 드론 속도 제한\""
-    },
-    {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBtdlpvcDZrQW9BTWN4SXZ5T184VGxncklTN3R1aUM0UjBKenJMTE96cE1IZ1hyZ0llM3BtZGliUlA3a1hVbmdGOHJzb2owRktiSGZV0gFYQVVfeXFMUEZKQ1dQSld2RG9nVmtCYmtKb0ljb1pJV1I3OHlNRlVVaHhELWRDellDZEt0SGpBQ25rT2tMZ2txWHZMaWxua3I3ZW5YemJnU0FyUUlHQjJDOA?oc=5",
-      "src": "토큰포스트",
-      "title": "소프트뱅크, 스타링크 V2 계약…일본서 고속 통신 추진"
+      "title": "스페이스X 직원 유족, 장시간 노동으로 진료받지 못했다며 소송 제기",
+      "src": "MBC 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE93UDdrNzZnVVhEMWJTZXlUS3dVc09hM2FrRTJ5MW1rUGoxTFIzTkdsOUlPeWNZYnpYT1EwTl9LN2dVM0VJVGVmTjBVNUVTQVV0X3pCQkNtYkdvWDRMMGVuWXN3RWF6OE05Zi1wci1PcU5mX3R5X3fSAXZBVV95cUxQTEdHWnp5TGFkd3E0bTdVak54dlJYbUFHczRsN21xSEt4TEREdjBFOE5yVV9VbUk0OUhqNFJheGgwTkRjNWdYeHJmVjJGUEVHRHp0ZE1XaDRpVHJPeUhRSnNWd29pS0tSajdzNTZxMlZrZU1xbFpn?oc=5"
     }
   ],
   "notice": "경제지표 미수신"
