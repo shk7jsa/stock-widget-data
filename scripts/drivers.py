@@ -13,7 +13,7 @@ RECAP = re.compile(r"(?:전일|전날)\s*(?:보다|대비)\s*[+-]?\d|종가는? 
 EVENT = re.compile(r"수출|반도체|관세|규제|정책|허용|매각|인수|점유율|합병|계약|수주|주문|제휴|"
                    r"실적|수익|매출|성장|전망|기대|우려|부담|거래|매수|매도|수요|공급|판매|비용|투자|"
                    r"금리|물가|재고|생산|소송|판결|승인|신용등급|목표주가|목표가|등급|자사주|자금|"
-                   r"서비스|발사|회수|시험|배치|협력|기술|개발|출시|신제품|경쟁|경영|차익|수급|법안|"
+                   r"서비스|발사|연기|회수|시험|배치|협력|기술|개발|출시|신제품|경쟁|경영|차익|수급|법안|"
                    r"제한|조사|해소|인하|인상|가이던스|증설|배당|호재|악재")
 PRICE_ONLY = re.compile(r"주가는? (?:전날보다 )?[+-]?[\d.]+% (?:하락|상승)|주가가? (?:올랐|내렸)다\.$")
 UP = r"상승|급등|강세|반등|오름세"
@@ -94,10 +94,10 @@ def shared_reason(t,body,move):
 def specific_reason(t,body,move):
     # Keep catalysts and counterweights, including a late change in sentiment.
     if t=="SPCX" and move>0 and "스타십" in body and "회수" in body and "성공" in body:
-        rating=re.search(r"([가-힣]{2,9} [가-힣]{2,9})[이가] 긍정적인 투자의견을 유지",body)
+        rating=re.search(r"([가-힣]{2,9} [가-힣]{2,9})([이가]) 긍정적인 투자의견을 유지",body)
         if rating and "상승" in body and not re.search(r"실패|회수하지 못|성공하지 못",body):
             return ("스타십 회수 성공에 "+rating[1]+" 호평",
-                    "스타십 시험비행에서 기체를 회수하는 데 성공했다. "+rating[1]+"의 긍정적인 투자의견 유지도 매수세에 힘을 보탰다.")
+                    "스타십 시험비행에서 기체를 회수하는 데 성공했다. "+rating[1]+rating[2]+" 긍정적인 투자의견을 유지한 점도 호재로 작용했다.")
         if "재비행" in body and "발사 비용 절감" in body and "실패" not in body:
             return ("스타십 재비행을 통한 발사비 절감 기대",
                     "스타십 시험비행에서 회수한 기체를 재비행에 투입한다는 계획이 나왔다. 발사 비용을 줄일 수 있다는 기대가 커졌다.")
@@ -123,8 +123,13 @@ def sentence_reason(t,name,body,move):
     # A partial giveback does not negate the original catalyst. Do not
     # substitute an intraday move when the stock actually reversed direction.
     lead=re.sub(r"(상승|하락|반등|급등|급락)했(?:지만|으나) .{0,40}(?:상승|하락|낙) ?폭[을이]? (?:대부분 |일부 )?(?:반납|축소|줄였다)$",r"\1",lead)
+    # Keep the causal clause after a concession, never the event explicitly
+    # described as failing to explain the move ("호재에도 ... 우려에 하락").
+    if re.search(r"오보|사실무근|부인한|확인되지 않|설명되지 않|무관",lead):
+        return None
+    lead=re.split(r"(?:에도 불구하고|에도|했지만|했으나|왔으나|됐지만|됐으나|였으나)\s+",lead)[-1]
     if (not EVENT.search(lead) or len(lead)>108 or RECAP.search(lead) or wrong_direction(lead,move)
-            or re.search(r"오보|사실무근|불구하고|에도 |무관|확인되지 않|설명되지 않",lead)):
+            or re.search(r"불구하고|반면|시간 ?외|개장 전",lead)):
         return None
     match=re.fullmatch(r"(.{5,95}?)(?:에 힘입어|의 영향으로|로 인해|에 따라|으로|로|에|하자|면서|하며| 속) "
                        r"(?:주가(?:가|는)? )?(?:소폭 |큰 폭 )?("+UP+"|"+DOWN+r")(?:했다|를 보였다)?",lead)
@@ -133,15 +138,20 @@ def sentence_reason(t,name,body,move):
     cause=match[1].strip()
     if not EVENT.search(cause) or not re.search("[가-힣]",cause):
         return None
+    # Headline Korean often repeats the subject immediately before the verb.
+    lead=re.sub(r" 주가(?:가|는)? (?=(?:소폭 |큰 폭 )?(?:"+UP+"|"+DOWN+"))"," ",lead)
     suffix="를 보였다" if match[2] in ("강세","약세","오름세","내림세") else "했다"
     if not lead.endswith("다"):
         lead+=suffix
     issuer=ISSUERS[t][0] if name==t else name
     why=issuer+" 주가는 "+lead+"."
     label=cause
-    if len(label)>28 or label.endswith(("하는","한","밝히","되","했","이어지")):
-        label=next((s for s in reversed(re.split(r" 및 |와 |과 |(?:가|이) | 가운데 ",cause))
-                    if 6<=len(s)<=27 and EVENT.search(s) and not s.endswith(("은","는","을","를","으로","하는","한"))),None)
+    partnership=re.match(r"(.{3,20}?[와과] (?:협력|제휴))(?:해|하여|한) ",cause)
+    if partnership:
+        label=partnership[1]
+    if len(label)>28 or label.endswith(("하는","한","밝히","되","했","이어지","라는 소식","다는 소식")):
+        label=next((s for s in reversed(re.split(r" 및 |와 |과 |(?:가|이) | 가운데 |에 따른 ",cause))
+                    if 6<=len(s)<=27 and EVENT.search(s) and not s.endswith(("은","는","을","를","으로","하는","한","다는 소식","라는 소식"))),None)
     if not label:
         # When no concise clause fits, use the actual event terminology.
         for phrase in ("목표주가 상향","목표주가 하향","실적 개선","실적 부진","수출 규제","차익 실현",
@@ -149,7 +159,7 @@ def sentence_reason(t,name,body,move):
             if phrase.replace(" ","") in cause.replace(" ",""):
                 label=phrase
                 break
-    if label:
+    if label and not re.search(r"^(?:그|이|해당|이런|관련) (?:소식|우려|기대|보도|부담)",label):
         return label,why
     return None
 

@@ -60,9 +60,28 @@ class Drivers(unittest.TestCase):
         item["title"]="아마존, 데이터센터 전력 공급 계약에 주가 상승"
         apply_reason(s,[],[item])
         self.assertTrue(ready(s))
+        self.assertEqual(s["why"],"아마존 주가는 데이터센터 전력 공급 계약에 상승했다.")
         item["title"]="아마존과의 계약 소식에 한국 부품주 상승"
         apply_reason(s,[],[item])
         self.assertFalse(ready(s))
+
+    def test_concession_is_not_the_driver(self):
+        s=dict(t="SPCX",pct=-1.45)
+        note=("스페이스X(-1.45%)는 증권사의 매수 의견에도 위성통신 경쟁 심화 우려와 "
+              "발사대 연료 누출 문제에 따른 스타십 시험 발사 연기에 하락.")
+        apply_reason(s,[(note,URL)],[])
+        self.assertTrue(ready(s))
+        self.assertIn("시험 발사 연기",s["short"])
+        self.assertIn("연료 누출",s["why"])
+        self.assertNotIn("매수",s["why"])
+        apply_reason(s,[("스페이스X(-1.45%)는 시험비행 성공에도 하락.",URL)],[])
+        self.assertFalse(ready(s))
+        s=dict(t="AMZN",pct=1.98)
+        apply_reason(s,[("아마존(+1.98%)은 외부 접근을 제한해 왔으나 AI 비서 인스팅트와 협력해 "
+                         "메시지로 상품을 추천받고 직접 결제할 수 있도록 서비스를 제공한다는 소식에 상승.",URL)],[])
+        self.assertTrue(ready(s))
+        self.assertEqual(s["short"],"AI 비서 인스팅트와 협력")
+        self.assertNotIn("제한",s["why"])
 
     def test_same_close_retry_keeps_only_verified_cause(self):
         s=dict(t="SPCX",pct=.15,close=155.15)
