@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-27",
  "events": [
   {
    "d": "2026-12-14",
@@ -311,13 +311,12 @@
    "imp": 2,
    "rows": [
     {
-     "label": "날짜 잠정",
+     "label": "",
      "f": "190K",
      "p": "181K"
     }
    ],
-   "est": 1,
-   "note": "미국 연방기관의 24일 휴무로 날짜는 잠정입니다. MarketWatch는 23일, FRED와 뉴욕 연은은 24일로 표시합니다. 노동부 최종 공지를 확인해야 합니다. MarketWatch와 Forex Factory의 예상은 모두 19만 건입니다."
+   "note": "미 노동부가 12월 23일 수요일 08:30 ET에 발표했습니다."
   },
   {
    "d": "2026-12-23",
@@ -328,13 +327,12 @@
    "imp": 1,
    "rows": [
     {
-     "label": "날짜 잠정",
+     "label": "",
      "f": "",
-     "p": "1,683K"
+     "p": "1,671K"
     }
    ],
-   "est": 1,
-   "note": "미국 연방기관의 24일 휴무로 날짜는 잠정입니다. MarketWatch는 23일, FRED와 뉴욕 연은은 24일로 표시합니다. 노동부 최종 공지를 확인해야 합니다."
+   "note": "미 노동부가 12월 23일 수요일 08:30 ET에 발표했습니다. 12월 5일 종료 주간 이전치는 1,683K에서 1,671K로 수정됐습니다."
   },
   {
    "d": "2026-12-23",
@@ -416,7 +414,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "-145.7B",
      "p": "-149.7B"
     }
    ],
@@ -432,7 +430,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "0.5%",
      "p": "1.0%"
     }
    ],
@@ -478,7 +476,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "0.1%",
      "p": "0.0%"
     }
    ]
@@ -493,7 +491,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "2.4%",
      "p": "2.6%"
     }
    ]
@@ -515,6 +513,21 @@
   },
   {
    "d": "2026-12-30",
+   "t": "08:30",
+   "k": "econ",
+   "n": "시카고 연은 금융여건지수",
+   "s": "12월 25일 종료 주간 · NFCI",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-0.438"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-30",
    "t": "09:45",
    "k": "econ",
    "n": "시카고 PMI",
@@ -523,10 +536,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "56.1",
      "p": "57.4"
     }
-   ]
+   ],
+   "note": "Forex Factory와 Investing.com의 예상은 56.1, MarketWatch는 56.0입니다."
   },
   {
    "d": "2026-12-30",
@@ -535,6 +549,21 @@
    "n": "대도시권 고용·실업 통계",
    "s": "11월분 · 미국 노동통계국",
    "imp": 1
+  },
+  {
+   "d": "2026-12-30",
+   "t": "10:00",
+   "k": "econ",
+   "n": "뉴욕 연은 회사채시장 스트레스지수",
+   "s": "12월 발표 · CMDI",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
   },
   {
    "d": "2026-12-30",
@@ -554,10 +583,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
-     "p": ""
+     "f": "189K",
+     "p": "181K"
     }
-   ]
+   ],
+   "note": "Forex Factory와 Investing.com의 예상은 189K, MarketWatch는 190K입니다. 이전은 미 노동부의 12월 19일 종료 주간 발표치입니다."
   },
   {
    "d": "2026-12-31",
@@ -570,16 +600,32 @@
     {
      "label": "",
      "f": "",
-     "p": ""
+     "p": "1,652K"
     }
    ]
   },
   {
    "d": "2026-12-31",
-   "t": "11:00",
+   "t": "11:30",
    "k": "econ",
    "n": "주간 경제지수",
    "s": "12월 26일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "3.33"
+    }
+   ],
+   "note": "댈러스 연은의 주간 경제지수(WEI)는 목요일 오전 10시 30분 미국 중부 시각에 갱신됩니다."
+  },
+  {
+   "d": "2026-12-31",
+   "t": "12:45",
+   "k": "econ",
+   "n": "뉴욕 연은 실시간 GDP 추정치",
+   "s": "연말 공휴일로 목요일 발표 · Staff Nowcast",
    "imp": 1,
    "rows": [
     {
@@ -599,13 +645,50 @@
   },
   {
    "d": "2027-01-04",
+   "t": "09:45",
+   "k": "econ",
+   "n": "S&P 제조업 PMI 확정치",
+   "s": "12월분 · S&P Global",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "52.2"
+    }
+   ],
+   "note": "이전은 12월 예비치입니다. 11월 확정치는 53.8입니다."
+  },
+  {
+   "d": "2027-01-04",
+   "t": "10:00",
+   "k": "econ",
+   "n": "건설지출",
+   "s": "11월분 · 전월비",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "1.7%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-05",
    "t": "10:00",
    "k": "econ",
    "n": "ISM 제조업 PMI",
    "s": "12월분",
    "imp": 2,
-   "est": 1,
-   "note": "매달 첫 영업일 발표 규칙으로 계산"
+   "note": "ISM의 2027년 1월 공식 발표 일정입니다. 이전은 11월 발표치입니다.",
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "55.4"
+    }
+   ]
   },
   {
    "d": "2027-01-05",
@@ -613,17 +696,188 @@
    "k": "econ",
    "n": "JOLTS 구인건수",
    "s": "11월분",
-   "imp": 2
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "7.739M"
+    }
+   ],
+   "note": "이전은 10월 마지막 영업일 기준 계절조정 잠정치입니다."
+  },
+  {
+   "d": "2027-01-05",
+   "t": "10:00",
+   "k": "econ",
+   "n": "ISM 제조업 가격지수",
+   "s": "12월분 · 구매가격",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "70.2"
+    }
+   ]
   },
   {
    "d": "2027-01-06",
+   "t": "08:15",
+   "k": "econ",
+   "n": "ADP 민간고용",
+   "s": "12월분 · 민간 고용 증감",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "76K"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-06",
+   "t": "08:30",
+   "k": "econ",
+   "n": "시카고 연은 금융여건지수",
+   "s": "1월 1일 종료 주간 · NFCI",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "d": "2027-01-06",
+   "t": "09:45",
+   "k": "econ",
+   "n": "S&P 서비스업 PMI 확정치",
+   "s": "12월분 · S&P Global",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "51.7"
+    }
+   ],
+   "note": "이전은 12월 예비치입니다. 11월 확정치는 53.8입니다."
+  },
+  {
+   "d": "2027-01-06",
+   "t": "09:45",
+   "k": "econ",
+   "n": "S&P 종합 PMI 확정치",
+   "s": "12월분 · S&P Global",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "51.3"
+    }
+   ],
+   "note": "이전은 12월 예비치입니다. 11월 확정치는 53.7입니다."
+  },
+  {
+   "d": "2027-01-07",
+   "t": "05:30",
+   "k": "econ",
+   "n": "챌린저 감원",
+   "s": "12월분 · 미국 기업 감원 계획",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "전년비",
+     "f": "",
+     "p": "5.6%"
+    },
+    {
+     "label": "계획 인원",
+     "f": "",
+     "p": "75,321명"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-07",
+   "t": "08:30",
+   "k": "econ",
+   "n": "무역수지",
+   "s": "11월분 · 상품 및 서비스, 달러",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-120.3B"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-07",
+   "t": "08:30",
+   "k": "econ",
+   "n": "계속 실업수당 청구건수",
+   "s": "12월 26일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "d": "2027-01-07",
    "t": "10:00",
    "k": "econ",
    "n": "ISM 서비스업 PMI",
    "s": "12월분",
    "imp": 2,
-   "est": 1,
-   "note": "매달 셋째 영업일 발표 규칙으로 계산"
+   "note": "ISM의 2027년 1월 공식 발표 일정입니다. 이전은 11월 발표치입니다.",
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "55.8"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-07",
+   "t": "10:00",
+   "k": "econ",
+   "n": "공장주문",
+   "s": "11월분 · 전월비",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "1.0%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-07",
+   "t": "11:30",
+   "k": "econ",
+   "n": "주간 경제지수",
+   "s": "1월 2일 종료 주간 · 댈러스 연은 WEI",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
   },
   {
    "d": "2027-01-08",
@@ -655,6 +909,123 @@
     }
    ],
    "note": "이전은 미국 노동통계국(BLS)의 11월 발표치입니다. 비농업 고용은 6천 명 줄었습니다."
+  },
+  {
+   "d": "2027-01-08",
+   "t": "10:00",
+   "k": "econ",
+   "n": "미시간 소비심리 예비치",
+   "s": "1월분 · 미시간대 소비자심리지수",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "56.4"
+    }
+   ],
+   "note": "이전은 미시간대의 12월 확정치입니다. 12월 예비치는 55.7이었습니다."
+  },
+  {
+   "d": "2027-01-08",
+   "t": "10:00",
+   "k": "econ",
+   "n": "미시간 기대인플레 예비치",
+   "s": "1월분 · 미시간대 1년 기대인플레이션",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "3.5%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-08",
+   "t": "10:00",
+   "k": "econ",
+   "n": "미시간 장기 기대인플레 예비치",
+   "s": "1월분 · 미시간대 5~10년 기대인플레이션",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "3.2%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-08",
+   "t": "10:00",
+   "k": "econ",
+   "n": "도매재고 확정치",
+   "s": "11월분 · 전월비",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "1.0%"
+    }
+   ],
+   "note": "이전은 10월 확정치입니다. 12월 28일 발표되는 11월 속보치와 비교해 확인합니다."
+  },
+  {
+   "d": "2027-01-08",
+   "t": "11:00",
+   "k": "econ",
+   "n": "뉴욕 연은 소비자 기대인플레이션",
+   "s": "12월분 · 소비자기대조사 중앙값",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "1년",
+     "f": "",
+     "p": "3.5%"
+    },
+    {
+     "label": "3년",
+     "f": "",
+     "p": "3.2%"
+    },
+    {
+     "label": "5년",
+     "f": "",
+     "p": "3.0%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-08",
+   "t": "12:45",
+   "k": "econ",
+   "n": "뉴욕 연은 실시간 GDP 추정치",
+   "s": "뉴욕 연은 연구진의 주간 추정 · Staff Nowcast",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "d": "2027-01-08",
+   "t": "15:00",
+   "k": "econ",
+   "n": "소비자신용 증감",
+   "s": "11월분 · 전월 대비, 달러",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "6.15B"
+    }
+   ]
   },
   {
    "d": "2027-01-13",
@@ -1648,6 +2019,158 @@
   [
    "Forex Factory 이번 주 실시간 예상치·이전치",
    "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+  ],
+  [
+   "뉴욕 연은 2026년 12월 미국 경제지표 발표 일정",
+   "https://www.newyorkfed.org/research/calendars/i-dec26.html"
+  ],
+  [
+   "뉴욕 연은 2027년 1월 미국 경제지표 발표 일정",
+   "https://www.newyorkfed.org/research/calendars/i-jan27.html"
+  ],
+  [
+   "Forex Factory 2027년 1월 3~9일 경제 캘린더",
+   "https://www.forexfactory.com/calendar?week=jan3.2027"
+  ],
+  [
+   "나스닥 증시 휴장과 조기 폐장 일정",
+   "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+  ],
+  [
+   "Investing.com 미국 상품 무역수지",
+   "https://www.investing.com/economic-calendar/goods-trade-balance-1650"
+  ],
+  [
+   "Investing.com 미국 도매재고 전월비",
+   "https://www.investing.com/economic-calendar/wholesale-inventories-305"
+  ],
+  [
+   "Trading Economics 댈러스 연은 제조업지수",
+   "https://tradingeconomics.com/united-states/dallas-fed-manufacturing-index"
+  ],
+  [
+   "Trading Economics 댈러스 연은 서비스업지수",
+   "https://tradingeconomics.com/united-states/dallas-fed-services-index"
+  ],
+  [
+   "세인트루이스 연은 FRED 신규 실업수당 청구",
+   "https://fred.stlouisfed.org/series/ICSA"
+  ],
+  [
+   "세인트루이스 연은 FRED 계속 실업수당 청구",
+   "https://fred.stlouisfed.org/series/CCSA"
+  ],
+  [
+   "댈러스 연은 주간 경제지수와 갱신 시각",
+   "https://www.dallasfed.org/research/wei"
+  ],
+  [
+   "뉴욕 연은 회사채시장 스트레스지수",
+   "https://www.newyorkfed.org/research/policy/cmdi"
+  ],
+  [
+   "뉴욕 연은 Staff Nowcast",
+   "https://www.newyorkfed.org/research/policy/nowcast"
+  ],
+  [
+   "미국 노동통계국 2027년 1월 발표 일정",
+   "https://www.bls.gov/schedule/2027/01_sched.htm"
+  ],
+  [
+   "ISM 2027년 PMI 공식 발표일",
+   "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
+  ],
+  [
+   "ISM 11월 제조업 보고서와 1월 5일 발표 안내",
+   "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/"
+  ],
+  [
+   "ISM 11월 서비스업 보고서와 1월 7일 발표 안내",
+   "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/"
+  ],
+  [
+   "Investing.com 미국 S&P 제조업 PMI",
+   "https://www.investing.com/economic-calendar/manufacturing-pmi-829"
+  ],
+  [
+   "Investing.com 미국 S&P 서비스업 PMI",
+   "https://www.investing.com/economic-calendar/services-pmi-1062"
+  ],
+  [
+   "Investing.com 미국 S&P 종합 PMI",
+   "https://www.investing.com/economic-calendar/s-p-global-composite-pmi-1492"
+  ],
+  [
+   "미 인구조사국 10월 건설지출",
+   "https://www.census.gov/construction/c30/pdf/release.pdf"
+  ],
+  [
+   "미국 노동통계국 JOLTS 표 1 구인건수",
+   "https://www.bls.gov/news.release/jolts.t01.htm"
+  ],
+  [
+   "ADP 11월 민간고용과 1월 6일 발표 안내",
+   "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November"
+  ],
+  [
+   "ADP 주간 민간고용과 연말 발표 일정",
+   "https://mediacenter.adp.com/2026-12-22-ADP-National-Employment-Report-Preliminary-Estimate-for-December-5,-2026,1"
+  ],
+  [
+   "챌린저 2027년 감원 보고서 발표 일정",
+   "https://www.challengergray.com/blog/2027-challenger-report-release-dates/"
+  ],
+  [
+   "챌린저 11월 미국 기업 감원 계획",
+   "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"
+  ],
+  [
+   "Forex Factory 11월 29일~12월 5일 경제 캘린더",
+   "https://www.forexfactory.com/calendar?week=nov29.2026"
+  ],
+  [
+   "미시간대 소비자조사 12월 확정치와 1월 예비치 발표일",
+   "https://www.sca.isr.umich.edu/"
+  ],
+  [
+   "Investing.com 미시간대 소비자심리지수",
+   "https://www.investing.com/economic-calendar/michigan-consumer-sentiment-320"
+  ],
+  [
+   "Investing.com 미시간대 1년 기대인플레이션",
+   "https://www.investing.com/economic-calendar/michigan-inflation-expectations-389"
+  ],
+  [
+   "뉴욕 연은 소비자기대조사",
+   "https://www.newyorkfed.org/microeconomics/sce"
+  ],
+  [
+   "연준 2027년 1월 공개 일정",
+   "https://www.federalreserve.gov/newsevents/2027-january.htm"
+  ],
+  [
+   "연준 G.19 소비자신용 보고서",
+   "https://www.federalreserve.gov/releases/g19/current/"
+  ],
+  [
+   "Investing.com 미국 소비자신용 증감",
+   "https://www.investing.com/economic-calendar/consumer-credit-52"
+  ],
+  [
+   "전미부동산중개인협회 기존주택판매 발표 일정",
+   "https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales"
+  ],
+  [
+   "전미부동산중개인협회 잠정주택판매 발표 일정",
+   "https://www.nar.realtor/research-and-statistics/housing-statistics/pending-home-sales"
+  ],
+  [
+   "필라델피아 연은 제조업 조사와 발표 일정",
+   "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey"
+  ],
+  [
+   "연준 FOMC 공식 회의·의사록 일정",
+   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   ]
  ]
 }
