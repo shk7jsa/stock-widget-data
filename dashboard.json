@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "at": "2026-12-28T21:15:51+00:00",
+  "at": "2026-12-28T21:38:10+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -16,7 +16,7 @@
   "stocks": [
     {
       "t": "GOOGL",
-      "pc": 0.57,
+      "pc": 0.56,
       "event": "",
       "short": "관련 소식 · 제미나이에 암호 해독 제한 안전장치 적용",
       "why": "당일 주요 보도는 ‘제미나이에 암호 해독 제한 안전장치 적용’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
@@ -78,12 +78,14 @@
     }
   ],
   "mood": {
-    "sum": "트럼프 대통령이 쿠바에 대한 군사적 목표를 달성했다고 주장하면서도, 미국의 요구가 충족되지 않을 경우 추가 군사행동에 나설 수 있다고 경고\n미국 증시는 마감 후 하락세를 보이며, 금리 및 자산 가격도 하락세를 보였다",
-    "up": "",
-    "down": "트럼프 대통령이 쿠바에 대한 군사적 목표를 달성했다고 주장하면서도, 미국의 요구가 충족되지 않을 경우 추가 군사행동에 나설 수 있다고 경고\n미국 증시는 마감 후 하락세를 보이며, 금리 및 자산 가격도 하락세를 보였다",
+    "sum": "S&P500의 200일 이동평균선 부근에서 반발 매수세가 유입되며 낙폭 축소.\nAMD, 마벨테크, 인텔은 옵션 거래의 힘으로 상승세로 돌아섰다. 브로드컴은 에르스테그룹이 AI 반도체 매출 성장과 낮은 밸류를 이유로 투자의견을 매수 로 상향 조정하자 상승했다. J&J은 안과질환 치료제 개발업체 올린바이오사이언스 인수를 완료했다는 소식에 상승했다.",
+    "up": "AMD, 마벨테크, 인텔은 옵션 거래의 힘으로 상승세로 돌아섰다.\n브로드컴은 에르스테그룹이 AI 반도체 매출 성장과 낮은 밸류를 이유로 투자의견을 매수 로 상향 조정하자 상승했다.\nJ&J은 안과질환 치료제 개발업체 올린바이오사이언스 인수를 완료했다는 소식에 상승했다.",
+    "down": "엔비디아는 트럼프가 반도체 수출규제 법안에 서명은 하지 않겠지만 거부권도 행사하지 않겠다고 발표하자 장중 하락했다.\n애플은 경쟁사 대비 제한적인 AI 설비투자 부담과 내년 시리의 기능 개선 기대도 부진했다.\n세일즈포스, 서비스나우, 팔란티어 등도 하락했다.",
     "head": "미국 증시 마감"
   },
   "marketSources": [
+    "https://t.me/ehdwl/11441",
+    "https://t.me/ehdwl/11442",
     "https://t.me/insidertracking/72626",
     "https://t.me/insidertracking/72627",
     "https://t.me/insidertracking/72630"
@@ -106,9 +108,9 @@
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBlRFJBYy1Vel9HNzBVRnRaYmcwSGVOdFpSNVM1NTJVUUFrZmVHc1d4YVhleU12c3k2WDVxc2huMkZJRDNsVEw5emEzOC1NcjRxQjA1VTIyNVZGS0pwTVc3aHZNaHpBR1JvR0E?oc=5",
-      "src": "하이테크정보",
-      "title": "구글 딥마인드, 제미나이에 '암호 해독 차단' 장치…\"일부 암호, AI·양자에 덜 안전\""
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUXhTVTZxRnpLN2RwWkhDVG9EMzdyQkJvOUJLaG1yOXN0eDFxTWo1VkZqcG9rT1ZYYWNNV1E3SmluVWtEVEdRdTJhd3Uyd2ZGSG9GLU1vcXl2NTRRMkoxSmZlRDVXeUFkcW5OcTJQc3Zlcng4SmV4VWtNc1VvVFpqZFpyNVdMX2pFMTJYZ3BhVC04NVJZTWE3N3dsLWFIM1k?oc=5",
+      "src": "Vietnam.vn",
+      "title": "구글은 위험을 완화하기 위해 제미니에 안전장치를 시행하고 있습니다."
     },
     {
       "t": "GOOGL",
@@ -190,6 +192,12 @@
     },
     {
       "t": "SPCX",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQTZHU3FQNkZ6M1dVclFld2s4cWN3TVVUT2tqME91aWlkcDZQdTlEZkYyajB6UHl1ci0tSi1kVk02b2pPMlBITzF3SkZHeXVTc3hJN3BmQkUzWmx2azJZS1FtNlJKVkVGejNVWkI2T2JaVG5LNUp6eWI4WEtpdzYxUFY5a01TSTV2QzJRUklhRdIBlAFBVV95cUxONVo2eXBnZmlPUmRDZ21uNVRoQkg5cHJUYy04T0ZiaVpsbHJtbVB3UzZQdXNjWnhTajZGNEtDVlhiSjNfT01YcVhWZ25YWjlpLXRDalBEVlZaaGtCSkgxLXdsUGhfeEdBSjJSTndUOU9zM2ZjbFdmZnJtZ0ZWMHpJV2hJeGF0WnY2Uk0ydGg0N3pBMHJM?oc=5",
+      "src": "Simply Wall St",
+      "title": "스페이스X의 서버 전환이 셀레스티카 주식 투자 타당성에 변화를 가져올 수도 있다"
+    },
+    {
+      "t": "SPCX",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNEZiMkFKSklZVk5wTGFyZmF1aS01bE9kWTY0NzVnT0dlSWs3aW5iWThMQmpJOUNMb2ZBeF90aDNaM0Jlek13Zm9fYTRENktTSnd6cmp2VTFiNHk4YlNLbFhHS3lnaXJVVE9aQmM4YVFVX3V6eXlTVDd4TnVjT3RqZQ?oc=5",
       "src": "이데일리",
       "title": "스페이스X, 내년 전력·산업재 분야 가장 중요한 기업-제프리스"
@@ -205,13 +213,7 @@
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQajk0eHN4LUltWmRLYjRCdm5IRTlwUlR6TjJpWXZIZ09NZzdoNVVZbk93OHR3WS1YV1pQWlJGVHZyenJIOXoyWlpWdTNyRlJnblJnSVRpM3ZKcXZraWxyXy00QkxBXzQtd1VDQkxqd0FOVE1aM0RLU2ZXaTZIN2szd0owVXMyN09nTjRFdm00ejBnT245V1NSMDMtb2xvdw?oc=5",
       "src": "Газета Дейком",
       "title": "스페이스X, 군사적 사용 논란에 우크라이나 스타링크 이용 제한"
-    },
-    {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVGI3ajhuTTUwSmlxa3RVZGxnNF93WXNueDBnRi13SWQtazVQd2JURk0tTTRibzl6YWcwWjU1NVhNRGplNURrX1hhSEluRXJIcURmeWYtQlRtbXZ2NVlKUGNnVlZBS2U5eW9HT2pHblZRUDZkMHV6bWFQQzk5QVhfeHZ3NWo?oc=5",
-      "src": "Vietnam.vn",
-      "title": "스페이스X는 스타링크 미니의 주요 불편 사항을 해결했습니다."
     }
   ],
-  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 발표치 미수신 · Forex Factory 일정 기준 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 개요, 상승 요인, 하락 요인 · 확인된 뉴스 19건"
+  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 발표치 미수신 · Forex Factory 일정 기준 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 개요 · 확인된 뉴스 19건"
 }
