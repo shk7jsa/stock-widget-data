@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "at": "2026-12-28T22:51:39+00:00",
+  "at": "2026-12-28T23:50:29+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -85,8 +85,7 @@
   },
   "marketSources": [
     "https://t.me/ehdwl/11441",
-    "https://t.me/ehdwl/11442",
-    "https://t.me/insidertracking/72630"
+    "https://t.me/ehdwl/11442"
   ],
   "econ": [
     {
@@ -112,6 +111,12 @@
     },
     {
       "t": "GOOGL",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBlRFJBYy1Vel9HNzBVRnRaYmcwSGVOdFpSNVM1NTJVUUFrZmVHc1d4YVhleU12c3k2WDVxc2huMkZJRDNsVEw5emEzOC1NcjRxQjA1VTIyNVZGS0pwTVc3aHZNaHpBR1JvR0E?oc=5",
+      "src": "하이테크정보",
+      "title": "구글 딥마인드, 제미나이에 '암호 해독 차단' 장치…\"일부 암호, AI·양자에 덜 안전\""
+    },
+    {
+      "t": "GOOGL",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE03S2t5TkFHV1JuT0Z6Y1Bsdlh2bUVzTXZ1NVhzYk9BSmp2NGpubHY3R0tGU2Uwa1RJRTYwVElET0xMZW04bjYweGdOTEF4OS11Q2F1Z09B?oc=5",
       "src": "위키트리",
       "title": "구글, 2027년 1월부터 광고 제품 6종에서 AI 에이전트 차단…공식 API는 열어뒀다"
@@ -121,12 +126,6 @@
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE14MEtnbDV4b2I2ZDhXdmh2d3JUOUNIdTdFd1ZBVVp3RUdRMzdpT2JhcWNqSEI5LVJYdGJvaGtnOGNySXNqbzFBVUZweUd6LUU?oc=5",
       "src": "바이라인네트워크",
       "title": "구글, 제미나이에 암호 해독 제한 안전장치 적용"
-    },
-    {
-      "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VczRSYkRUOGk5RVVnY0NHSTNtV2dvRGNEbjV4VV9mcUZsN2VkaXFZT2QtNmhXdDZJQ2g2dWVwWVFhR0l2UTlfQnl6MHpTZTdkTHBQNFVHM1AzNEJHcktfYS1nNEg5NHBWSVE?oc=5",
-      "src": "AI타임스",
-      "title": "구글, '제미나이 네온 2' 테스트 정황 잇따라…고속 모델도 포착"
     },
     {
       "t": "AMZN",
@@ -172,15 +171,21 @@
     },
     {
       "t": "NVDA",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5mdl9PMF9ldTNfZ0dmQ0hyTHlzb1dEM25HcWI2RGtocC1VdUNfZ2o4NmFZSXFDazhXYUhjcEphMjVndzZ2cVRrb3pSUE1HTmNvWWNoYVNjdl9DTGM5OUhLT0R4ei03QTdUOVJIQXJzMlBJems?oc=5",
+      "src": "핀포인트뉴스",
+      "title": "엔비디아·마이크론 거래대금 370억 달러…AI 반도체에 뭉칫돈 몰렸다"
+    },
+    {
+      "t": "NVDA",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nN0ZMa3hMQWdnU2VwYkpYaWtCQXNlcVpkVHJOclhnd0NEVlBVbUtkdFQ3eDFWZzBCcWJJN2ttWTJ3Skcxb2U4dDNsaEdLeURyMGtQQTVWR29rZzcycjd2NHlHam5zRGVF?oc=5",
       "src": "FinanceFeeds",
       "title": "엔비디아 주가와 트럼프가 서명하지 않을 칩 수출 법안"
     },
     {
-      "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5hWi1TdlNBYVVFb1dpRTI4TjlNSDdwZ1gwTWpLZEtLaUdYTDl5QlNvdzM5c1U4QUJKcGliZEFYSnpybnpkWS1ZSUl1cnQ5QkFCVG9sNG9rMVhfeTR3T3Z6NGhDZVM?oc=5",
-      "src": "라디오코리아",
-      "title": "엔비디아 AI 칩 불법 이전 의혹…싱가포르 기업 첫 형사 기소"
+      "t": "SPCX",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HVEFuVGdpaUNJYzZQV3NqcEtPU3AyY2htVXJhNjBuajBkTDhRY29RdHhBODFocVpNRm4yYkFFSFdMVXlDSDZnQnpJMkhtcG9SWXRBREZJeTMyZ3BqbmM3OFVUMHJBNUNlWmJCZEpR?oc=5",
+      "src": "알파경제",
+      "title": "스페이스X(SPCX.N), 미국 통신 3사의 견제..스타십 '주 1회' 발사가 관건"
     },
     {
       "t": "SPCX",
@@ -190,27 +195,21 @@
     },
     {
       "t": "SPCX",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQTZHU3FQNkZ6M1dVclFld2s4cWN3TVVUT2tqME91aWlkcDZQdTlEZkYyajB6UHl1ci0tSi1kVk02b2pPMlBITzF3SkZHeXVTc3hJN3BmQkUzWmx2azJZS1FtNlJKVkVGejNVWkI2T2JaVG5LNUp6eWI4WEtpdzYxUFY5a01TSTV2QzJRUklhRdIBlAFBVV95cUxONVo2eXBnZmlPUmRDZ21uNVRoQkg5cHJUYy04T0ZiaVpsbHJtbVB3UzZQdXNjWnhTajZGNEtDVlhiSjNfT01YcVhWZ25YWjlpLXRDalBEVlZaaGtCSkgxLXdsUGhfeEdBSjJSTndUOU9zM2ZjbFdmZnJtZ0ZWMHpJV2hJeGF0WnY2Uk0ydGg0N3pBMHJM?oc=5",
+      "src": "Simply Wall St",
+      "title": "스페이스X의 서버 전환이 셀레스티카 주식 투자 타당성에 변화를 가져올 수도 있다"
+    },
+    {
+      "t": "SPCX",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE91X05PRDR0TkRQTXY4RVBicnlZUjh1VGphbG5JMXVEbEt5LXg5QnlHbnQtWUFwcC1HQ0JXX0hXTFdXX2tWS3ZpNjNmSlhzbmZnMVo0Y01MWS1DclZoWnZXdi1CRF8?oc=5",
+      "src": "에너지안전신문",
+      "title": "스페이스X, 텍사스는 자가발전…애리조나는 왜 전력망인가"
+    },
+    {
+      "t": "SPCX",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNEZiMkFKSklZVk5wTGFyZmF1aS01bE9kWTY0NzVnT0dlSWs3aW5iWThMQmpJOUNMb2ZBeF90aDNaM0Jlek13Zm9fYTRENktTSnd6cmp2VTFiNHk4YlNLbFhHS3lnaXJVVE9aQmM4YVFVX3V6eXlTVDd4TnVjT3RqZQ?oc=5",
       "src": "이데일리",
       "title": "스페이스X, 내년 전력·산업재 분야 가장 중요한 기업-제프리스"
-    },
-    {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1EeGxZX0MtSEJkc2RoY29vVEp6ZjQzY1NFSkw3UjRzZlpEbXRXYTlQa0ZDM0pha0o1bmxLYTd5ZVJkdDhRWVZJb2c4Y2Q4NE9ISWVBc2MzZ013VFJXTDA2X21DcHFtd3ZFb3NaNkJJdnk4djg?oc=5",
-      "src": "핀포인트뉴스",
-      "title": "스페이스X 6GW 데이터센터 변수…전력기기주 다시 뛸까"
-    },
-    {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQajk0eHN4LUltWmRLYjRCdm5IRTlwUlR6TjJpWXZIZ09NZzdoNVVZbk93OHR3WS1YV1pQWlJGVHZyenJIOXoyWlpWdTNyRlJnblJnSVRpM3ZKcXZraWxyXy00QkxBXzQtd1VDQkxqd0FOVE1aM0RLU2ZXaTZIN2szd0owVXMyN09nTjRFdm00ejBnT245V1NSMDMtb2xvdw?oc=5",
-      "src": "Газета Дейком",
-      "title": "스페이스X, 군사적 사용 논란에 우크라이나 스타링크 이용 제한"
-    },
-    {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVGI3ajhuTTUwSmlxa3RVZGxnNF93WXNueDBnRi13SWQtazVQd2JURk0tTTRibzl6YWcwWjU1NVhNRGplNURrX1hhSEluRXJIcURmeWYtQlRtbXZ2NVlKUGNnVlZBS2U5eW9HT2pHblZRUDZkMHV6bWFQQzk5QVhfeHZ3NWo?oc=5",
-      "src": "Vietnam.vn",
-      "title": "스페이스X는 스타링크 미니의 주요 불편 사항을 해결했습니다."
     }
   ],
   "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 발표치 미수신 · Forex Factory 일정 기준 · 확인된 뉴스 19건"
