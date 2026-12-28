@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "at": "2026-12-28T22:25:23+00:00",
+  "at": "2026-12-28T22:51:39+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -86,8 +86,6 @@
   "marketSources": [
     "https://t.me/ehdwl/11441",
     "https://t.me/ehdwl/11442",
-    "https://t.me/insidertracking/72626",
-    "https://t.me/insidertracking/72627",
     "https://t.me/insidertracking/72630"
   ],
   "econ": [
@@ -108,15 +106,15 @@
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE03S2t5TkFHV1JuT0Z6Y1Bsdlh2bUVzTXZ1NVhzYk9BSmp2NGpubHY3R0tGU2Uwa1RJRTYwVElET0xMZW04bjYweGdOTEF4OS11Q2F1Z09B?oc=5",
-      "src": "위키트리",
-      "title": "구글, 2027년 1월부터 광고 제품 6종에서 AI 에이전트 차단…공식 API는 열어뒀다"
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUXhTVTZxRnpLN2RwWkhDVG9EMzdyQkJvOUJLaG1yOXN0eDFxTWo1VkZqcG9rT1ZYYWNNV1E3SmluVWtEVEdRdTJhd3Uyd2ZGSG9GLU1vcXl2NTRRMkoxSmZlRDVXeUFkcW5OcTJQc3Zlcng4SmV4VWtNc1VvVFpqZFpyNVdMX2pFMTJYZ3BhVC04NVJZTWE3N3dsLWFIM1k?oc=5",
+      "src": "Vietnam.vn",
+      "title": "구글은 위험을 완화하기 위해 제미니에 안전장치를 시행하고 있습니다."
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VczRSYkRUOGk5RVVnY0NHSTNtV2dvRGNEbjV4VV9mcUZsN2VkaXFZT2QtNmhXdDZJQ2g2dWVwWVFhR0l2UTlfQnl6MHpTZTdkTHBQNFVHM1AzNEJHcktfYS1nNEg5NHBWSVE?oc=5",
-      "src": "AI타임스",
-      "title": "구글, '제미나이 네온 2' 테스트 정황 잇따라…고속 모델도 포착"
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE03S2t5TkFHV1JuT0Z6Y1Bsdlh2bUVzTXZ1NVhzYk9BSmp2NGpubHY3R0tGU2Uwa1RJRTYwVElET0xMZW04bjYweGdOTEF4OS11Q2F1Z09B?oc=5",
+      "src": "위키트리",
+      "title": "구글, 2027년 1월부터 광고 제품 6종에서 AI 에이전트 차단…공식 API는 열어뒀다"
     },
     {
       "t": "GOOGL",
@@ -126,9 +124,9 @@
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE96RktnZ2pHOU84cWsyRW5ESklwSHJwem9RZEFFb3hfNDRhVTZRV0g0X0h3YTFPNEpKT2twTE9QczQ4bnRPbGx1QXN4Vm5WSG9G0gFWQVVfeXFMUGx5WE1HalRUS1pHUXJ6RWZ6NDItcUVIV2N3X3RRcFFIX2Y4N1lSa1VuUEdmUzhIZHp1Yk9TZGpoTUpibFFKdmRBUGxDN2tFWlJFS3NyR0E?oc=5",
-      "src": "토큰포스트",
-      "title": "구글($GOOGL), AI 프로 할인 구독 취소 제보"
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VczRSYkRUOGk5RVVnY0NHSTNtV2dvRGNEbjV4VV9mcUZsN2VkaXFZT2QtNmhXdDZJQ2g2dWVwWVFhR0l2UTlfQnl6MHpTZTdkTHBQNFVHM1AzNEJHcktfYS1nNEg5NHBWSVE?oc=5",
+      "src": "AI타임스",
+      "title": "구글, '제미나이 네온 2' 테스트 정황 잇따라…고속 모델도 포착"
     },
     {
       "t": "AMZN",
