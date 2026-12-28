@@ -1,11 +1,11 @@
 {
   "day": "2026-12-28",
-  "at": "2026-12-28T21:38:10+00:00",
+  "at": "2026-12-28T21:59:04+00:00",
   "idx": [
     {
       "name": "S&P500",
-      "close": null,
-      "pct": null
+      "close": 7418.97,
+      "pct": -0.16
     },
     {
       "name": "나스닥",
@@ -78,10 +78,10 @@
     }
   ],
   "mood": {
-    "sum": "S&P500의 200일 이동평균선 부근에서 반발 매수세가 유입되며 낙폭 축소.\nAMD, 마벨테크, 인텔은 옵션 거래의 힘으로 상승세로 돌아섰다. 브로드컴은 에르스테그룹이 AI 반도체 매출 성장과 낮은 밸류를 이유로 투자의견을 매수 로 상향 조정하자 상승했다. J&J은 안과질환 치료제 개발업체 올린바이오사이언스 인수를 완료했다는 소식에 상승했다.",
+    "sum": "S&P500의 200일 이동평균선 부근에서 반발 매수세가 유입되며 낙폭 축소.\nS&P500 지수는 전일 대비 -0.16%인 7,418.97에 마감했다.\n관심 종목 4개 중 1개가 올랐고 3개가 내렸다.",
     "up": "AMD, 마벨테크, 인텔은 옵션 거래의 힘으로 상승세로 돌아섰다.\n브로드컴은 에르스테그룹이 AI 반도체 매출 성장과 낮은 밸류를 이유로 투자의견을 매수 로 상향 조정하자 상승했다.\nJ&J은 안과질환 치료제 개발업체 올린바이오사이언스 인수를 완료했다는 소식에 상승했다.",
     "down": "엔비디아는 트럼프가 반도체 수출규제 법안에 서명은 하지 않겠지만 거부권도 행사하지 않겠다고 발표하자 장중 하락했다.\n애플은 경쟁사 대비 제한적인 AI 설비투자 부담과 내년 시리의 기능 개선 기대도 부진했다.\n세일즈포스, 서비스나우, 팔란티어 등도 하락했다.",
-    "head": "미국 증시 마감"
+    "head": "반도체 수출통제와 창신메모리"
   },
   "marketSources": [
     "https://t.me/ehdwl/11441",
@@ -114,6 +114,12 @@
     },
     {
       "t": "GOOGL",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBlRFJBYy1Vel9HNzBVRnRaYmcwSGVOdFpSNVM1NTJVUUFrZmVHc1d4YVhleU12c3k2WDVxc2huMkZJRDNsVEw5emEzOC1NcjRxQjA1VTIyNVZGS0pwTVc3aHZNaHpBR1JvR0E?oc=5",
+      "src": "하이테크정보",
+      "title": "구글 딥마인드, 제미나이에 '암호 해독 차단' 장치…\"일부 암호, AI·양자에 덜 안전\""
+    },
+    {
+      "t": "GOOGL",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE03S2t5TkFHV1JuT0Z6Y1Bsdlh2bUVzTXZ1NVhzYk9BSmp2NGpubHY3R0tGU2Uwa1RJRTYwVElET0xMZW04bjYweGdOTEF4OS11Q2F1Z09B?oc=5",
       "src": "위키트리",
       "title": "구글, 2027년 1월부터 광고 제품 6종에서 AI 에이전트 차단…공식 API는 열어뒀다"
@@ -123,12 +129,6 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VczRSYkRUOGk5RVVnY0NHSTNtV2dvRGNEbjV4VV9mcUZsN2VkaXFZT2QtNmhXdDZJQ2g2dWVwWVFhR0l2UTlfQnl6MHpTZTdkTHBQNFVHM1AzNEJHcktfYS1nNEg5NHBWSVE?oc=5",
       "src": "AI타임스",
       "title": "구글, '제미나이 네온 2' 테스트 정황 잇따라…고속 모델도 포착"
-    },
-    {
-      "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE14MEtnbDV4b2I2ZDhXdmh2d3JUOUNIdTdFd1ZBVVp3RUdRMzdpT2JhcWNqSEI5LVJYdGJvaGtnOGNySXNqbzFBVUZweUd6LUU?oc=5",
-      "src": "바이라인네트워크",
-      "title": "구글, 제미나이에 암호 해독 제한 안전장치 적용"
     },
     {
       "t": "AMZN",
@@ -215,5 +215,5 @@
       "title": "스페이스X, 군사적 사용 논란에 우크라이나 스타링크 이용 제한"
     }
   ],
-  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 발표치 미수신 · Forex Factory 일정 기준 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 개요 · 확인된 뉴스 19건"
+  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 발표치 미수신 · Forex Factory 일정 기준 · 일부 지수는 기기에서 조회 · 확인된 뉴스 19건"
 }
