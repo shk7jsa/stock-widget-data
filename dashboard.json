@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "at": "2026-12-28T21:59:04+00:00",
+  "at": "2026-12-28T22:16:40+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -114,12 +114,6 @@
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBlRFJBYy1Vel9HNzBVRnRaYmcwSGVOdFpSNVM1NTJVUUFrZmVHc1d4YVhleU12c3k2WDVxc2huMkZJRDNsVEw5emEzOC1NcjRxQjA1VTIyNVZGS0pwTVc3aHZNaHpBR1JvR0E?oc=5",
-      "src": "하이테크정보",
-      "title": "구글 딥마인드, 제미나이에 '암호 해독 차단' 장치…\"일부 암호, AI·양자에 덜 안전\""
-    },
-    {
-      "t": "GOOGL",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE03S2t5TkFHV1JuT0Z6Y1Bsdlh2bUVzTXZ1NVhzYk9BSmp2NGpubHY3R0tGU2Uwa1RJRTYwVElET0xMZW04bjYweGdOTEF4OS11Q2F1Z09B?oc=5",
       "src": "위키트리",
       "title": "구글, 2027년 1월부터 광고 제품 6종에서 AI 에이전트 차단…공식 API는 열어뒀다"
@@ -129,6 +123,12 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VczRSYkRUOGk5RVVnY0NHSTNtV2dvRGNEbjV4VV9mcUZsN2VkaXFZT2QtNmhXdDZJQ2g2dWVwWVFhR0l2UTlfQnl6MHpTZTdkTHBQNFVHM1AzNEJHcktfYS1nNEg5NHBWSVE?oc=5",
       "src": "AI타임스",
       "title": "구글, '제미나이 네온 2' 테스트 정황 잇따라…고속 모델도 포착"
+    },
+    {
+      "t": "GOOGL",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE14MEtnbDV4b2I2ZDhXdmh2d3JUOUNIdTdFd1ZBVVp3RUdRMzdpT2JhcWNqSEI5LVJYdGJvaGtnOGNySXNqbzFBVUZweUd6LUU?oc=5",
+      "src": "바이라인네트워크",
+      "title": "구글, 제미나이에 암호 해독 제한 안전장치 적용"
     },
     {
       "t": "AMZN",
