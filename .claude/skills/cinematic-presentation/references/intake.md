@@ -57,3 +57,10 @@ npm run preview
 ```
 
 Open http://localhost:8000 for the static export. The `out/` directory contains the deployable HTML, CSS, JavaScript and media. For development use `npm run dev`. The source `index.html` at the project root also works directly in a browser with adjacent files, including in offline rooms. Edit the shared slide HTML and CSS, or extend `app/` for React-specific components. Store added local figures, fonts and footage under media/ so both playback modes can access them. Rebuild after edits. For private/local talks, keep all output local unless publication is requested.
+
+### Reproducible edits
+
+- Keep the source plan outside the deck in a private working directory. Rebuild into a fresh folder and compare the result before replacing edits. The builder does not read changes back from HTML.
+- For two animated numbers, use `"layout": "metrics"` with two entries like `{"label":"Completed","value":12,"unit":"%"}` in `points`. Use short nonnegative integers only. The unit is optional. Add a slide-level `qualification` for context. Keep decimals, identifiers and dates as ordinary text.
+- The optional top-level `description` sets the search summary in the portable HTML. Use only audience-safe text.
+- To add local media later to a generated text-only cover, run `python3 <skill-directory>/scripts/build_cover.py <deck> <media>`. Update the visual provenance in the plan and CONTENT.md, recheck the first slide's time, then audit and rebuild. Preserve the generated intro markup for this upgrade.

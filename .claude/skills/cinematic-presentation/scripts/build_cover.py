@@ -11,6 +11,21 @@ import tempfile
 START = "<!-- cover-media:start -->"
 END = "<!-- cover-media:end -->"
 VIDEO = {".mp4", ".mov", ".webm", ".m4v"}
+TOGGLE = '<div class="slide-foot"><button type="button" id="cover-toggle" hidden>일시정지</button></div>'
+
+
+def add_cover_slot(html):
+    """Upgrade only a builder-generated text intro. Never guess at a custom cover."""
+    intro = re.search(r'<section id="intro" data-slide data-seconds="[0-9]+" '
+                      r'aria-labelledby="intro-title" data-topics="[^"]*" data-tagline="[^"]*">', html)
+    if not intro or html.count('id="intro"') != 1 or 'id="cover-toggle"' in html:
+        raise ValueError("Expected a generated text intro or a marked media block.")
+    body, end, rest = html[intro.end():].partition("</section>")
+    text, notes, speech = body.partition('<div data-notes hidden>')
+    if not end or not notes or 'class="cover-art"' in body or '<section' in body:
+        raise ValueError("Cannot add a cover to a customized intro automatically.")
+    art = f'<div class="cover-art" aria-hidden="true">{START}{END}</div>'
+    return html[:intro.end()] + "\n" + art + text + TOGGLE + "\n" + notes + speech + end + rest
 
 
 def encoder():
@@ -60,6 +75,8 @@ def render(source, work, binary):
 def build(deck, source, *, poster_only=False):
     index = deck / "index.html"
     html = index.read_text(encoding="utf-8")
+    if START not in html and END not in html:
+        html = add_cover_slot(html)
     if html.count(START) != 1 or html.count(END) != 1 or html.index(START) > html.index(END):
         raise ValueError("Expected a single cover-media block in the starter.")
     suffix = source.suffix.lower()

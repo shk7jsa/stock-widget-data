@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 from audit_deck import audit
-from build_cover import build, START, END
+from build_cover import build, START, END, TOGGLE
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 STARTER = ASSETS / "starter"
@@ -26,10 +26,32 @@ def paragraph(text):
     return escape(text).replace("\n", "<br>")
 
 
+def metrics(slide, points):
+    if len(points) != 2:
+        raise ValueError("The metrics layout needs exactly two values")
+    columns = []
+    for i, point in enumerate(points):
+        label = paragraph(required(point, "label"))
+        value = point.get("value")
+        if type(value) is not int or not 0 <= value <= 2**53 - 1:
+            raise ValueError("Use a nonnegative safe integer for an animated counter")
+        unit = escape(required(point, "unit")) if "unit" in point else ""
+        style = "number secondary" if i else "number"
+        columns.append(f'<div><p class="{style}" aria-label="{value}{unit}" role="img">'
+                       f'<b data-count aria-hidden="true">{value}</b><span>{unit}</span></p>'
+                       f'<p>{label}</p></div>')
+    result = '<div class="budget">' + ''.join(columns) + '</div>'
+    if "qualification" in slide:
+        result += f'<p class="qualification">{paragraph(required(slide, "qualification"))}</p>'
+    return result
+
+
 def body(slide):
     points = slide.get("points")
     if not isinstance(points, list) or not 1 <= len(points) <= 3:
         raise ValueError("Each body slide needs 1–3 points")
+    if slide.get("layout") == "metrics":
+        return metrics(slide, points)
     pairs = [(paragraph(required(p, "label")), paragraph(required(p, "text"))) for p in points]
     if len(pairs) == 1:
         label, text = pairs[0]
@@ -65,6 +87,9 @@ def render(plan, deck, has_media):
     head, tail = template.split('<header class="masthead">', 1)
     tail = tail.split('</main>', 1)[1]
     head = head[:head.index('<title>')] + '<title>' + escape(title) + '</title>' + head[head.index('</title>')+8:]
+    if "description" in plan:
+        description = escape(required(plan, "description"))
+        head = head.replace('</title>', f'</title>\n  <meta name="claude:search" content="{description}">', 1)
     language = escape(required(plan, "language")) if "language" in plan else "ko"
     head = head.replace('<html lang="ko"', f'<html lang="{language}"', 1)
     sections = []
@@ -95,7 +120,7 @@ def render(plan, deck, has_media):
         else:
             section.append(f'<p class="lede">{paragraph(takeaway)}</p>')
             if has_media:
-                section.append('<div class="slide-foot"><button type="button" id="cover-toggle" hidden>일시정지</button></div>')
+                section.append(TOGGLE)
         section.append(f'<div data-notes hidden>{escape(speech)}\n\n{escape(source)}</div></section>')
         sections.append('\n'.join(section))
         marker = f'## {ident} · {seconds}s · {escape(heading)}'
