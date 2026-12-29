@@ -17,7 +17,7 @@ from email.utils import parsedate_to_datetime
 from newsroom import korean_feed, priority, similar, tidy, canonical, NOISE
 from drivers import apply_reason, ready
 from driver_sources import Story, enrich, find_stories, in_session
-from editor import analyze, translated_news, complete_section, supplement, headline, SECTIONS
+from editor import analyze, translated_news, complete_section, supplement, headline, SECTIONS, include_closing_notes
 
 NY = ZoneInfo("America/New_York")
 now = dt.datetime.now(NY)
@@ -141,12 +141,46 @@ def naver_close(t):
         return None, {}
 
 
+def nasdaq_composite():
+    """Accept COMP only after the closing bell, for today's NY date."""
+    today=now.astimezone(NY).date()
+    if today.weekday()>=5 or now.astimezone(NY).hour<16:
+        return None,{}
+    url="https://api.nasdaq.com/api/quote/COMP/info?assetclass=index"
+    raw=fetch(url,timeout=6)
+    def number(value):
+        return float(value.replace(",",""))
+    try:
+        data=raw["data"]
+        quote=data["primaryData"]
+        if (data["symbol"]!="COMP" or data["assetClass"]!="INDEX"
+                or data.get("marketStatus") not in ("Market Closed","Global Trading Session","Closed","After-Hours")
+                or dt.datetime.strptime(quote["lastTradeTimestamp"],"%b %d, %Y").date()!=today):
+            return None,{}
+        close=number(quote["lastSalePrice"])
+        prior=number(data["keyStats"]["previousclose"]["value"])
+        low,high=map(number,data["keyStats"]["dayrange"]["value"].split(" - "))
+        diff=number(quote["netChange"])
+        pct=number(quote["percentageChange"].removesuffix("%"))
+        if not (0<low<=close<=high and prior>0 and abs(close-prior-diff)<=.011
+                and abs(100*diff/prior-pct)<=.011 and all(math.isfinite(x) for x in (close,prior,low,high,diff,pct))):
+            return None,{}
+        print("Nasdaq COMP close",today,close)
+        return str(today),dict(close=close,low=low,high=high,chg=diff,pct=pct)
+    except (AttributeError,TypeError,KeyError,ValueError,OverflowError):
+        return None,{}
+
+
 def chart(t):
     d,values=daily(t)
     if now.hour>=16 and d!=str(now.date()):
         alternate,values2=naver_close(t)
         if alternate==str(now.date()):
             return alternate,values2
+        if t=="^IXIC":
+            session,comp=nasdaq_composite()
+            if session:
+                return session,comp
         latest,q=recent_close(t)
         if latest and (not d or latest>d):
             return latest,q
@@ -173,7 +207,8 @@ def daily(t):
     try:
         if t.startswith("^"):
             series = {"^GSPC":"SP500","^IXIC":"NASDAQCOM"}[t]
-            csv = fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?id="+series, raw=True)
+            since=(now.date()-dt.timedelta(days=15)).isoformat()
+            csv = fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?id="+series+"&cosd="+since, raw=True,timeout=6)
             rows = [line.split(",") for line in csv.splitlines()[1:] if line.split(",")[-1] not in ("",".")]
             day, c = rows[-1]
             return day, dict(close=float(c), pct=round(100*(float(c)/float(rows[-2][1])-1),2))
@@ -456,6 +491,7 @@ def main():
     urls={(s["t"],u) for s in stocks for u in (s.get("whySources") or [])}
     evidence.extend(n for n in previous_news+news if (n["t"],n["url"]) in urls and headline(n["title"]))
     news=translated_news(evidence+news,[n["title"] for n in evidence]+titles,previous_news)
+    news=include_closing_notes(stocks,news,company_notes)
     if same and not complete_section(mood["sum"]) and old.get("mood",{}).get("head"):
         mood["head"]=old["mood"]["head"]
     for k in SECTIONS:
@@ -489,7 +525,7 @@ def main():
         print("::warning::No verified closing driver for",unknown)
     if econ and all(x["act"]=="–" for x in econ):
         notices.append("발표치 미수신 · Forex Factory 일정 기준")
-    if not econ and not raw:
+    if not econ:
         notices.append("경제지표 미수신")
     if any(x["close"] is None for x in idx):
         notices.append("일부 지수는 기기에서 조회")

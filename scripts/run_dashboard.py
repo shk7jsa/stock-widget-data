@@ -1,14 +1,43 @@
 """Run the collector in isolation. A crashed/timed-out attempt cannot damage main."""
 import datetime as dt
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import time
+from urllib.request import Request, urlopen
 
-from report_store import GOOD, LIVE, full, read, save
+from report_store import GOOD, LIVE, full, read, save, validate
 from session import NY
+
+
+def near_deadline(now):
+    # 07:00 Seoul is 22:00 UTC even when US daylight saving changes.
+    utc=now.astimezone(dt.timezone.utc)
+    return utc.hour==21 and utc.minute>=53
+
+
+def superseded(day, original):
+    """An earlier checkout may finish collecting after a correction on main."""
+    if os.getenv("GITHUB_ACTIONS")!="true" or os.getenv("PREVIEW")=="true":
+        return False
+    repo=os.getenv("GITHUB_REPOSITORY","")
+    if repo!="shk7jsa/stock-widget-data":
+        return False
+    url=f"https://api.github.com/repos/{repo}/contents/dashboard.json?ref=main"
+    try:
+        req=Request(url,headers={"Accept":"application/vnd.github.raw+json","Cache-Control":"no-cache"})
+        with urlopen(req,timeout=5) as response:
+            remote=validate(json.load(response))
+        return (remote!=original and (remote["day"]>day or
+                (remote["day"]==day and full(remote))))
+    except (ValueError,KeyError,AttributeError,OSError,TypeError,OverflowError):
+        # A transient error must not prevent publication. Git's fast-forward
+        # and rebase checks still guard the final push.
+        print("::warning::Could not check main before publication")
+        return False
 
 
 def collect(task, path, fast):
@@ -31,12 +60,18 @@ def run(task, live=LIVE, backup=GOOD):
                 save(stage,prior)
             try:
                 print("Collecting",task,"attempt",attempt+1,flush=True)
-                collect(task,stage,bool(attempt))
+                fast=bool(attempt) or (scheduled and near_deadline(dt.datetime.now(dt.timezone.utc)))
+                collect(task,stage,fast)
                 data=read(stage)
                 if not data or (prior and data["day"]<prior["day"]):
                     raise ValueError("invalid or older report")
                 if expected and data["day"]!=expected:
                     raise ValueError("missing latest session")
+                if scheduled and superseded(data["day"],original):
+                    # Leave the original checkout untouched. The publish step
+                    # will see an empty diff and cannot overwrite the correction.
+                    print("Newer or complete report already on main. Skipping stale publication.")
+                    return
                 if data==prior and task=="build":
                     raise ValueError("collector returned no new report")
                 if prior and prior["day"]==data["day"] and full(prior) and not full(data):

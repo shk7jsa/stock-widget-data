@@ -8,6 +8,13 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
+# Nasdaq reuses these names for index levels, monthly and annual changes.
+# They are discovery hints only. Require a dated, frequency-specific release.
+FHFA = "House Price Index"
+CASE_SHILLER = "S&P/CS HPI Composite - 20 n.s.a."
+HPI = {FHFA, CASE_SHILLER}
+FHFA_LABEL = "FHFA 주택가격 전월비"
+CS_LABEL = "케이스실러 20도시 전년비"
 # Nasdaq label, Korean label, Investing.com release, Forex Factory label.
 SERIES = [
     ("Nonfarm Payrolls","비농업 고용","nonfarm-payrolls-227","Non-Farm Employment Change"),
@@ -30,6 +37,8 @@ SERIES = [
     ("Philadelphia Fed Manufacturing Index","필라델피아 연은","","Philly Fed Manufacturing Index"),
     ("Building Permits","건축허가","","Building Permits"),
     ("Housing Starts","주택착공","","Housing Starts"),
+    (FHFA,FHFA_LABEL,"house-price-index-327","HPI m/m"),
+    (CASE_SHILLER,CS_LABEL,"s-p-cs-hpi-composite-20-nsa-329","S&P/CS Composite-20 HPI y/y"),
     ("CB Consumer Confidence","소비자신뢰","","CB Consumer Confidence"),
     ("Durable Goods Orders","내구재 주문","","Durable Goods Orders m/m"),
     ("JOLTs Job Openings","구인 건수","","JOLTS Job Openings"),
@@ -42,8 +51,9 @@ SERIES = [
 ]
 def nyday(value):
     try:
-        return dt.datetime.fromisoformat(value.replace("Z","+00:00")).astimezone(NY).date().isoformat()
-    except (ValueError,AttributeError):
+        stamp=dt.datetime.fromisoformat(value.replace("Z","+00:00"))
+        return stamp.astimezone(NY).date().isoformat() if stamp.tzinfo else None
+    except (ValueError,AttributeError,TypeError,OverflowError):
         return None
 
 def number(value):
@@ -73,6 +83,8 @@ def investing(fetch,slug,label,day):
         item=json.loads(match[1])
         if nyday(item.get("occurrence_time"))!=day or str(item["event_id"])!=slug.split("-")[-1]:
             return
+        if label in (FHFA_LABEL,CS_LABEL) and item.get("unit")!="%":
+            return
         def fmt(key):
             value=item.get(key)
             if value is not None:
@@ -91,12 +103,16 @@ def tradingview(day,fetch):
                   "Non Farm Payrolls":"비농업 고용","Inflation Rate YoY":"CPI 전년비","Core Inflation Rate YoY":"근원 CPI 전년비",
                   "Inflation Rate MoM":"CPI 전월비","Core Inflation Rate MoM":"근원 CPI 전월비","GDP Growth Rate QoQ":"GDP 성장률"}
     for en,label,_,_ in SERIES:
-        translations.setdefault(en,label)
+        if en not in HPI:
+            translations.setdefault(en,label)
+    translations.update({"House Price Index MoM":FHFA_LABEL,"S&P/Case-Shiller 20-City Home Price YoY":CS_LABEL})
     for e in events or []:
         if e.get("country")!="US" or nyday(e.get("date"))!=day or e.get("actual") is None:
             continue
         title=re.sub(r" (Final|Prel|Adv|2nd Est|3rd Est)$","",e.get("title",""))
-        if title not in translations and not e.get("importance",0):
+        if title in HPI or (title not in translations and not e.get("importance",0)):
+            continue
+        if translations.get(title) in (FHFA_LABEL, CS_LABEL) and e.get("unit")!="%":
             continue
         def fmt(key):
             value=e.get(key)
@@ -214,11 +230,39 @@ def official_releases(day,fetch,events):
     return sorted(found,key=lambda r:order.index(r["name"]))
 
 
+def fhfa_release(day,fetch,event):
+    """Use the agency's dated release, including any revision to the prior month."""
+    base="https://www.fhfa.gov/news/news-release"
+    listing=fetch(base,raw=True,timeout=6) or ""
+    for entry in re.split(r"<time\b",listing)[1:]:
+        stamp=re.search(r'datetime="([^"]+)"',entry)
+        link=re.search(r'href="/news/news-release/(fhfa-house-price-index-[a-z0-9.-]+)"',entry)
+        if not stamp or nyday(stamp[1])!=day or not link:
+            continue
+        page=fetch(base+"/"+link[1],raw=True,timeout=6) or ""
+        text=" ".join(html.unescape(re.sub("<[^>]*>"," ",page)).split())
+        release=dt.date.fromisoformat(day).strftime("%m/%d/%Y")
+        stamp=re.search(r"for immediate release "+release+r"\b",text,re.I)
+        if not stamp:
+            continue
+        lead=text[stamp.end():stamp.end()+650]
+        move=re.search(r"U\.S\. house prices [^,]{1,80}, (up|down) (\d+\.\d+) percent from the previous month",lead,re.I)
+        if not move:
+            continue
+        change=("-" if move[1].lower()=="down" else "")+move[2]+"%"
+        prior=re.search(r"previously reported .{1,80}? was revised (?:upward|up|downward|down) to ([+-]?\d+\.\d+) percent",lead,re.I)
+        return row(FHFA_LABEL,change,event.get("forecast"),prior[1]+"%" if prior else event.get("previous"))
+
+
 def economic_rows(day,fetch):
     def nas(date):
-        result=fetch("https://api.nasdaq.com/api/calendar/economicevents?date="+date) or {}
-        return [r for r in ((result.get("data") or {}).get("rows") or [])
-                if r.get("country")=="United States" and number(r.get("actual"))]
+        try:
+            result=fetch("https://api.nasdaq.com/api/calendar/economicevents?date="+date) or {}
+            return [r for r in ((result.get("data") or {}).get("rows") or [])
+                    if isinstance(r,dict) and r.get("country")=="United States"
+                    and isinstance(r.get("eventName"),str) and number(r.get("actual"))]
+        except (OSError,ValueError,AttributeError,TypeError):
+            return []
     following=str(dt.date.fromisoformat(day)+dt.timedelta(days=1))
     with ThreadPoolExecutor(4) as pool:
         pages=list(pool.map(nas,[day,following]))
@@ -226,6 +270,8 @@ def economic_rows(day,fetch):
         events={e["title"]:e for e in ff if isinstance(e,dict) and e.get("country")=="USD"
                 and e.get("title") and nyday(e.get("date"))==day}
         def scheduled(alias):
+            if alias in ("HPI m/m","S&P/CS Composite-20 HPI y/y"):
+                return events.get(alias)
             return events.get(alias) or next((v for k,v in events.items()
                    if k.lower().endswith(alias.lower()) and not k.startswith("Core ")),None)
         due={en for en,_,_,alias in SERIES if scheduled(alias)}
@@ -233,11 +279,16 @@ def economic_rows(day,fetch):
         tasks={en:pool.submit(investing,fetch,slug,label,day) for en,label,slug,_ in SERIES
                if slug and (en in names or en in due or not names and not due)}
         verified={en:f.result() for en,f in tasks.items()}
+    investing_count=sum(bool(x) for x in verified.values())
+    if not verified.get(FHFA) and FHFA in due:
+        verified[FHFA]=fhfa_release(day,fetch,events["HPI m/m"])
     # Adjacent requests can return a prior day's releases. Require a unique match.
     def score(page):
         hits=set()
         for r in page:
             en=r["eventName"]
+            if en in HPI:
+                continue
             v=verified.get(en)
             if v and number(v["act"])==number(r["actual"]):
                 hits.add((en,2))
@@ -250,7 +301,7 @@ def economic_rows(day,fetch):
     for en,label,slug,alias in SERIES:
         rows=[r for r in chosen if r["eventName"]==en]
         item=verified.get(en)
-        if not item and en in due:
+        if not item and en in due and en not in HPI:
             if len(rows)>1:
                 rows=[r for r in rows if number(r.get("consensus"))]
             if len(rows)==1:
@@ -272,14 +323,17 @@ def economic_rows(day,fetch):
         for extra in official_releases(day,fetch,events):
             if all(extra["name"]!=x["name"] for x in result):
                 result.append(extra)
-    if not result:
-        # The weekly feed is a schedule. Its previous reading can be a preliminary value.
-        for en,label,_,alias in SERIES:
-            if en not in due or "5-Year" in en:
-                continue
-            e=scheduled(alias)
-            result.append(dict(name=label,act="–",prev=e.get("previous") or "–",fc=e.get("forecast") or "–",dir=0))
-    print("Economic releases",day,"Nasdaq matches",scores,"Investing.com",sum(bool(x) for x in verified.values()),"FF schedule",len(due),result[:4])
+    # Keep a missing scheduled housing release visible for the next retry even
+    # if its companion series succeeded. Forecasts are never actual readings.
+    empty=not result
+    for en,label,_,alias in SERIES:
+        if en not in due or "5-Year" in en or (not empty and en not in HPI):
+            continue
+        if any(x["name"]==label for x in result):
+            continue
+        e=scheduled(alias)
+        result.append(dict(name=label,act="–",prev=e.get("previous") or "–",fc=e.get("forecast") or "–",dir=0))
+    print("Economic releases",day,"Nasdaq matches",scores,"Investing.com",investing_count,"FF schedule",len(due),result[:4])
     return result[:4]
 
 

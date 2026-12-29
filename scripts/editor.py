@@ -2,7 +2,7 @@
 import json
 import os
 from itertools import combinations
-from newsroom import canonical, similar, tidy, faithful, NOISE
+from newsroom import canonical, similar, tidy, faithful, NOISE, NAMES
 from drivers import apply_reason, ready, ISSUERS, RECAP
 import re
 import time
@@ -46,7 +46,10 @@ def translated_news(items, titles, prior):
     seen = set()
     def add(item, title):
         if (headline(title) and canonical(item["url"]) and canonical(item["url"]) not in seen
-                and not any(n["title"]==title or (n["t"]==item["t"] and similar(item["t"],title,n["title"])) for n in news)
+                and not re.search(r"(?: 외| 外|등 주요주)$",title)
+                and not any(n["title"]==title or (
+                    (n["t"]==item["t"] or re.search(NAMES[n["t"]],title) or re.search(NAMES[item["t"]],n["title"]))
+                    and similar(item["t"],title,n["title"])) for n in news)
                 and sum(n["t"]==item["t"] for n in news)<5):
             news.append(dict(t=item["t"],url=item["url"],src=item["src"],title=title))
             seen.add(canonical(item["url"]))
@@ -59,13 +62,33 @@ def translated_news(items, titles, prior):
     return news
 
 
+def include_closing_notes(stocks, news, notes):
+    """Give a scarce slot to a dated, cited analyst note, once per URL."""
+    counts={s["t"]:sum(n["t"]==s["t"] for n in news) for s in stocks}
+    urls={url for _,url in notes if url.startswith("https://t.me/ehdwl/")}
+    articles=[]
+    for stock in sorted(stocks,key=lambda s:counts[s["t"]]):
+        t=stock["t"]
+        if counts[t]>=5 or not ready(stock):
+            continue
+        url=next((u for u in stock.get("whySources",[]) if u in urls),None)
+        if not url or any(canonical(n["url"])==canonical(url) for n in news):
+            continue
+        title=ISSUERS[t][0]+" · "+stock["short"]
+        if headline(title) and not any(n["t"]==t and similar(t,n["title"],title) for n in news):
+            articles.append(dict(t=t,url=url,src="서상영",title=title))
+            urls.remove(url)
+    return articles+news
+
+
 def verified_lines(key, idx, stocks, news):
     """Additional facts when a short model response needs another line."""
     if key == "sum":
-        for index in idx:
-            pct = index.get("pct")
-            if index.get("close") and pct is not None:
-                yield f'{index["name"]} 지수는 전일 대비 {pct:+.2f}%인 {index["close"]:,.2f}에 마감했다.'
+        if len(idx)==2 and all(i.get("pct") is not None for i in idx):
+            yield f'S&P 500은 {idx[0]["pct"]:+.2f}%, 나스닥은 {idx[1]["pct"]:+.2f}%로 마감했다.'
+        for stock in stocks:
+            if ready(stock):
+                yield f'{ISSUERS[stock["t"]][0]} · {stock["short"]}'
         changes = [s["pct"] for s in stocks if s.get("pct") is not None]
         if changes:
             yield (f'관심 종목 {len(changes)}개 중 {sum(p>0 for p in changes)}개가 올랐고 '
@@ -83,7 +106,7 @@ def supplement(key, body, idx, stocks, news):
     if complete_section(body):
         return body
     lines = list(dict.fromkeys(x.strip() for x in body.splitlines()
-                               if korean(x,6) and 12<=len(x)<=51 and not x.endswith(("…","..."))))
+                               if korean(x,6) and 12<=len(x)<=74 and not x.endswith(("…","..."," 전일"))))
     # Never turn a high, low or percentage into a stock catalyst.
     facts = verified_lines(key, idx, stocks, news)
     for group in combinations(dict.fromkeys([*lines,*facts]),3):
@@ -98,6 +121,18 @@ def market_evidence(brief):
     """Select short, self-contained observations in the original Korean."""
     groups={k:[] for k in SECTIONS}
     for post in brief:
+        # Keep a complete dated lead before removing the caption. Some reports
+        # place the cause in the caption and the rest of the overview in one
+        # sentence too long for the widget.
+        lead=re.match(r"^\d+/\d+ 미 증시, ([^.:]{5,42}?(?: 등에|에|로) (부진|하락|약세|상승|강세)) 미 증시는 ",post)
+        if lead and not re.search("에도|불구|전환|반납",lead[1]):
+            suffix="를 보였다" if lead[2] in ("약세","강세") else "했다"
+            groups["sum"].append("미 증시는 "+lead[1]+suffix+".")
+        # Section headings end at the first signed ticker, not the next dot.
+        for reason,sector,trend in re.findall(
+                r": ([가-힣A-Za-z ]{5,30}?(?:에|로)) ([가-힣A-Za-z]{2,10}주) (강세|약세) [가-힣A-Za-z]{2,16}\([+-][\d.]+%\)",post):
+            k="up" if trend=="강세" else "down"
+            groups[k].append(f"{reason} {sector}가 {trend}를 보였다.")
         # Strip the caption before editing the first full sentence.
         post=re.sub(r"^\d+/\d+ 미 증시,.{1,100}?(?=미 증시는 )","",post)
         post=post.replace("예고히자","예고하자").replace("무역휴전","무역 휴전")
@@ -129,8 +164,12 @@ def market_evidence(brief):
                 continue
             if not (23<=len(sentence)<=74 and korean(sentence) and sentence.endswith(".")):
                 continue
-            if re.search(r"[:*]|https|Vs\.|^(?:이에 |해당 |그동안 |지난 |앞서 |또한 |이와 |이날 |이후 |관련 |기존 )",sentence):
+            if re.search(r"[:*]|https|Vs\.|^(?:이에 |다만, |해당 |그동안 |지난 |앞서 |또한 |이와 |이날 |이후 |관련 |기존 )",sentence):
                 continue
+            if re.search(r"(?:도|등이|등도) 동반 (?:상승|하락|약세|강세)\.$",sentence) and not re.search(r"에 |으로 ",sentence):
+                continue
+            sentence=sentence.replace("순환매 유입되며","순환매가 유입되며").replace("업종 대부분 강세","업종 대부분이 강세")
+            sentence=sentence.replace("루멘텀등","루멘텀 등").replace("보합권 출발","보합권에서 출발")
             # A falling yield, currency or option ratio is not a falling stock.
             if re.search(r"풋/?콜|프리미엄|천연가스는|금 선물|원유 선물|시간 외|시간외|달러대로|계약의 (풋|콜)옵션|달러화|통화정책의사록|국제유가|유로화|호주 달러", sentence):
                 continue
@@ -161,8 +200,6 @@ def anchored_sections(brief,idx,stocks,news):
     sections={}
     for k in SECTIONS:
         facts=list(verified_lines(k,idx,stocks,news))
-        if k=="sum" and len(idx)==2 and all(i.get("pct") is not None for i in idx):
-            facts.insert(0,f'S&P 500은 {idx[0]["pct"]:+.2f}%, 나스닥은 {idx[1]["pct"]:+.2f}%로 마감했다.')
         first=facts[:1]
         if k!="sum":
             for fact in facts:
@@ -241,7 +278,8 @@ def translate(fetch, news, deadline):
             request=prompt if not attempt else prompt+" 핵심 사건 하나만 자연스럽게 요약한다."
             out=generate(fetch,request,data,[key],110,min(deadline,time.monotonic()+40))
             title=tidy(out.get(key,""))
-            if headline(title) and faithful(title,n["title"]):
+            if (headline(title) and faithful(title,n["title"])
+                    and re.search(NAMES[n["t"]],title,re.I)):
                 titles[i]=title
     return titles
 

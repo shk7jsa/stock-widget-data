@@ -124,6 +124,55 @@ def particle(noun,ending,open_ending):
     return ending if (ord(noun[-1])-ord("가")) % 28 else open_ending
 
 
+def disclosure_reason(t,body,move):
+    """Keep the status of a reported event and any documented late giveback."""
+    if not move or re.search(r"무관|부인|확인되지 않|장전|시간 ?외|사실이 아니|철회|신청 취소",body):
+        return None
+    lead,_,detail=body.partition(". ")
+    lead=lead.rstrip(".")
+    # A security incident may be explained only in the next sentence. Require
+    # the issuer's confirmation before naming the affected product or count.
+    if move<0 and re.search(r"(?:^|에도 )(?:해킹|사이버 공격) 소식에 (?:하락|급락|약세)$",lead):
+        names="|".join(ISSUERS[t])
+        leak=re.match(r"("+names+r")(?:은|는|이|가) [^.]{0,60}?(?:사이버 공격|해킹)으로 "
+                      r"([가-힣A-Za-z]{3,14}) ?(\d*) [^.]{1,42}? 등 (\d+)개 모델의 "
+                      r"(?:소스 ?)?코드가 유출됐다고 (?:발표|밝혔다)(?:[.]|$)",detail)
+        if leak:
+            issuer,model,version,count=leak.groups()
+            product=(model+" "+version).strip()
+            label=f"{product} 모델 {count}종 코드 유출"
+            if len(label)<=27:
+                where="클라우드 테스트 환경에 대한 " if "클라우드 테스트 환경" in leak[0] else ""
+                return label,(f"{issuer}{particle(issuer,'은','는')} {where}사이버 공격으로 "
+                              f"{product} 모델 {count}종의 코드가 유출됐다고 밝혔다. 보안 사고 소식이 주가에 부담이 됐다.")
+    # Customers considering competing products have not necessarily switched.
+    if t=="NVDA" and move<0:
+        report=re.fullmatch(r"(로이터|블룸버그)(?:가|이) (?:주요 )?고객사들이 (?:과거와 달리 )?"
+                            r"([가-힣A-Z]{2,6})의 (TPU|GPU)와 ([가-힣A-Z]{2,6})의 AI 반도체를 대안으로 검토"
+                            r"(?:하는 데 적극적이라고|하고 있다고) 보도하자 (?:하락|약세|급락)",lead)
+        if report:
+            outlet,first,chip,second=report.groups()
+            label=f"고객사, {first} {chip}·{second} 칩 대안 검토"
+            if len(label)<=28 and not {first,second}&{"엔비디아","NVDA"}:
+                return label,(f"{outlet}{particle(outlet,'은','는')} 엔비디아 고객사들이 {first}의 {chip}와 "
+                              f"{second}의 AI 반도체를 대안으로 검토하고 있다고 보도했다. "
+                              "경쟁 심화 우려가 주가에 부담이 됐다.")
+    # Filing an application is not regulatory approval. Use the project name
+    # from the filing clause, never figures or news from the next ticker.
+    if move>0:
+        filing=re.fullmatch(r"(?:미 |미국 )?연방통신위원회(?:\(FCC\))?에 (?:[^.]{1,85} )?"
+                            r"([가-힣A-Za-z]{2,12}) (구축|발사|운영|서비스) 승인을 신청하자 (?:상승|강세|급등)",lead)
+        if filing:
+            name,action=filing.groups()
+            project="달 통신망 " if "달 궤도 위성" in lead and "달 탐사" in detail else ""
+            label=f"{name} {action} 승인 신청"
+            why=f"미 연방통신위원회(FCC)에 {project}‘{name}’ {action} 승인을 신청했다는 소식에 주가가 올랐다."
+            if re.search(r"기술주 중심 매물 출회에 상승(?: ?폭)?(?:을)? (?:일부 |대부분 )?반납(?:[.]|$)",detail):
+                why+=" 이후 기술주에 매도 물량이 나오면서 상승 폭이 줄었다."
+            return label,why
+    return None
+
+
 def balanced_reason(body,move):
     """Keep both sides when the source explicitly describes a flat close."""
     if abs(move)>.30 or re.search(r"오보|사실무근|확인되지 않|무관|장전|시간 ?외",body):
@@ -136,6 +185,15 @@ def balanced_reason(body,move):
     if "전환" in body:
         return None
     clause=re.split(r"\.(?:\s|$)",body)[0]
+    # Only the offset is known. Do not turn encouraging news into the cause
+    # of a decline or invent an explanation for the initial weakness.
+    support=re.fullmatch(r"(?:약세를 보였|하락했)(?:으나|지만) ([가-힣A-Za-z0-9 ]{3,18}) "
+                         r"기대(?:감)?[도가] (?:유입되며|부각되며|커지며) (?:제한적인 등락|낙폭 제한)",clause)
+    if move<0 and support:
+        topic=support[1].strip()
+        return (f"{topic} 기대에 낙폭 제한",
+                f"장중 약세를 보였지만 {topic}에 대한 기대가 낙폭을 제한했다는 분석이다. "
+                "약세 자체의 원인은 확인되지 않았다.")
     match=re.fullmatch(r"(.{4,46}?)(?:에도 불구하고|에도) (.{4,48}?)(?:으?로|에 힘입어|에) "
                        r"(?:강|약)?보합(?:권)?(?:에서|에|으로)?(?: 등락| 마감|을 기록| 머물렀다)?(?:했다)?",clause)
     if not match:
@@ -360,7 +418,7 @@ def apply_reason(stock,notes,items,prior=None):
             if shared:
                 pair=shared_reason(t,body,move) or sentence_reason(t,name,body,move)
             else:
-                pair=reversal_reason(body,move) or specific_reason(t,body,move)
+                pair=disclosure_reason(t,body,move) or reversal_reason(body,move) or specific_reason(t,body,move)
                 if not pair and not wrong_direction(body.split(". ")[0],move):
                     pair=close_driver(t,[name+f"({move:+.2f}%)는 "+body])
                     if pair and ((move>=0 and "밀렸다" in pair[1]) or (move<0 and "증가" in pair[0])):

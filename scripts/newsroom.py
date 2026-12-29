@@ -11,6 +11,14 @@ NY = ZoneInfo("America/New_York")
 NAMES = {"GOOGL":r"구글|알파벳|제미나이", "AMZN":r"아마존|AWS",
          "NVDA":r"엔비디아|젠슨 황", "SPCX":r"스페이스 ?X|스타십|스타링크"}
 TOPICS = (
+    r"^(?=.*(?:구글|Google))(?=.*(?:수수료율|인하 수수료|결제 선택 프로그램|플레이 수수료))",
+    r"구글 해킹|^(?=.*(?:제미나이|제미니|구글|Google|Gemini|Alphabet|알파벳))(?=.*(?:유출|탈취|도난|해킹|해커|침입|복사|cyberattack|breach|hack(?:er|ed|ing)?\b|copied code|steals? .{0,24}code))(?=.*(?:모델|코드|AI|제미나이|Gemini|클라우드|code|model))",
+    r"루나링크|lunar\s?link|달.{0,10}(?:통신망|위성 ?통신|위성망|605기|초고속 인터넷)|605.satellite|moon satellite network",
+    r"^(?=.*(?:엔비디아|Nvidia|GPU))(?=.*(?:구글·AMD|구글과 AMD|Google and AMD|경쟁 (?:본격화|구도)|독주에 균열|경쟁 심화|추격 가속))",
+    r"^(?=.*(?:머스크|스페이스X|Musk|SpaceX))(?=.*(?:엔비디아|Nvidia|칩))(?=.*(?:같은 가격|특혜|할인|똑같은 가격|discount|consistent pricing))",
+    r"인하대병원.{0,24}(?:구글|워크스페이스|AI 협업)",
+    r"구글.{0,22}(?:장학금|1억(?:원| 원) 기부)",
+    r"계단.{0,14}(?:배달|배송) 로봇|(?:배송|배달) 로봇.{0,12}계단|stair.climbing.{0,15}robot",
     r"(?:제미나이|제미니|구글).{0,30}(?:암호 해독|안전장치|암호 해제)",
     r"웅진.{0,15}AWS.{0,15}(?:인증|전문성|인정)",
     r"(?:차노스|Chanos).{0,35}(?:공매도|short)|(?:공매도|short).{0,35}(?:차노스|Chanos)",
@@ -69,7 +77,7 @@ def tidy(title):
     return re.sub(r"\((?:GOOGL|AMZN|NVDA|SPCX)\)", "", title).strip()
 
 def korean_feed(t,day,fetch):
-    queries={"GOOGL":("구글 AI","알파벳 구글"), "AMZN":("아마존 주가","아마존 AWS","아마존","아마존 배송 규제"),
+    queries={"GOOGL":("구글 AI","알파벳 구글","구글"), "AMZN":("아마존 주가","아마존 AWS","아마존","아마존 배송 규제"),
              "NVDA":("엔비디아 주가","엔비디아 AI"), "SPCX":("스페이스X","스타링크")}
     results=[]
     for query in queries[t]:
@@ -96,9 +104,11 @@ def feed_query(t,day,fetch,query):
             continue
         src=item.findtext("source") or "뉴스"
         title=tidy((item.findtext("title") or "").removesuffix(" - "+src))
-        if not re.search(NAMES[t],title[:28]) or re.search(NOISE+"|뉴욕증시|종합지수|서학개미|포토|영상|주식 추천|월가 영수증",title):
+        if not re.search(NAMES[t],title[:40]) or re.search(NOISE+"|뉴욕증시|종합지수|서학개미|포토|영상|주식 추천|월가 영수증",title):
             continue
-        if t=="AMZN" and not re.search("아마존[,은이의과·]|아마존닷컴|아마존 (?:제휴|실적|배송|물류|매출|투자|클라우드|규제|지분|소송|이사회)|AWS.{0,25}(?:계약|사업|협력|투자|지원|육성|제휴)",title):
+        if t=="AMZN" and not re.search("아마존[,은이의과·]|아마존닷컴|아마존 (?:제휴|실적|배송|물류|매출|투자|클라우드|규제|지분|소송|이사회|프라임|로봇|우주|위성|AI|자체|웹서비스|쇼핑|고객|드론|주문|중계|데이터센터)|AWS.{0,25}(?:계약|사업|협력|투자|지원|육성|제휴|고객|출시|공개|도입|매출|성장)",title):
+            continue
+        if re.search(r"(?: 외| 外|등 주요주)$|^개장 ?전 특징주|(?:주가|주식) 전망[: ]",title):
             continue
         if re.search(r"\d+(?:\.\d+)?%[^…]{0,12}(?:급락|급등|하락|상승|털렸)|주가.{0,8}\d+(?:\.\d+)?%|싹쓸이|물타기|\[.+\]$|협력사|인수 및 인계",title):
             continue
@@ -157,8 +167,11 @@ def priority(t,title):
     native=12<=len(title)<=55 and len(re.findall("[가-힣]",title))>=8
     relevant=bool(re.search("실적|투자의견|목표주가|수출|규제|법원|반도체|수주|계약|발사|합병|칩|sales|court|legal|deal|launch|earnings",title,re.I))
     # A vendor selling on Amazon or a Google advertiser is rarely the issuer.
-    indirect=not primary and bool(re.search(r"아마존 (?:매출|입점|판매)|구글 광고 운영|AWS.{0,16}(?:인증|전문성)|인턴십 협약|공급사에",title))
-    return 5*actionable+3*primary+2*event+lead+3*native+4*relevant-5*clickbait-10*indirect
+    indirect=not primary and bool(re.search(r"아마존 (?:매출|입점|판매)|구글 광고 운영|AWS.{0,16}(?:인증|전문성)|인턴십 협약|공급사에|병원.{0,10}구글|구글 플레이 인기 게임",title))
+    core=bool(re.search(r"코드 (?:유출|도난|탈취)|매출 증가|대안.{0,8}검토|경쟁 (?:심화|본격화)|수수료|과징금|승인 신청|투자의견|최선호주|계약 체결|보안 사고",title))
+    stale=bool(re.search(r"프리마켓|시간 ?외|개장 전|장전 |장중 한때",title))
+    other=any(symbol!=t and re.match(names,title) for symbol,names in NAMES.items())
+    return 5*actionable+3*primary+2*event+lead+3*native+4*relevant+6*core-5*clickbait-10*indirect-8*stale-15*other
 
 def faithful(text,source):
     if re.search(NOISE,text) or re.search(r"[A-Za-z]{4,}\s+[A-Za-z]{3,}|\b(?:GOOGL|AMZN|SPCX|NVDA)\b|규제 법원|법원 차지",text):
