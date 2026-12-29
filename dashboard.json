@@ -1,11 +1,11 @@
 {
   "day": "2026-12-29",
-  "at": "2026-12-29T21:19:28+00:00",
+  "at": "2026-12-29T21:40:48+00:00",
   "idx": [
     {
       "name": "S&P500",
-      "close": null,
-      "pct": null
+      "close": 7393.4,
+      "pct": -0.34
     },
     {
       "name": "나스닥",
@@ -78,13 +78,15 @@
     }
   ],
   "mood": {
-    "sum": "미국 10년물 국채금리가 5.06까지 상승한 가운데 10월 FHFA 주택가격지수는 전월 대비 -0.6%로 시장 예상치를 하회.\n양자컴퓨팅·희토류 관련주 강세 및 업종별 차별화\n중동 에너지 공급 리스크 및 쿠바 갈등 리스크",
-    "up": "⑤ 양자컴퓨팅·희토류 관련주 강세 및 업종별 차별화 • 장중 양자컴퓨팅과 희토류 관련주가 각각 평균 6.56%, 6.58% 상승했다.\n양자컴퓨팅·희토류 관련주 강세",
-    "down": "",
-    "head": "미국 10년물 국채금리 상승"
+    "sum": "국채금리 상승, 메모리 가격 전망, AI 규제, 연말 수급 전일\nS&P500 지수는 전일 대비 -0.34%인 7,393.40에 마감했다.\n관심 종목 4개 중 1개가 올랐고 3개가 내렸다.",
+    "up": "세일즈포스, 서비스나우, 팔란티어는 반도체 중심의 매물 확대에도 순환매 유입되며 소프트웨어 업종 대부분 강세를 보였다.\n온다스는 무인지상차량과 무인항공기를 통합한 아이언웨이브 시스템과 관련해 1,500만 달러 규모의 추가 주문을 확보하자 상승했다.",
+    "down": "인텔, ARM, 마벨테크, 퀄컴도 동반 하락했다.\n마이크론은 트렌드포스가 내년 1분기 범용 DRAM 계약가격 상승률이 전분기 대비 3~8%에 그칠 것으로 전망하자 하락했다.\n중국 광모듈 업체들의 가격 인상설에도 코히런트, 루멘텀등 광통신 기업들도 부진했다.",
+    "head": "국채금리 상승"
   },
   "marketSources": [
-    "https://t.me/insidertracking/72708",
+    "https://t.me/ehdwl/11444",
+    "https://t.me/ehdwl/11445",
+    "https://t.me/ehdwl/11446",
     "https://t.me/insidertracking/72711"
   ],
   "econ": [],
@@ -199,10 +201,10 @@
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9CY0pqUGVMelZ0SXd4cUdZRmgwRnR4dTVQRnZ2WXA3R0hJZDVfRHVYZTdkTDNtTEc1YWZpRjlyYy1DclVGbW54N2dOOUxKa29ZX3E00gFYQVVfeXFMTmd4N25DbVdOREphOXpMRWRSVmFsU3UxU1lBR2ZfWG9oY2tva0thOTRDaHV3MGt6ZFhoRVQ4RUVTLUJFR0lvd2JLekNobzd5bW9HM3FlTzUtdA?oc=5",
-      "src": "토큰포스트",
-      "title": "머스크, 스페이스X 엔비디아 칩 할인설 반박"
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9PUDVZT25ydHNxLVlUc2pwV3FmdENtN1M0NEpNQi1lUmVTWEtqdmM1RktBU3RSVVgwa0pLVXktYVkzM3RBUDdMQVdaY0UzX0J2M3NsSUc0YmVNQ1BmeGR1aDdMRXZ6SDg?oc=5",
+      "src": "제민일보",
+      "title": "머스크 “스페이스X도 엔비디아 칩 같은 가격”…특별 대우 보도 일축"
     }
   ],
-  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 경제지표 미수신 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인, 하락 요인 · 확인된 뉴스 19건"
+  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 경제지표 미수신 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인 · 확인된 뉴스 19건"
 }
