@@ -1,6 +1,6 @@
 {
   "day": "2026-12-29",
-  "at": "2026-12-29T21:40:48+00:00",
+  "at": "2026-12-29T22:01:25+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -129,15 +129,15 @@
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRTN4eHhwRWJPMlQteHA4N3licndtVHBwYWJTc19UbWRKdGMtWUYyV2diTzNoNnpHMUN3U2hJbDRDUFNvYzdZWlNtVFBzLXFLSEFXcXVxT1RHNWRkRjVfU0sxckdtUGRfSGpaeWtFMF9Xb0Z4c3Q4MGhzaVNxWXJmZHdMQUU?oc=5",
-      "src": "글로벌이코노믹",
-      "title": "구글 제미나이가 뚫렸다…AI 해킹 일파만파"
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBCb2Y3ZkNqOHNxWG82RnNRR2JsWWJ5T3lZMW90WXREeUlja1NWRGIwaWd2Ymh1emU3TkNTWEstbVlTNU5GT2N5S2lpTEo5c0wzQmRXYzFUSUhEQVJOOVZhd2tnaHpwYjJkZndWSWptMzE?oc=5",
+      "src": "연합인포맥스",
+      "title": "구글, 해킹에 제미나이 코드 뚫렸다…빅테크 첫 AI 기술 유출"
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2RWNyMTc5dlhPekE0dmFRVmQ1dTk1VEYwQUlQWnRmTXhaaTdDUDEtWi1IVlZmckFqd1lnVWtOY2p3Rzg2VXltdDZGYW9OMGVadWc?oc=5",
-      "src": "매일경제 마켓",
-      "title": "구글, 성탄절 해킹으로 '제미나이 4' 코드 유출…FBI 수사 착수"
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRTN4eHhwRWJPMlQteHA4N3licndtVHBwYWJTc19UbWRKdGMtWUYyV2diTzNoNnpHMUN3U2hJbDRDUFNvYzdZWlNtVFBzLXFLSEFXcXVxT1RHNWRkRjVfU0sxckdtUGRfSGpaeWtFMF9Xb0Z4c3Q4MGhzaVNxWXJmZHdMQUU?oc=5",
+      "src": "글로벌이코노믹",
+      "title": "구글 제미나이가 뚫렸다…AI 해킹 일파만파"
     },
     {
       "t": "AMZN",
@@ -155,7 +155,7 @@
       "t": "AMZN",
       "url": "https://finnhub.io/api/news?id=ec02520114c3bb685a478969ea42534d507ee46ef42490b1e84d0f3bae4af713",
       "src": "Benzinga",
-      "title": "엔비디아 대체 제품 고객 수 증가, 경쟁사 대응 필요"
+      "title": "엔비디아 대응 전략, 고객 기반 위협"
     },
     {
       "t": "NVDA",
@@ -201,9 +201,9 @@
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9PUDVZT25ydHNxLVlUc2pwV3FmdENtN1M0NEpNQi1lUmVTWEtqdmM1RktBU3RSVVgwa0pLVXktYVkzM3RBUDdMQVdaY0UzX0J2M3NsSUc0YmVNQ1BmeGR1aDdMRXZ6SDg?oc=5",
-      "src": "제민일보",
-      "title": "머스크 “스페이스X도 엔비디아 칩 같은 가격”…특별 대우 보도 일축"
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9CY0pqUGVMelZ0SXd4cUdZRmgwRnR4dTVQRnZ2WXA3R0hJZDVfRHVYZTdkTDNtTEc1YWZpRjlyYy1DclVGbW54N2dOOUxKa29ZX3E00gFYQVVfeXFMTmd4N25DbVdOREphOXpMRWRSVmFsU3UxU1lBR2ZfWG9oY2tva0thOTRDaHV3MGt6ZFhoRVQ4RUVTLUJFR0lvd2JLekNobzd5bW9HM3FlTzUtdA?oc=5",
+      "src": "토큰포스트",
+      "title": "머스크, 스페이스X 엔비디아 칩 할인설 반박"
     }
   ],
   "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 경제지표 미수신 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인 · 확인된 뉴스 19건"
