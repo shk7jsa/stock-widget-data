@@ -11,6 +11,9 @@ NY = ZoneInfo("America/New_York")
 NAMES = {"GOOGL":r"구글|알파벳|제미나이", "AMZN":r"아마존|AWS",
          "NVDA":r"엔비디아|젠슨 황", "SPCX":r"스페이스 ?X|스타십|스타링크"}
 TOPICS = (
+    r"(?:제미나이|제미니|구글).{0,30}(?:암호 해독|안전장치|암호 해제)",
+    r"웅진.{0,15}AWS.{0,15}(?:인증|전문성|인정)",
+    r"(?:차노스|Chanos).{0,35}(?:공매도|short)|(?:공매도|short).{0,35}(?:차노스|Chanos)",
     r"(?:우크라|Ukraine).{0,35}(?:드론|속도 제한|통신 제한|스타실드|접속 차단|speed cap|drone)|(?:스타실드|드론|속도 제한|접속 차단|speed cap|drone).{0,35}(?:우크라|Ukraine)",
     r"메가스피드|mega ?speed",
     r"스페이스 ?X.{0,30}(?:칩|반도체).{0,20}(?:구매|주문|조원)|엔비디아.{0,18}(?:칩|반도체).{0,18}(?:구매|주문)|SpaceX.{0,25}(?:chip|Nvidia).{0,15}(?:deal|plan|spend)",
@@ -87,7 +90,7 @@ def feed_query(t,day,fetch,query):
     for item in items:
         try:
             stamp=parsedate_to_datetime(item.findtext("pubDate"))
-            if stamp.astimezone(NY).date()!=d or stamp>datetime.now(NY):
+            if not stamp.tzinfo or stamp.astimezone(NY).date()!=d or stamp>datetime.now(NY):
                 continue
         except (AttributeError,TypeError,ValueError):
             continue
@@ -101,7 +104,7 @@ def feed_query(t,day,fetch,query):
             continue
         if len(re.findall("[가-힣]",title))<9 or len(title)>55:
             continue
-        result.append((title.removesuffix("(종합)").strip(),src,item.findtext("link")))
+        result.append((title.removesuffix("(종합)").strip(),src,item.findtext("link"),None,stamp.isoformat()))
     return result
 
 def canonical(url):
@@ -117,6 +120,10 @@ def canonical(url):
 def similar(t,a,b):
     if any(re.search(p,a,re.I) and re.search(p,b,re.I) for p in TOPICS):
         return True
+    # A wire story may spell out a multiplier or add a regional qualifier.
+    def normalize(s):
+        return re.sub(r"(?<![\d.])(?:두|2) ?배","두배",s).replace("·"," ")
+    a,b=normalize(a),normalize(b)
     def key(s):
         stripped=re.sub(NAMES[t]+r"|주가|관련|시장|전망|"+t,"",s,flags=re.I)
         return re.sub(r"[^a-z0-9가-힣]","",stripped.lower())
@@ -129,6 +136,9 @@ def similar(t,a,b):
         return {word for word in words if len(word)>=2 and word not in {"시장","주가","전망","관련","기업","기대","발표"}}
     left,right=terms(a),terms(b)
     common=len(left&right)
+    if common>=4 and re.match(r"[가-힣]{3,}",a) and re.split("[ ,]",a)[0]==re.split("[ ,]",b)[0]:
+        if {"매출","두배"}<=left&right and len((left&right)-{"매출","두배","성장","증가","미국"})>=1:
+            return True
     if common>=3 and common>=.65*min(len(left),len(right)):
         return True
     if x==y or SequenceMatcher(None,x,y).ratio()>=.68:
@@ -146,7 +156,9 @@ def priority(t,title):
     primary=bool(re.match(r"(?:S&P,? )?(?:"+NAMES[t]+r")",title))
     native=12<=len(title)<=55 and len(re.findall("[가-힣]",title))>=8
     relevant=bool(re.search("실적|투자의견|목표주가|수출|규제|법원|반도체|수주|계약|발사|합병|칩|sales|court|legal|deal|launch|earnings",title,re.I))
-    return 5*actionable+3*primary+2*event+lead+3*native+4*relevant-5*clickbait
+    # A vendor selling on Amazon or a Google advertiser is rarely the issuer.
+    indirect=not primary and bool(re.search(r"아마존 (?:매출|입점|판매)|구글 광고 운영|AWS.{0,16}(?:인증|전문성)|인턴십 협약|공급사에",title))
+    return 5*actionable+3*primary+2*event+lead+3*native+4*relevant-5*clickbait-10*indirect
 
 def faithful(text,source):
     if re.search(NOISE,text) or re.search(r"[A-Za-z]{4,}\s+[A-Za-z]{3,}|\b(?:GOOGL|AMZN|SPCX|NVDA)\b|규제 법원|법원 차지",text):

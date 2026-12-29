@@ -112,7 +112,7 @@ class RecoveryTests(unittest.TestCase):
             return stock,[]
         with TemporaryDirectory() as tmp, patch.dict(os.environ,{"PREVIEW":"false","GITHUB_EVENT_NAME":"schedule"}), \
              patch.object(build,"target",Path(tmp)/"dashboard.json"), patch.multiple(build,now=NOW,chart=lambda t:(DAY,dict(close=120,pct=.84)),
-                            telegram=lambda c:[],collect=collect,fin=lambda p:None,
+                            telegram=lambda c:[],collect=collect,fin=lambda p:None,find_stories=lambda *a:{},
                             analyze=lambda *a,**kw:(dict(head="증시 마감",sum="",up="",down=line),[])), \
              patch("economy.economic_rows",return_value=[dict(name="GDP 성장률",act="4.3%")]):
             build.target.write_text(json.dumps(dict(day="2026-12-22",news=[dict(title="전날 기사")])))

@@ -121,6 +121,26 @@ async function tap(id){
   assert.equal(urls.filter(u=>u.includes("interval=1m")).length,2)
   for(const v of ["7,001.00","24,001.00","$48,001","8°"])assert(labels.some(x=>x.includes(v)),v)
   assert.deepEqual(JSON.parse(store.get("docs/stock-board-v1.json")).idx,fixture.idx)
+  // Replace a same-session partial feed even if every stock already has text.
+  const cached=structuredClone(fixture)
+  cached.at=new Date(Date.parse(fixture.at)-60000).toISOString()
+  cached.stocks.forEach((stock,i)=>{
+    stock.whyKind=i%2?"context":"unconfirmed"
+    stock.short=i%2?"관련 소식 · 이전 기사":"마감 원인 미확인"
+    stock.why="이전 기사의 요약"
+  })
+  store.delete("docs/stock-board-v1.json.good")
+  store.set("docs/stock-board-v1.json",JSON.stringify(cached))
+  await tap("refresh")
+  for(const stock of fixture.stocks){
+    assert(labels.includes("📌 "+stock.short))
+    await tap(stock.t)
+    assert(labels.includes("📌 "+stock.why))
+    assert(!labels.includes("📌 이전 기사의 요약"))
+    assert.equal(links.length,5)
+    await tap("home")
+  }
+  console.log("Passed: a corrected feed replaces all four cached summaries and details")
   // The screenshot case. A direct price-only cache exists before the
   // delayed report gets published. The button must replace it on the same day.
   const path="docs/stock-board-v1.json"

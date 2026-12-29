@@ -16,6 +16,7 @@ from email.utils import parsedate_to_datetime
 
 from newsroom import korean_feed, priority, similar, tidy, canonical, NOISE
 from drivers import apply_reason, ready
+from driver_sources import Story, enrich, find_stories, in_session
 from editor import analyze, translated_news, complete_section, supplement, headline, SECTIONS
 
 NY = ZoneInfo("America/New_York")
@@ -196,11 +197,14 @@ def telegram(channel):
         if not stamp or not msg:
             continue
         try:
-            post_day=dt.datetime.fromisoformat(stamp[1]).astimezone(NY).date().isoformat()
+            posted=dt.datetime.fromisoformat(stamp[1])
+            if not posted.tzinfo or posted>now:
+                continue
+            posted=posted.astimezone(NY)
         except ValueError:
             continue
-        if post_day == day:
-            out.append((clean(msg[1])[:6000], channel, "https://t.me/"+part.split('"')[0]))
+        if str(posted.date()) == day:
+            out.append((clean(msg[1])[:6000], channel, "https://t.me/"+part.split('"')[0], posted))
     return out
 
 
@@ -276,17 +280,56 @@ def collect(t):
     candidates = optional(t+" Korean feed",korean_feed,[],t,day,fetch)
     items = fin(f"company-news?symbol={t}&from={day}&to={now.date()}")
     for n in items if isinstance(items,list) else []:
-        if (isinstance(n,dict) and n.get("datetime") and optional(t+" news date",date,None,n["datetime"])==day
+        if (isinstance(n,dict) and type(n.get("datetime")) in (float,int) and n["datetime"]<=now.timestamp()
+                and optional(t+" news date",date,None,n["datetime"])==day
                 and all(isinstance(n.get(k),str) for k in ("headline","url"))):
-            candidates.append((n.get("headline"),n.get("source"),n.get("url"),n.get("summary")))
+            candidates.append((n["headline"],n.get("source"),n["url"],n.get("summary"),
+                               dt.datetime.fromtimestamp(n["datetime"],NY).isoformat()))
     rss = fetch(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US",raw=True)
     try:
         for n in ET.fromstring(rss or "").iter("item"):
-            if date(parsedate_to_datetime(n.findtext("pubDate")).timestamp())==day:
-                candidates.append((n.findtext("title"),"Yahoo Finance",n.findtext("link"),n.findtext("description")))
+            stamp=parsedate_to_datetime(n.findtext("pubDate"))
+            if stamp.tzinfo and stamp<=now and date(stamp.timestamp())==day:
+                candidates.append((n.findtext("title"),"Yahoo Finance",n.findtext("link"),
+                                   n.findtext("description"),stamp.isoformat()))
     except (ET.ParseError,ValueError,TypeError,AttributeError,OverflowError,OSError):
         pass
     return stock, candidates
+
+
+def fill_drivers(stocks, notes, packs):
+    """Read the original feeds before headline translation, ranking or truncation."""
+    gaps=[s for s in stocks if s.get("pct") and s.get("close")
+          and (not ready(s) or s.get("whyKind")=="market")]
+    if not gaps:
+        return []
+    cutoff=closing_hour(dt.date.fromisoformat(day))
+    wanted={s["t"]:s["pct"] for s in gaps}
+    found=optional("stock coverage",find_stories,{},wanted,day,now,cutoff,fetch)
+    raw={s["t"]:items for s,items in packs}
+    linked=[]
+    for stock in gaps:
+        t=stock["t"]
+        stories=list(found.get(t,[]))
+        for item in raw.get(t,[]):
+            if len(item)!=5:
+                continue
+            title,source,url,summary,stamp=item
+            if not (isinstance(title,str) and isinstance(url,str) and in_session(stamp,day,now,cutoff)):
+                continue
+            text=clean(summary) if isinstance(summary,str) else ""
+            stories.append(Story(title,text[:1100],url,str(source or "뉴스")[:17],day))
+        article=optional(t+" attribution",enrich,None,stock,notes,stories)
+        if t=="GOOGL" and not ready(stock) and any(
+                re.search(r"(?:구글|알파벳|GOOG)\s*\([+-]",text) for text,_ in notes):
+            # Only consult the Class C quote if direct evidence is unavailable.
+            # Its price and move never replace the widget's Class A quote.
+            when,quote_c=optional("GOOG corroboration",quote_for,(None,{}),"GOOG")
+            if when==day and quote_c.get("close"):
+                optional("Alphabet attribution",enrich,None,stock,notes,[],quote_c.get("pct"))
+        if article and headline(article["title"]):
+            linked.append(article)
+    return linked
 
 
 def main():
@@ -321,8 +364,11 @@ def main():
     # Preserve the entire closing note, including tickers near the end. A weekly
     # outlook or the Korean market recap is not a US stock closing explanation.
     excluded=r"한국 증시 관련|주간 변화요인|주간 전망|개장 전 주요"
-    company_notes=[(v,u) for v,c,u in posts if c=="ehdwl" and not re.search(excluded,v[:60])]
-    posts=[(text,channel,url) for text,channel,url in posts if not re.search(excluded,text[:60])]
+    cutoff=closing_hour(dt.date.fromisoformat(day))
+    company_notes=[(v,u) for v,c,u,stamp in posts if c=="ehdwl" and stamp.hour>=cutoff
+                   and not re.search(excluded,v[:60])]
+    stamps={u:stamp.isoformat() for _,_,u,stamp in posts}
+    posts=[(text,channel,url) for text,channel,url,_ in posts if not re.search(excluded,text[:60])]
     market_posts=[p[0] for p in posts if re.search(r"미 증시|미국 증시|특징 종목|미국장|뉴욕증시|나스닥",p[0])]
     market_posts.sort(key=lambda text: (not bool(re.search(r"미 증시|특징 종목",text[:40])), -len(text)))
     market_posts.extend(text for text,channel,url in posts if channel=="ehdwl"
@@ -341,7 +387,7 @@ def main():
             bracket=re.search(r"\[([^\]]{12,110})\]",text)
             lead=tidy(bracket[1] if bracket else re.sub(r"^[^가-힣a-zA-Z0-9]+","",text).split(" - ")[0])
             if len(lead)<=125 and re.search(t+"|"+pattern,lead,re.I):
-                related.append((lead,channel,url))
+                related.append((lead,channel,url,None,stamps[url]))
         candidates=sorted(related+items,key=lambda x:-priority(t,x[0] or ""))
         for title,src,url,*extra in candidates:
             if title and re.search(t+"|"+pattern,title,re.I) and url and canonical(url) and canonical(url) not in seen:
@@ -351,7 +397,10 @@ def main():
                 match=re.search(t+"|"+pattern,title,re.I)
                 snippet=title[max(0,match.start()-35):match.start()+185] if len(title)>220 else title
                 item=dict(t=t,title=snippet,src=(src or "뉴스")[:17],url=url)
-                if extra and extra[0]:
+                # A story published before the NY open may describe yesterday's
+                # move. Keep it for reading, never as proof of today's close.
+                item["driver_eligible"]=len(extra)>1 and in_session(extra[1],day,now,close_hour=None)
+                if extra and isinstance(extra[0],str) and extra[0]:
                     summary=clean(extra[0])
                     summary=summary.removeprefix(title).strip()
                     if summary:
@@ -400,7 +449,13 @@ def main():
         prior=posted.get(s["t"]) if same else None
         if copy is None or prior or not ready(s):
             apply_reason(s,company_notes,articles,prior)
-    news=translated_news(news,titles,old.get("news",[]) if same else [])
+    evidence=optional("additional coverage",fill_drivers,[],stocks,company_notes,packs)
+    # A verified article remains accessible in already-installed widgets, even
+    # when its original question headline wasn't eligible for the reading list.
+    previous_news=old.get("news",[]) if same else []
+    urls={(s["t"],u) for s in stocks for u in (s.get("whySources") or [])}
+    evidence.extend(n for n in previous_news+news if (n["t"],n["url"]) in urls and headline(n["title"]))
+    news=translated_news(evidence+news,[n["title"] for n in evidence]+titles,previous_news)
     if same and not complete_section(mood["sum"]) and old.get("mood",{}).get("head"):
         mood["head"]=old["mood"]["head"]
     for k in SECTIONS:
