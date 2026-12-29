@@ -1,0 +1,37 @@
+name: Presentation checks
+on:
+  pull_request:
+    paths:
+      - '.claude/skills/cinematic-presentation/**'
+      - '.github/workflows/presentation-check.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check the generator and create an isolated starter
+        working-directory: .claude/skills/cinematic-presentation
+        run: |
+          python3 -m unittest discover -s tests
+          python3 scripts/scaffold.py "$RUNNER_TEMP/talk"
+          python3 scripts/audit_deck.py "$RUNNER_TEMP/talk/index.html"
+      - name: Build and check the static export
+        run: |
+          cd "$RUNNER_TEMP/talk"
+          npm ci --no-audit --no-fund
+          npm run build
+          test -s out/index.html
+          test -s out/presentation-runtime.js
+          test -s out/media/cover.mp4
+          grep -q 'data-slide' out/index.html

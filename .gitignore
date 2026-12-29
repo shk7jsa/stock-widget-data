@@ -1,0 +1,4 @@
+# Local slide decks include notes, source references and media.
+/presentation/
+/presentation-[0-9]*/
+/.claude/skills/cinematic-presentation/**/__pycache__/
