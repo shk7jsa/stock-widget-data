@@ -1,6 +1,6 @@
 {
   "day": "2026-12-29",
-  "at": "2026-12-29T21:03:11+00:00",
+  "at": "2026-12-29T21:19:28+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -16,23 +16,21 @@
   "stocks": [
     {
       "t": "GOOGL",
-      "pc": 0.97,
+      "pc": 0.96,
       "event": "",
-      "short": "관련 소식 · 제미나이 팝업 수익금 1억원 기부",
-      "why": "당일 주요 보도는 ‘제미나이 팝업 수익금 1억원 기부’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "short": "마감 원인 미확인",
+      "why": "당일 마감 해설에서 주가에 영향을 준 구체적인 요인을 확인하지 못했다.",
       "close": 285.55,
       "low": 284.55,
       "high": 290.4,
       "chg": -4.61,
       "pct": -1.59,
-      "whyKind": "context",
-      "whySources": [
-        "https://news.google.com/rss/articles/CBMigAFBVV95cUxONmQzNkNiX3FvN1BQZldJbEtQVURjT2hlUWwyTDFTYXRoOWdwOTc4NldVMEoxcDNNMzliYk1SSFFiemc0ZE1oUENweHpUQzJXaS04el93NFZOa09fZ3JrdmI1Mkd3R0FWaVR5T3B6REl0QWRzWXJidVdVb3d0Mm56dw?oc=5"
-      ]
+      "whyKind": "unconfirmed",
+      "whySources": []
     },
     {
       "t": "AMZN",
-      "pc": 0.59,
+      "pc": 0.58,
       "event": "",
       "short": "관련 소식 · 계단 오르는 배달 로봇 시험 재개",
       "why": "당일 주요 보도는 ‘계단 오르는 배달 로봇 시험 재개’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
@@ -48,10 +46,10 @@
     },
     {
       "t": "NVDA",
-      "pc": 0.68,
+      "pc": 0.66,
       "event": "",
-      "short": "관련 소식 · 중국 시장 변수에도 AI 성장 전략 지속",
-      "why": "당일 주요 보도는 ‘중국 시장 변수에도 AI 성장 전략 지속’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "short": "관련 소식 · 엔비디아 중심 AI 반도체 시장에 변화 조짐",
+      "why": "당일 주요 보도는 ‘엔비디아 중심 AI 반도체 시장에 변화 조짐’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
       "close": 140.11,
       "low": 139.33,
       "high": 143.15,
@@ -59,12 +57,12 @@
       "pct": -1.23,
       "whyKind": "context",
       "whySources": [
-        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBETzlUUnNvd19YVGp2aGs3UjhfZXhWSmx6UFQ3M3llbWltOV9uR0NfaGI5RVdrdWNkaGhaYXpOUHRYd0Y1Z0JuNHBUS29BbDVvSFMzVUJ1ckxJbVBQZVRGMHp3SmNJUmM?oc=5"
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBzMGFGaTd4Uy1XQnN0ZGMzM3A4YnhIOERuZmlWQURUZ0M4aktpVU9GbFlZVndtampvcmNIQWdnMWYxcEd4SGRZcVZaZGxucGw3Z0RwM1pXSUpqSEVwWlBZWnozX0FTUUU?oc=5"
       ]
     },
     {
       "t": "SPCX",
-      "pc": 0.53,
+      "pc": 0.54,
       "event": "",
       "short": "관련 소식 · 달 통신 위성망 루나링크 FCC 승인 신청",
       "why": "당일 주요 보도는 ‘달 통신 위성망 루나링크 FCC 승인 신청’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
@@ -80,20 +78,17 @@
     }
   ],
   "mood": {
-    "sum": "",
-    "up": "",
+    "sum": "미국 10년물 국채금리가 5.06까지 상승한 가운데 10월 FHFA 주택가격지수는 전월 대비 -0.6%로 시장 예상치를 하회.\n양자컴퓨팅·희토류 관련주 강세 및 업종별 차별화\n중동 에너지 공급 리스크 및 쿠바 갈등 리스크",
+    "up": "⑤ 양자컴퓨팅·희토류 관련주 강세 및 업종별 차별화 • 장중 양자컴퓨팅과 희토류 관련주가 각각 평균 6.56%, 6.58% 상승했다.\n양자컴퓨팅·희토류 관련주 강세",
     "down": "",
-    "head": "시장 상황 개요"
+    "head": "미국 10년물 국채금리 상승"
   },
-  "marketSources": [],
+  "marketSources": [
+    "https://t.me/insidertracking/72708",
+    "https://t.me/insidertracking/72711"
+  ],
   "econ": [],
   "news": [
-    {
-      "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONmQzNkNiX3FvN1BQZldJbEtQVURjT2hlUWwyTDFTYXRoOWdwOTc4NldVMEoxcDNNMzliYk1SSFFiemc0ZE1oUENweHpUQzJXaS04el93NFZOa09fZ3JrdmI1Mkd3R0FWaVR5T3B6REl0QWRzWXJidVdVb3d0Mm56dw?oc=5",
-      "src": "이데일리",
-      "title": "구글, 제미나이 팝업 수익금 1억원 기부…대학생 50명 지원"
-    },
     {
       "t": "AMZN",
       "url": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxQZ0FyNjFBWHUwRDN5VEVkaUZobzFfTWpjb09reGtCY2l4bXdqSWhBaVZDOVRsUG1OSjVRcG5NUDc2MEJ2cngyWjUwTXVHQ3hCS2tMcWpFMzByZTNtQmEyQllWTUtYdzkxMlpuU29RYWplQnc3NThUeVZoUzE2UTJzZkY4R01IYjVZYnBjZGR6eHBaVVRwcGtzdjI1WUN4NEVpQ0dfS25GZUFPRWRqaklwSXdyY08xdXoyZFdKeXFobGhDS3VrMVJBNl9adWRsbml1eXV5Z3o3WGRnYVBnbEk2dm5rMTcwMFRPdVpFTU5RYmlaSHlLTmxtVzZXMU0tWmx0R0E2VEctSDVvd1pXZ2ZDcFZxYkdDYlZjRFNqZFdsNTc1U2VvT2QwUzVRZlUyNlY1WTZYTUpuQXV5N2FwMVpCdFR1YS1OV1YxbmxabkZsM0NyQzZTODY5U1pfcUVKaUdvUmVYWjg3MUlxeWFSNXNOVDRpY2c3UFpHYnpmbHltXzRWZXB2eG1OQzY1emhXcTdXOGppT19zMjFFZGtPM1pQbXItLXAxcjk0eDZR?oc=5",
@@ -101,16 +96,16 @@
       "title": "아마존, 계단 오르는 배달 로봇 시험 재개…배송 방식 바뀌나"
     },
     {
-      "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBETzlUUnNvd19YVGp2aGs3UjhfZXhWSmx6UFQ3M3llbWltOV9uR0NfaGI5RVdrdWNkaGhaYXpOUHRYd0Y1Z0JuNHBUS29BbDVvSFMzVUJ1ckxJbVBQZVRGMHp3SmNJUmM?oc=5",
-      "src": "제민일보",
-      "title": "엔비디아, 중국 시장 변수에도 AI 성장 전략 지속…데이터센터 수요 주목"
-    },
-    {
       "t": "SPCX",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLTdvMEJPNHJ0NjZUc2VfTEFvcHZ4WlBlVWNJYy01dHRxdnl2NUg1cE5pTTQ4emFhem5iVWFJbVotS2lCOFA1SFU2V2VqS09Yc0hqRXAwVkxEdHVwUUdsM0J5TDRIQm5fbW9VQlZULUNwdHZYdDZ2QjF0ZjhWbGpUc1JkU2ZwNEQweHBKQ0NrdmdaQms?oc=5",
       "src": "데일리바이트",
       "title": "스페이스X, 달 통신 위성망 루나링크 FCC 승인 신청"
+    },
+    {
+      "t": "NVDA",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBzMGFGaTd4Uy1XQnN0ZGMzM3A4YnhIOERuZmlWQURUZ0M4aktpVU9GbFlZVndtampvcmNIQWdnMWYxcEd4SGRZcVZaZGxucGw3Z0RwM1pXSUpqSEVwWlBZWnozX0FTUUU?oc=5",
+      "src": "제민일보",
+      "title": "엔비디아 중심 AI 반도체 시장에 변화 조짐…구글·AMD 추격 가속"
     },
     {
       "t": "GOOGL",
@@ -126,15 +121,21 @@
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2RWNyMTc5dlhPekE0dmFRVmQ1dTk1VEYwQUlQWnRmTXhaaTdDUDEtWi1IVlZmckFqd1lnVWtOY2p3Rzg2VXltdDZGYW9OMGVadWc?oc=5",
-      "src": "매일경제 마켓",
-      "title": "구글, 성탄절 해킹으로 '제미나이 4' 코드 유출…FBI 수사 착수"
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQb09uNGRxeFZFYVVBNlQ2YklwOGNOUTdZVk5zU0luQmpsdktOXzlSelBsYVpvNC00dWRDOXNjOFVtVFhWaWw0SDFMaDVKRXJROUdiMmxOaVl6d25pcDlsa1RxLWdtSEJTemNfTENISjRkZ0lhSHJVS2tibTgtaGk3c0p5TFhybXVZbHVURzJ1TWdJVkhS?oc=5",
+      "src": "데일리바이트",
+      "title": "알파벳, Gemini AI 모델 코드 해킹 피해 공개"
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOckJGbTF6ZHRsNXhrdjBiTzlBcVVuOGpJZGtxbWhBWmtWMEpPMVZWTVVmVFoyUk5iUUxuVDFHblh2Z3QxckloTkFBUjdPM25adDlBMEY0cTlaZ3RtLUdiTkJlTUVOTWVuajV3NUpiTHVvRUhzU2RyS0FkNUQ4aGxBdA?oc=5",
-      "src": "이데일리",
-      "title": "구글도 뚫렸다…제미나이 AI 코드 2종 유출"
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRTN4eHhwRWJPMlQteHA4N3licndtVHBwYWJTc19UbWRKdGMtWUYyV2diTzNoNnpHMUN3U2hJbDRDUFNvYzdZWlNtVFBzLXFLSEFXcXVxT1RHNWRkRjVfU0sxckdtUGRfSGpaeWtFMF9Xb0Z4c3Q4MGhzaVNxWXJmZHdMQUU?oc=5",
+      "src": "글로벌이코노믹",
+      "title": "구글 제미나이가 뚫렸다…AI 해킹 일파만파"
+    },
+    {
+      "t": "GOOGL",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2RWNyMTc5dlhPekE0dmFRVmQ1dTk1VEYwQUlQWnRmTXhaaTdDUDEtWi1IVlZmckFqd1lnVWtOY2p3Rzg2VXltdDZGYW9OMGVadWc?oc=5",
+      "src": "매일경제 마켓",
+      "title": "구글, 성탄절 해킹으로 '제미나이 4' 코드 유출…FBI 수사 착수"
     },
     {
       "t": "AMZN",
@@ -152,7 +153,7 @@
       "t": "AMZN",
       "url": "https://finnhub.io/api/news?id=ec02520114c3bb685a478969ea42534d507ee46ef42490b1e84d0f3bae4af713",
       "src": "Benzinga",
-      "title": "엔비디아 대응 전략, 고객 기반 위협"
+      "title": "엔비디아 대체 제품 고객 수 증가, 경쟁사 대응 필요"
     },
     {
       "t": "NVDA",
@@ -168,15 +169,21 @@
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9lM3d6Z3VzQUtzakExdEJpOURhVDhyamZIdUNVVkJFZ0h3ZFFkRndBa3NyWXZfdjBHN1E0R3lCMFl3QXZIdlNpaURQR1lWRC1T0gFWQVVfeXFMTS1HNnNFdVFhWUZDNXB2dlkzZFhiWDQ2VVA1aVVGMVdYd0pCNmE0eHYyY3RWc19iczRfUm9OSmJSLW5xUW5wNjBVbkZZNUdHQ3J5N2hmQnc?oc=5",
-      "src": "토큰포스트",
-      "title": "엔비디아, CES 네모트론 공개 계획 보도"
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBIdE0zeW5pQUppYWlfQWRaZjZXQjFKSG9UaFRTTjNfMU5ZT3ZMZng0R1RxZFNnZ2NzWmtpU2lid2YxMm9sZ3owN0lFbmRqcDhhUnFTckZpZzhkWC04Zmc1ZERUQlFVazFTOW9pLTlCVmjSAXRBVV95cUxQWWNLZTZ2SGxxT3dCY3VEVXo2TUdVaTQ1U3hpWHo1Q1hDRnEyc0V2b2hBdE9DTHBaMmxtVjJqMDItNjE1cUI4VU5sV1ZIbUhKSHJkRlZVM2pSa0FheUNQMnJNb1RnTUJfcG9WTHZhRWNXRFR1TA?oc=5",
+      "src": "IT조선",
+      "title": "엔비디아 GPU 독주에 균열…AI 반도체 경쟁 본격화"
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxOTG1aSDRCZTMwNFJqamFCVU91Q3dib0ZJZHlkMzlLLTZqZTlkZFlMTW5qUjdJcmh1cFFhdEstRW5KZ2J2Z09nczdYWEhXb0Nqc081VGYzNDctRW5zdlhYZ3ZKQThXVHZHM1RFS1VjTURiRWoyZW4weGxGOFlmWjhhMVcxLTVfcTl6ajllTWhINUdidjI2NHcxQzVWQWRGNjd5SVNGQWQxbDJKUFBvQkxjTEpkaWNUSlluR3hVMGw3SVpVQVJYc3ZnOUt2WV91cEVIeFNsT3NrQlotYjNHUm1odElxZ19iMmNWZ3Q2cUw5Qk02SWVCNzNTSWNNci03OGhXVW5leHlkZnRPZHdGbHFfaW5NRElKbUx2U0lsSnkyYy0tazJxc0g5QWNwWlpqUExNZGhkaE5FSExRb2taZXZCRi1nU2QxRWNIVk0tb18wRkpSM3RtQ0dV?oc=5",
-      "src": "Benzinga",
-      "title": "딥워터 “엔비디아, 칩 판매 중단하고 차세대 사업 집중하면 밸류에이션 2배 가능”"
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBETzlUUnNvd19YVGp2aGs3UjhfZXhWSmx6UFQ3M3llbWltOV9uR0NfaGI5RVdrdWNkaGhaYXpOUHRYd0Y1Z0JuNHBUS29BbDVvSFMzVUJ1ckxJbVBQZVRGMHp3SmNJUmM?oc=5",
+      "src": "제민일보",
+      "title": "엔비디아, 중국 시장 변수에도 AI 성장 전략 지속…데이터센터 수요 주목"
+    },
+    {
+      "t": "SPCX",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA3bUFfOGRJZW1LVEZFVEoyWW96OE9qUVFYR3JsenBhejJSMXpfQUprNE55Z2lySDh2cHlkUjNOTGZOTTZOUWRYaVQ2alVaSTRSVUw0anh0WHg?oc=5",
+      "src": "뉴스1",
+      "title": "스페이스X, 달에도 위성통신망 깐다…'루나링크' 605기 승인 신청"
     },
     {
       "t": "SPCX",
@@ -195,13 +202,7 @@
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9CY0pqUGVMelZ0SXd4cUdZRmgwRnR4dTVQRnZ2WXA3R0hJZDVfRHVYZTdkTDNtTEc1YWZpRjlyYy1DclVGbW54N2dOOUxKa29ZX3E00gFYQVVfeXFMTmd4N25DbVdOREphOXpMRWRSVmFsU3UxU1lBR2ZfWG9oY2tva0thOTRDaHV3MGt6ZFhoRVQ4RUVTLUJFR0lvd2JLekNobzd5bW9HM3FlTzUtdA?oc=5",
       "src": "토큰포스트",
       "title": "머스크, 스페이스X 엔비디아 칩 할인설 반박"
-    },
-    {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9kaWxEdWxZR1NuSC0wVFRfcG9mQ3pyenc2bWJQOVVPT0VzSm8yZlplX0hZZ1FSMDNnSDZINVhxTGRVVi05NlJsTUdDVGxiZjVzUHc?oc=5",
-      "src": "매일경제 마켓",
-      "title": "스페이스X, 달-지구 위성통신 '루나링크' 추진…FCC에 신청서"
     }
   ],
-  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 경제지표 미수신 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 개요, 상승 요인, 하락 요인 · 확인된 뉴스 19건"
+  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 경제지표 미수신 · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인, 하락 요인 · 확인된 뉴스 19건"
 }
