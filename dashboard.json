@@ -1,242 +1,223 @@
 {
-  "day": "2026-12-29",
-  "at": "2026-12-29T22:11:20+00:00",
+  "day": "2026-12-30",
+  "at": "2026-12-30T21:18:32+00:00",
   "idx": [
     {
       "name": "S&P500",
-      "close": 7393.4,
-      "pct": -0.34
+      "close": null,
+      "pct": null
     },
     {
       "name": "나스닥",
-      "close": 24936.33,
-      "pct": -0.61
+      "close": null,
+      "pct": null
     }
   ],
   "stocks": [
     {
       "t": "GOOGL",
-      "pc": 0.96,
+      "pc": 0.57,
       "event": "",
-      "short": "제미나이 모델 2종 코드 유출",
-      "why": "구글은 클라우드 시험 환경이 공격받아 제미나이 4 모델 두 종의 코드가 유출됐다고 밝혔다. 자체 AI 칩 생산 확대 기대보다 보안 우려가 주가에 더 크게 작용했다.",
-      "close": 285.55,
-      "low": 284.55,
-      "high": 290.4,
-      "chg": -4.61,
-      "pct": -1.59,
-      "whyKind": "company",
+      "short": "관련 소식 · 내년 AI 칩 생산량 엔비디아 수준 예상",
+      "why": "당일 주요 보도는 ‘내년 AI 칩 생산량 엔비디아 수준 예상’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "close": 282.05,
+      "low": 279.84,
+      "high": 285.19,
+      "chg": -3.5,
+      "pct": -1.23,
+      "whyKind": "context",
       "whySources": [
-        "https://www.benzinga.com/trading-ideas/movers/26/12/64484841/alphabet-stock-slips-after-cybersecurity-incident-what-to-know",
-        "https://t.me/ehdwl/11445"
+        "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sSUgzZHktZkMyTjVaazY4THE2Q2ZJWFNCVUFFRi1vTHNlMDRmWnVyUUtPMU90ZXREVG1TU3hHRmFwcHhiXzhKbEhwR1Q2MGx6d0hRTw?oc=5"
       ]
     },
     {
       "t": "AMZN",
-      "pc": 0.58,
+      "pc": 0.6,
       "event": "",
-      "short": "연말 온라인 쇼핑 기대가 낙폭 제한",
-      "why": "대형 기술주가 대체로 약세를 보인 가운데 아마존도 소폭 밀렸다. 연말 온라인 쇼핑 수요에 대한 기대가 낙폭을 줄였다는 분석이다.",
-      "close": 273.99,
-      "low": 272.37,
-      "high": 274.63,
-      "chg": -0.05,
-      "pct": -0.02,
-      "whyKind": "company",
+      "short": "관련 소식 · 엔비디아 칩 대여료는 계속 인상",
+      "why": "당일 주요 보도는 ‘엔비디아 칩 대여료는 계속 인상’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "close": 271.84,
+      "low": 269.94,
+      "high": 275.43,
+      "chg": -2.15,
+      "pct": -0.78,
+      "whyKind": "context",
       "whySources": [
-        "https://t.me/ehdwl/11445"
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE5MSmR2eTMxMW16MVNodmJTcFdRRDJRc0hWVzBrTVBjb2J6MFB3R0Vvd2UwZmNWZC1YbFU3c2hGTlBSei1IWVVwVmJUbFE1Z3BESmh6SEItZlJlcDVpYmQ5QmowVVFKekV1ajNiY3RIOFc?oc=5"
       ]
     },
     {
       "t": "NVDA",
-      "pc": 0.66,
+      "pc": 0.77,
       "event": "",
-      "short": "주요 고객사, 구글·AMD 칩 도입 검토",
-      "why": "주요 고객사들이 구글 TPU와 AMD의 AI 칩을 대안으로 적극 검토한다는 보도가 나왔다. 엔비디아의 시장 지배력과 가격 결정력이 약해질 수 있다는 우려가 커졌다.",
-      "close": 140.11,
-      "low": 139.33,
-      "high": 143.15,
-      "chg": -1.74,
-      "pct": -1.23,
-      "whyKind": "company",
+      "short": "관련 소식 · 구글 내년 AI 칩 생산량 엔비디아 맞먹어",
+      "why": "당일 주요 보도는 ‘구글 내년 AI 칩 생산량 엔비디아 맞먹어’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "close": 136.67,
+      "low": 135.24,
+      "high": 140.48,
+      "chg": -3.44,
+      "pct": -2.46,
+      "whyKind": "context",
       "whySources": [
-        "https://finance.yahoo.com/technology/articles/nvidia-faces-rising-chip-competition-213003484.html",
-        "https://t.me/ehdwl/11445"
+        "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GWXJtSFd3RzQ5c1NPNXlNa0hFUVZxd1d3NkgycHhxN1loWTVESm93Y240WFp6SDJzNFU0S3hxTHZVb0pDVzJuVWp5TlNNYWx4d1VOclFMMWFhQQ?oc=5"
       ]
     },
     {
       "t": "SPCX",
-      "pc": 0.54,
+      "pc": 0.63,
       "event": "",
-      "short": "달 통신망 승인 신청 후 상승폭 반납",
-      "why": "스페이스X가 위성 605기로 달 통신망을 구축하는 루나링크 계획의 승인을 미국 연방통신위원회에 신청했다. 사업 확대 기대에 올랐다가 기술주 매도세에 상승분을 대부분 반납했다.",
-      "close": 154.5,
-      "low": 152.9,
-      "high": 159.05,
-      "chg": 0.03,
-      "pct": 0.02,
-      "whyKind": "company",
-      "whySources": [
-        "https://www.benzinga.com/trading-ideas/movers/26/12/64483130/spacex-stock-rises-as-company-seeks-approval-for-moon-satellite-network",
-        "https://t.me/ehdwl/11445"
-      ]
+      "short": "마감 원인 미확인",
+      "why": "당일 마감 해설에서 주가에 영향을 준 구체적인 요인을 확인하지 못했다.",
+      "close": 151.0,
+      "low": 148.19,
+      "high": 155.24,
+      "chg": -3.5,
+      "pct": -2.27,
+      "whyKind": "unconfirmed",
+      "whySources": []
     }
   ],
   "mood": {
-    "head": "금리 상승과 반도체 수요 둔화 우려",
-    "sum": "미 국채 입찰 수요가 부진해 장기금리가 올랐다.\n서버 구매 축소 우려까지 겹치면서 반도체주에 매도세가 몰렸다.\nS&P 500은 200일 이동평균선 아래로 내려갔고 나스닥도 하락 마감했다.",
-    "up": "반도체주에서 소프트웨어주로 매수세가 옮겨가며 서비스나우와 팔란티어가 올랐다.\n구글의 코드 유출로 보안 투자 확대 기대가 커져 보안주가 강세를 보였다.\n아이온큐는 S&P 400 지수 편입 소식에 급등했다.",
-    "down": "메모리 가격 상승세가 둔화할 수 있다는 전망에 마이크론이 밀렸다.\n국채금리가 오르자 AI 인프라 투자에 필요한 자금 조달 비용이 부담으로 떠올랐다.\n미 하원의 AI 안전 청문회 예고로 규제 우려도 커졌다."
+    "sum": "S&P500 상승, 나스닥100 상승\n트럼프 발언 및 미국 정치 정리\n관심 종목 4개 중 0개가 올랐고 4개가 내렸다.",
+    "up": "원자재 및 국제유가\n트럼프 발언 및 미국 정치 정리",
+    "down": "",
+    "head": "미국 증시 프리마켓 브리핑"
   },
   "marketSources": [
-    "https://t.me/ehdwl/11444",
-    "https://t.me/ehdwl/11445"
+    "https://t.me/insidertracking/72764",
+    "https://t.me/insidertracking/72780"
   ],
   "econ": [
     {
-      "name": "FHFA 주택가격 전월비",
-      "act": "-0.6%",
-      "fc": "0.1%",
-      "prev": "0.1%",
+      "name": "시카고 PMI",
+      "act": "53.9",
+      "fc": "56.2",
+      "prev": "57.4",
       "dir": -1
     },
     {
-      "name": "케이스실러 20도시 전년비",
-      "act": "2.4%",
-      "fc": "2.4%",
-      "prev": "2.6%",
-      "dir": 0
+      "name": "원유 재고",
+      "act": "4.960M",
+      "fc": "0.5M",
+      "prev": "0.828M",
+      "dir": 1
     }
   ],
   "news": [
     {
       "t": "GOOGL",
-      "title": "구글, 제미나이 모델 2종의 코드 유출 공개…알파벳 약세",
-      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64484841/alphabet-stock-slips-after-cybersecurity-incident-what-to-know",
-      "src": "Benzinga"
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sSUgzZHktZkMyTjVaazY4THE2Q2ZJWFNCVUFFRi1vTHNlMDRmWnVyUUtPMU90ZXREVG1TU3hHRmFwcHhiXzhKbEhwR1Q2MGx6d0hRTw?oc=5",
+      "src": "AI 매터스",
+      "title": "구글, 내년 AI 칩 생산량 엔비디아 수준 예상…고객사는 대안 검토"
+    },
+    {
+      "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5MSmR2eTMxMW16MVNodmJTcFdRRDJRc0hWVzBrTVBjb2J6MFB3R0Vvd2UwZmNWZC1YbFU3c2hGTlBSei1IWVVwVmJUbFE1Z3BESmh6SEItZlJlcDVpYmQ5QmowVVFKekV1ajNiY3RIOFc?oc=5",
+      "src": "Investing.com 한국어",
+      "title": "아마존, 엔비디아 칩 대여료는 계속 인상…자체 칩은 동결"
+    },
+    {
+      "t": "NVDA",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GWXJtSFd3RzQ5c1NPNXlNa0hFUVZxd1d3NkgycHhxN1loWTVESm93Y240WFp6SDJzNFU0S3hxTHZVb0pDVzJuVWp5TlNNYWx4d1VOclFMMWFhQQ?oc=5",
+      "src": "한국경제",
+      "title": "엔비디아 최대 고객이 최대 적으로…구글 내년 AI 칩 생산량 엔비디아 맞먹어"
     },
     {
       "t": "GOOGL",
-      "title": "구글 클라우드와 MS 애저의 분기 매출 격차, 25억 달러로 축소",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-azures-lead-over-210832117.html",
-      "src": "GuruFocus"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE55bmVXWjBMZWttMWszSlVIc1hVZ0JPanl5eWxXQmtDWVZ5ZENnYVRaNGFpZGVXck1WaWwxYTFmMWhzSDJ1VkdIRGlnZm44YUU?oc=5",
+      "src": "와우테일",
+      "title": "구글, 제미나이 모델 코드 도난…AI 모델 자체가 표적이 됐다"
     },
     {
       "t": "GOOGL",
-      "title": "구글·엔비디아, 내년 세계 고대역폭 메모리 수요의 75% 차지할 수도",
-      "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64486855/micron-hbm-nvidia-google-demand",
-      "src": "Benzinga"
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1Rd0VxcGdTUVNWUmhWeV9SaV9VUzFoMHFob1lhNmNqbjBjREJYazl5V1R6LVMzLVVDaGJQeFRycXNQZ0xDNklvQTVpRzEwaGJaVDVzQ3N3?oc=5",
+      "src": "위키트리",
+      "title": "구글, 2027년 AI 칩 생산량 엔비디아와 맞먹는다…칩 1개 성능은 루빈이 2.8배 높다"
     },
     {
       "t": "GOOGL",
-      "title": "구글, 과징금 429억 원 부과에도 기존 수수료율 변경 계획 유지",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE91eEFGcDBJdzB0dGxsMzU5UklqdkdKcllWSG9mdl9CZjlDaWZLZi1BUXptZHhRSExWWjVsSjR1R2hEVzIyY250Z1RIMFd0eWZRcEU5Zk5jZnM?oc=5",
-      "src": "국민일보"
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Wam5RSW9Zb2ZQSFQ0NllwTm9LTVRNMkZpcFIxRXgyZmwyX3M5c0lhakttdGNybF9LVnlXX29WVVJ6TzRTZmZ1ZngwbWZWbVZBZzYzd19TeWM1ODFPNnFXT29vQUptYjh4ZFZuNA?oc=5",
+      "src": "플레이포럼",
+      "title": "31일부터 국내 구글플레이 수수료 개편…설치 시점·결제 방식 따라 차등 적용"
     },
     {
       "t": "GOOGL",
-      "title": "챗봇 순위 1위 되찾은 오픈AI…구글 제미나이의 토큰당 요금은 절반",
-      "url": "https://www.benzinga.com/markets/prediction-markets/26/12/64490271/micron-sandisk-nand-price-outlook-2",
-      "src": "Benzinga"
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XczA4V2xoM2UxbHIyM19zeXlILWl0Q2hNM3Q5N0FJT1AzX1ZFQmd0UTFHZHNRcW5LZmFVQ0FHUTA2ZDlNeEFTS1NzbWVWNzgwOHN1eWhCMVFMaFJyY014UTRYY1ZKOE03NnE1WUp3?oc=5",
+      "src": "국제뉴스",
+      "title": "구글, 제미니 4 수소·탄소 코드 무단 복제 확인…가중치 복제 여부는 미공개"
     },
     {
       "t": "AMZN",
-      "title": "아마존, 연말 온라인 쇼핑 기대에 주가 하락 폭 제한",
-      "url": "https://t.me/ehdwl/11445",
-      "src": "서상영"
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5JSndCSnlBZUFwbm1mVjdoSjkzRWlPWWNGdHJxNEJBOW16X25hdTlmaS1RdmtRNjFIdTY3VGVhaHRHd3UxZnJxQ290NXkwUEpIaTlSdg?oc=5",
+      "src": "AI 매터스",
+      "title": "AWS, 새 AI 칩 예약 상품은 대형 고객 할인서 제외"
     },
     {
       "t": "AMZN",
-      "title": "아마존 클라우드 3분기 매출 39.3% 증가…AI 투자비 부담은 여전",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-stock-amzn-looks-cheap-205300172.html",
-      "src": "Yahoo Finance"
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMVFrRjRiaVJnTmhEN0h5Z1g4QmR3QjdHdHlxWktDY3FpbzFSOW1wYlQxT0hXU0VLMjVZaVNBM0ltM3dCYThKZF94ZzRxc0V1NHNZY3Z1NVRuT3pRelZOTFZOT2RKMHJqNktCdmpxbUJudXFGcHVXUlA4WnBfVmpYM21va2duallYQUhJMnVQZExrLTA?oc=5",
+      "src": "데일리바이트",
+      "title": "아마존, 엔비디아 B200 클라우드 칩 예약 가격 10% 인상"
     },
     {
       "t": "AMZN",
-      "title": "월가, AI 수익화 기대로 아마존과 메타를 내년 최선호주로 선정",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORW8taE1mLUcxLUIyNnlNTGQ3ZWE1OWw3Y3BJUzZ3TlpzMFJJRWJleEhRNHdJMmZzdzlEVml3YzdxWUxyNktCQ0Vhb3ZOdUIxdGF5Qnp0cjlxaGE1WXVJdEFrVGN4RlBVdUhIY3p3d0hQdENzcUxSLW9hMXM2NmhaNQ?oc=5",
-      "src": "이데일리"
-    },
-    {
-      "t": "AMZN",
-      "title": "아마존, 계단을 오르는 배달 로봇 시험 재개",
-      "url": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxQZ0FyNjFBWHUwRDN5VEVkaUZobzFfTWpjb09reGtCY2l4bXdqSWhBaVZDOVRsUG1OSjVRcG5NUDc2MEJ2cngyWjUwTXVHQ3hCS2tMcWpFMzByZTNtQmEyQllWTUtYdzkxMlpuU29RYWplQnc3NThUeVZoUzE2UTJzZkY4R01IYjVZYnBjZGR6eHBaVVRwcGtzdjI1WUN4NEVpQ0dfS25GZUFPRWRqaklwSXdyY08xdXoyZFdKeXFobGhDS3VrMVJBNl9adWRsbml1eXV5Z3o3WGRnYVBnbEk2dm5rMTcwMFRPdVpFTU5RYmlaSHlLTmxtVzZXMU0tWmx0R0E2VEctSDVvd1pXZ2ZDcFZxYkdDYlZjRFNqZFdsNTc1U2VvT2QwUzVRZlUyNlY1WTZYTUpuQXV5N2FwMVpCdFR1YS1OV1YxbmxabkZsM0NyQzZTODY5U1pfcUVKaUdvUmVYWjg3MUlxeWFSNXNOVDRpY2c3UFpHYnpmbHltXzRWZXB2eG1OQzY1emhXcTdXOGppT19zMjFFZGtPM1pQbXItLXAxcjk0eDZR?oc=5",
-      "src": "시카고 한국일보"
-    },
-    {
-      "t": "AMZN",
-      "title": "보안 연구진, 아마존 의료 AI 비서의 보안 취약점 발견",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQThKNF9ISUhUZm1jb19GZFhNaHFLOThaN2VldVhjdGU5WmNlUmNJNU5iSHNpN2pKU2RvTkRtazBPaHlMdE9nVmtTNTBiRmhxOXg5OWx1ZEdWN2p2SDJlMnVOZ1pSMkZibXdpQXh4RWloeG1lZGlWc2dYRXNCZDlCekFMSjRCdTZxUmdKbDlNeFphcFVnbFktN2hXb2VORlVSZGplWTZ0RTA?oc=5",
-      "src": "SC Media"
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQakU2WlE1aW1qcjBqam5talhGaEhnRzNXb2QwSnFaSXE5NXB3OURlWXlGMkkyYWdLQmpNTzR6Q0l3ZVB6WkZtOFRhWmRDZE14aUZKclFZbm95bmtaYTFEM0VQNkpUN0EzYjFEUXVVenEwSzloRldIRUxFWS1HNFJiN1JGZi0?oc=5",
+      "src": "패션포스트",
+      "title": "아마존, 새로운 상품에 ‘신상’ 배지 부착"
     },
     {
       "t": "NVDA",
-      "title": "엔비디아 주요 고객사, 구글·AMD의 대체 칩 검토 확대",
-      "url": "https://finance.yahoo.com/technology/articles/nvidia-faces-rising-chip-competition-213003484.html",
-      "src": "Investing.com"
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOczRDQk90WFNyZUFxY29sdmdHTzF3d3ZJNTlfNVdlTnVRaUMxYTNfWkNXM2ZrMGFoWjBxZlpWdWdwTGwxUExyYTUyVDU0QVAyNHd3Vzd2NnpCNkh2emFwUnZXUERFZGl2UzN5cklwLWxGb2IzdWhyV2V2UEsydXNVM2t3?oc=5",
+      "src": "글로벌이코노믹",
+      "title": "엔비디아 로봇 플랫폼 확대…셰플러 수주잔고 4억유로"
     },
     {
       "t": "NVDA",
-      "title": "뱅크오브아메리카, 엔비디아 목표가 하향 후에도 매수 의견 유지",
-      "url": "https://finance.yahoo.com/technology/articles/bofa-sees-27-upside-nvidia-213615345.html",
-      "src": "GuruFocus"
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZRlhnVHozTDN4T2tMazRDWkZELWlpbldjMlczUzdiVmFBc3FFVXNYeFRVRkF6TXNaY3lJLXZfMnVNWXYxUkRHNk4yNzQyZDBkb19ldEVuZk01dVVLZkw1WG45dzliRzBQWVlz0gFvQVVfeXFMTTYzcjlTeXhQR0RyZnI0NDJsdTZyUVhyZ21HcWZTSFhKclFmaXh1Ny1jVDZpLXlzNGRqU3kxYnBEUVFlQVBfUDU4NjNUdlFPUUo1N2V0T0FPLWxsSllTUHFNRG9pcnJWMFZPQlpTajc0?oc=5",
+      "src": "한스경제",
+      "title": "인도네시아 “엔비디아 칩 재수출 없다”…통제 마련"
     },
     {
       "t": "NVDA",
-      "title": "버리, AI 투자 재원에 우려…엔비디아 보증 한도는 1,180억 달러",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-warns-nvidia-guarantees-213304110.html",
-      "src": "GuruFocus"
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1qWW5nRk1HdFNmMV8xaWJSejJYOXNPb2VFVnhqRFMxdHpnX09CeTZtaVpxMEF2UTVhZGhSRVhUWFptdjF4cnlDcWRoSVFGbnNQb0puTHNYTDdMZw?oc=5",
+      "src": "한국경제",
+      "title": "엔비디아 잡으려 칩값까지 빌려준다…브로드컴의 21조원 승부"
     },
     {
       "t": "NVDA",
-      "title": "엔비디아, AI 칩 노린 범죄 조직의 뇌물 제공 의혹 조사",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE94akxHNXFTT3Fpa0swallaNTZKQUVJQ1RwZU93TGZJaWJGNTF1b1dTUElxWjhDVWFwREo2WWZjNk1oWTBUNUF0WU9iYUllaE1wZEpYazFZSWNhckczbnFHY0ZVVDhYSWF5Snc?oc=5",
-      "src": "AI타임스"
-    },
-    {
-      "t": "NVDA",
-      "title": "미즈호, 엔비디아와 마이크론을 내년 1분기 주의 종목으로 지목",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mizuho-picks-bloom-energy-over-213900251.html",
-      "src": "GuruFocus"
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qdHZya2t4aUdMbXFUVXlGX1lneDV3WE9rYmpGWVFtdkU4Y3E5ZFFFNk1SdEljQ1JJbVYxazBqVFBWRTBtT3BnOHA5QjQ1YV8wQmxTamlVZVN1UQ?oc=5",
+      "src": "아주경제",
+      "title": "젠슨 황 사생활 논란+미국 정치권 압박 겹친 엔비디아…AI 칩 시장 판도 바뀌나"
     },
     {
       "t": "SPCX",
-      "title": "스페이스X, 달 통신망 루나링크 승인 신청 소식에 장중 상승",
-      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64483130/spacex-stock-rises-as-company-seeks-approval-for-moon-satellite-network",
-      "src": "Benzinga"
+      "url": "https://t.me/hana_us_stock/11491",
+      "src": "hana_us_stock",
+      "title": "머스크, 스페이스X의 앤트로픽 AI 무단 활용 보도 이후 테슬라와 앤트로픽의 장기 계약 공개"
     },
     {
       "t": "SPCX",
-      "title": "TD코웬, 스타십 동시 회수 성공을 발사 비용 절감의 진전으로 평가",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9aX3Nrc3lpa29TaElicXZCcGw5YS1NZmEwb2JaWUZaWHBENVU3TmxEQ2VNYzUxVFNzV0JOcl94WkJEaWgzSUJHazJhbzVrUjNZYUlmcHdDN3RuMVVHNlJ4aVB2cURxRTFFNEpuZVc4V2FDMGc?oc=5",
-      "src": "마켓인"
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4SFgyR2x2NVhtZ2Jsemk0c2V1WjlJQW5oWWR6bHdYaWNCTDZZY0ZRbk1FOWRZMGU5dnp6YlpldVB0c3dvUE1CV2l3MVJmTjJwbURCTUxn?oc=5",
+      "src": "위키트리",
+      "title": "앤트로픽·스페이스X 최대 1,205억 달러 계약, 증류 갈등에 복잡해졌다…내년 해지 가능"
     },
     {
       "t": "SPCX",
-      "title": "스페이스X, 내년 AI 데이터센터 10GW 증설 목표…제프리스 분석",
-      "url": "https://finance.yahoo.com/technology/ai/articles/jefferies-says-spacex-could-add-204425099.html",
-      "src": "GuruFocus"
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONzJkMnJoU2RDSEY4azNvVkgyVmpORWVHRm8zNEk4dTl6NFRmQVIyYmI3elpUcV9EMG5LLThwZHB2Tnh6Z1NqbkFZTmoyNmJRVW5TUHBQY1NVQjlMc0RlRkNjcVVlQWdZY0k0YmdfekdIMlJYek5YbjRabmU1T2JDVVdEOWQycnRGN1lLZFlBS2tMcUk?oc=5",
+      "src": "데일리바이트",
+      "title": "스페이스X 합병 철회 후 테슬라, 펀더멘털 중심 투자심리 전환"
     },
     {
       "t": "SPCX",
-      "title": "머스크, 스페이스X의 엔비디아 칩 할인 구매설 부인",
-      "url": "https://www.benzinga.com/markets/tech/26/12/64470585/elon-musk-pushes-back-on-report-of-nvidia-giving-spacex-special-treatment-were-paying-the-same-price-as-everyone-else",
-      "src": "Benzinga"
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1HM2tWSnBUQ3pxQzBSazh6TnZzbExYazdTWmZoNHNPWEg5OXlKNHRVNGdZVEFZUUV6cXppWWJlSVBpdmt1VEZjLTNQV1llRGw0T0lGcA?oc=5",
+      "src": "DongA Science",
+      "title": "로켓 99번 쏜 중국, 로켓 전체 회수 '스타십'…2026년 수놓은 우주경쟁"
     },
     {
       "t": "SPCX",
-      "title": "머스크, 스페이스X와 테슬라에서 그록 4.8 시험 중이라고 밝혀",
-      "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64481580/elon-musk-grok-4-8-testing",
-      "src": "Benzinga"
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5veHV0OXZBeDNqenZxT04zdnMwM2M0NnV3VWJOSzFuUHNMVklaZzl1bkxXeERvVG1WdGw1a0VDWjU5eXJsUHI3WWJuamR5OUlnN3ZQVi1lNk5pMlk?oc=5",
+      "src": "KBS 뉴스",
+      "title": "스페이스X, 앤트로픽 AI 무단도용했다 적발…앤트로픽, 접속차단"
     }
   ],
-  "notice": "",
-  "indexSources": [
-    "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d",
-    "https://api.nasdaq.com/api/quote/COMP/info?assetclass=index"
-  ],
-  "econSources": [
-    "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
-    "https://www.investing.com/economic-calendar/s-p-cs-hpi-composite-20-nsa-329"
-  ]
+  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인, 하락 요인 · 확인된 뉴스 19건"
 }
