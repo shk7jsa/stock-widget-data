@@ -1,11 +1,11 @@
 {
   "day": "2026-12-30",
-  "at": "2026-12-30T21:18:32+00:00",
+  "at": "2026-12-30T21:38:41+00:00",
   "idx": [
     {
       "name": "S&P500",
-      "close": null,
-      "pct": null
+      "close": 7331.44,
+      "pct": -0.84
     },
     {
       "name": "나스닥",
@@ -78,14 +78,18 @@
     }
   ],
   "mood": {
-    "sum": "S&P500 상승, 나스닥100 상승\n트럼프 발언 및 미국 정치 정리\n관심 종목 4개 중 0개가 올랐고 4개가 내렸다.",
-    "up": "원자재 및 국제유가\n트럼프 발언 및 미국 정치 정리",
-    "down": "",
-    "head": "미국 증시 프리마켓 브리핑"
+    "sum": "필라델피아 반도체 지수는 1.49% 하락했다.\nS&P500지수가 옵션시장 감마 전환 추정 수준인 7,378.7p를 하회하자 하락이 하락을 확대하는 모습을 보인 점도 특징.\n관심 종목 4개 중 0개가 올랐고 4개가 내렸다.",
+    "up": "데이터독, 아카마이는 AI 서비스 운영 과정에서 시스템 모니터링과 데이터 보안 수요 증가 기대에 상승했다.\n옥타는 사용자 인증 및 접근 권한 관리 수요 증가 기대에 강세를 보였다.",
+    "down": "결국 엔비다의 영향력이 점차 감소되고 있음을 보여주는 사례가 증가하자 옵션 거래도 영향을 주며 하락했다.\n인텔은 CPU 관련 스타트업 인수 가능성에도 반도체 업종 전반의 매물 출회에 결국 하락했다.\n반면, 리게티컴퓨팅, 디웨이브 퀀텀등은 매물 소화하며 하락했다.",
+    "head": "스페이스X와 앤트로픽의 관계"
   },
   "marketSources": [
-    "https://t.me/insidertracking/72764",
-    "https://t.me/insidertracking/72780"
+    "https://t.me/ehdwl/11449",
+    "https://t.me/ehdwl/11450",
+    "https://t.me/ehdwl/11451",
+    "https://t.me/insidertracking/72780",
+    "https://t.me/insidertracking/72782",
+    "https://t.me/insidertracking/72786"
   ],
   "econ": [
     {
@@ -154,15 +158,9 @@
     },
     {
       "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMVFrRjRiaVJnTmhEN0h5Z1g4QmR3QjdHdHlxWktDY3FpbzFSOW1wYlQxT0hXU0VLMjVZaVNBM0ltM3dCYThKZF94ZzRxc0V1NHNZY3Z1NVRuT3pRelZOTFZOT2RKMHJqNktCdmpxbUJudXFGcHVXUlA4WnBfVmpYM21va2duallYQUhJMnVQZExrLTA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZTVWYnhBVkJaU29tMUpxenlmODVUVDJWYXlxQzFzSDJlWDQtdmtvRU8yeUFiMFJwSUdfRkdoM2o3bDQ5d3lKNzJiVGM3YzhpTGg3SGpXdWliemFhX05QVm5sWEZrOGJZVkhZdkJhcGlBS0c2WlJFc3lJZElZSjgxQkxnMnNBVkE1bW9KRUNxd2M0UXM?oc=5",
       "src": "데일리바이트",
       "title": "아마존, 엔비디아 B200 클라우드 칩 예약 가격 10% 인상"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQakU2WlE1aW1qcjBqam5talhGaEhnRzNXb2QwSnFaSXE5NXB3OURlWXlGMkkyYWdLQmpNTzR6Q0l3ZVB6WkZtOFRhWmRDZE14aUZKclFZbm95bmtaYTFEM0VQNkpUN0EzYjFEUXVVenEwSzloRldIRUxFWS1HNFJiN1JGZi0?oc=5",
-      "src": "패션포스트",
-      "title": "아마존, 새로운 상품에 ‘신상’ 배지 부착"
     },
     {
       "t": "NVDA",
@@ -217,7 +215,13 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5veHV0OXZBeDNqenZxT04zdnMwM2M0NnV3VWJOSzFuUHNMVklaZzl1bkxXeERvVG1WdGw1a0VDWjU5eXJsUHI3WWJuamR5OUlnN3ZQVi1lNk5pMlk?oc=5",
       "src": "KBS 뉴스",
       "title": "스페이스X, 앤트로픽 AI 무단도용했다 적발…앤트로픽, 접속차단"
+    },
+    {
+      "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQakU2WlE1aW1qcjBqam5talhGaEhnRzNXb2QwSnFaSXE5NXB3OURlWXlGMkkyYWdLQmpNTzR6Q0l3ZVB6WkZtOFRhWmRDZE14aUZKclFZbm95bmtaYTFEM0VQNkpUN0EzYjFEUXVVenEwSzloRldIRUxFWS1HNFJiN1JGZi0?oc=5",
+      "src": "패션포스트",
+      "title": "아마존, 새로운 상품에 ‘신상’ 배지 부착"
     }
   ],
-  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인, 하락 요인 · 확인된 뉴스 19건"
+  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인 · 확인된 뉴스 19건"
 }
