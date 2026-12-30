@@ -1,6 +1,6 @@
 {
   "day": "2026-12-30",
-  "at": "2026-12-30T21:38:41+00:00",
+  "at": "2026-12-30T21:59:25+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -69,10 +69,10 @@
       "short": "마감 원인 미확인",
       "why": "당일 마감 해설에서 주가에 영향을 준 구체적인 요인을 확인하지 못했다.",
       "close": 151.0,
+      "pct": -2.27,
+      "chg": -3.5,
       "low": 148.19,
       "high": 155.24,
-      "chg": -3.5,
-      "pct": -2.27,
       "whyKind": "unconfirmed",
       "whySources": []
     }
@@ -158,7 +158,7 @@
     },
     {
       "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZTVWYnhBVkJaU29tMUpxenlmODVUVDJWYXlxQzFzSDJlWDQtdmtvRU8yeUFiMFJwSUdfRkdoM2o3bDQ5d3lKNzJiVGM3YzhpTGg3SGpXdWliemFhX05QVm5sWEZrOGJZVkhZdkJhcGlBS0c2WlJFc3lJZElZSjgxQkxnMnNBVkE1bW9KRUNxd2M0UXM?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMVFrRjRiaVJnTmhEN0h5Z1g4QmR3QjdHdHlxWktDY3FpbzFSOW1wYlQxT0hXU0VLMjVZaVNBM0ltM3dCYThKZF94ZzRxc0V1NHNZY3Z1NVRuT3pRelZOTFZOT2RKMHJqNktCdmpxbUJudXFGcHVXUlA4WnBfVmpYM21va2duallYQUhJMnVQZExrLTA?oc=5",
       "src": "데일리바이트",
       "title": "아마존, 엔비디아 B200 클라우드 칩 예약 가격 10% 인상"
     },
@@ -212,9 +212,9 @@
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5veHV0OXZBeDNqenZxT04zdnMwM2M0NnV3VWJOSzFuUHNMVklaZzl1bkxXeERvVG1WdGw1a0VDWjU5eXJsUHI3WWJuamR5OUlnN3ZQVi1lNk5pMlk?oc=5",
-      "src": "KBS 뉴스",
-      "title": "스페이스X, 앤트로픽 AI 무단도용했다 적발…앤트로픽, 접속차단"
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZdE1uVnhrazByd1lLNGFjUVllRDlDOXktaXVZaHl1MmozbElBc1NGRHplVFZmR2QzaExuOWVNeXBvbU1aLWhBdkwzMDVWbGx4QWVLZW1USW9SZVhZTXFGV0x4STRNREtjUHc?oc=5",
+      "src": "AI타임스",
+      "title": "스페이스X, '클로드'로 그록 몰래 학습…앤트로픽 항의에 중단"
     },
     {
       "t": "AMZN",
