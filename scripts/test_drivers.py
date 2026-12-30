@@ -1,4 +1,5 @@
 import unittest
+from build_data import same_us_brief
 from drivers import apply_reason, ready
 from editor import translated_news
 
@@ -10,6 +11,42 @@ NOTE=("알파벳(+1.21%)은 클라우드 사업 성장과 TPU 외부 판매 확�
 
 
 class Drivers(unittest.TestCase):
+    def test_reposted_headings_use_the_named_us_session(self):
+        for title in ("12/29 미 증시", "[12/29] 미국 증시", "12월 29일 뉴욕 증시",
+                      "12/29(화) 미 증시", "2025-12-30 특징 종목"):
+            self.assertFalse(same_us_brief(title,"2026-12-30"))
+        for title in ("12/30 미 증시", "특징 종목", "12/29 계약 관련 추가 공시"):
+            self.assertTrue(same_us_brief(title,"2026-12-30"))
+
+    def test_signed_close_and_causal_predicate(self):
+        for note,pct,expected in (
+                ("아마존（−1.10 ％）은 물류 비용 증가 우려가 확산되면서 약세로 마감했다.",-1.10,"물류 비용 증가 우려"),
+                ("아마존（＋1.10％）은 클라우드 수요 회복 기대가 커지며 상승 마감.",1.10,"클라우드 수요 회복 기대")):
+            stock=dict(t="AMZN",pct=pct)
+            apply_reason(stock,[(note,URL)],[])
+            self.assertTrue(ready(stock))
+            self.assertEqual(stock["short"],expected)
+            for wrong in (-pct,pct*2):
+                s=dict(t="AMZN",pct=wrong)
+                apply_reason(s,[(note,URL)],[])
+                self.assertFalse(ready(s))
+            other=dict(t="AMZN",pct=pct)
+            apply_reason(other,[(note.replace("약세로","강세로").replace("상승 마감","하락 마감"),URL)],[])
+            self.assertFalse(ready(other))
+
+    def test_near_flat_reversal_keeps_the_explanation_and_final_trend(self):
+        note=("알파벳(+0.05%)은 장중 제한적인 하락. 이런 가운데 보안 시스템 공개와 AI 비서 개발 협력, "
+              "검색 서비스 계약 연장 소식에 결국 상승 전환 후 보합권 등락.")
+        stock=dict(t="GOOGL",pct=.05)
+        apply_reason(stock,[(note,URL)],[])
+        self.assertTrue(ready(stock))
+        self.assertIn("계약 연장",stock["short"])
+        self.assertIn("보합권",stock["why"])
+        for conflict in ("하락 전환 후","상승 전환 시도 후","상승 전환 실패 후"):
+            s=dict(t="GOOGL",pct=.05)
+            apply_reason(s,[(note.replace("상승 전환 후",conflict),URL)],[])
+            self.assertFalse(ready(s))
+
     def test_four_reasons_with_group_and_late_giveback(self):
         for t,pct,kind,keyword in (("GOOGL",1.21,"company","클라우드"),
                                    ("AMZN",.35,"market","기관"),

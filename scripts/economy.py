@@ -1,4 +1,5 @@
 """US releases by New York date. Never infer a date from an undated Nasdaq row."""
+import csv
 import datetime as dt
 import html
 import json
@@ -8,11 +9,14 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
+CHICAGO = "Chicago PMI"
+CRUDE = "Crude Oil Inventories"
 # Nasdaq reuses these names for index levels, monthly and annual changes.
 # They are discovery hints only. Require a dated, frequency-specific release.
 FHFA = "House Price Index"
 CASE_SHILLER = "S&P/CS HPI Composite - 20 n.s.a."
 HPI = {FHFA, CASE_SHILLER}
+REQUIRE_DATE = HPI | {CHICAGO, CRUDE}
 FHFA_LABEL = "FHFA 주택가격 전월비"
 CS_LABEL = "케이스실러 20도시 전년비"
 # Nasdaq label, Korean label, Investing.com release, Forex Factory label.
@@ -28,6 +32,7 @@ SERIES = [
     ("Retail Sales","소매판매 전월비","retail-sales-256","Retail Sales m/m"),
     ("ISM Manufacturing PMI","ISM 제조업","ism-manufacturing-pmi-173","ISM Manufacturing PMI"),
     ("ISM Non-Manufacturing PMI","ISM 서비스업","ism-non-manufacturing-pmi-176","ISM Services PMI"),
+    (CHICAGO,"시카고 PMI","chicago-pmi-38",CHICAGO),
     ("Initial Jobless Claims","신규 실업수당","initial-jobless-claims-294","Unemployment Claims"),
     ("Michigan Consumer Sentiment","미시간 소비심리","michigan-consumer-sentiment-320","UoM Consumer Sentiment"),
     ("Michigan 1-Year Inflation Expectations","미시간 1년 기대물가","michigan-inflation-expectations-389","UoM Inflation Expectations"),
@@ -47,8 +52,11 @@ SERIES = [
     ("Existing Home Sales","기존주택판매","","Existing Home Sales"),
     ("New Home Sales","신규주택판매","","New Home Sales"),
     ("Trade Balance","무역수지","","Trade Balance"),
-    ("Crude Oil Inventories","원유 재고","","Crude Oil Inventories"),
+    (CRUDE,"원유 재고","crude-oil-inventories-75",CRUDE),
 ]
+DATED_LABELS={label for en,label,_,_ in SERIES if en in REQUIRE_DATE}
+
+
 def nyday(value):
     try:
         stamp=dt.datetime.fromisoformat(value.replace("Z","+00:00"))
@@ -62,11 +70,18 @@ def number(value):
         return Decimal(m[1])*10**{"K":3,"M":6,"B":9,"T":12}.get(m[2],0),m[2]=="%"
 
 def row(label,actual,forecast,previous):
-    a=number(actual)
+    def reading(x):
+        v=number(x)
+        if label=="시카고 PMI" and (not v or v[1] or not 0<=v[0]<=100 or re.search(r"[KMBT]",str(x))):
+            return None
+        if label=="원유 재고" and not str(x).strip().endswith(("M","K")):
+            return None
+        return v
+    a=reading(actual)
     if not a:
         return None
     def valid(x):
-        v=number(x)
+        v=reading(x)
         return str(x).strip() if v and v[1]==a[1] else "–"
     f=number(valid(forecast))
     return dict(name=label,act=valid(actual),fc=valid(forecast),prev=valid(previous),
@@ -85,13 +100,78 @@ def investing(fetch,slug,label,day):
             return
         if label in (FHFA_LABEL,CS_LABEL) and item.get("unit")!="%":
             return
+        if label=="시카고 PMI" and item.get("unit") not in ("",None):
+            return
+        if label=="원유 재고" and item.get("unit")!="M":
+            return
         def fmt(key):
             value=item.get(key)
-            if value is not None:
+            if type(value) in (float,int):
                 return format(value,"."+str(min(int(item.get("precision",2)),5))+"f")+(item.get("unit") or "")
         return row(label,fmt("actual"),fmt("forecast"),fmt("previous"))
-    except (ValueError,KeyError,TypeError):
+    except (ValueError,KeyError,TypeError,AttributeError):
         return
+
+
+def eia_inventories(day,fetch,event):
+    """Calculate the released weekly change in commercial US crude, excluding SPR."""
+    page=fetch("https://ir.eia.gov/wpsr/psw00.csv",raw=True,timeout=6)
+    if not isinstance(page,str):
+        return
+    released=dt.date.fromisoformat(day)
+    levels={}
+    # The EIA CSV is in thousands of barrels. The widget displays millions.
+    for line in csv.DictReader(page.lstrip("\ufeff").splitlines()):
+        if (line.get("Release_Date")!=day or line.get("Sourcekey")!="WCESTUS1"
+                or line.get("Region")!="U.S."):
+            continue
+        val=number(line.get("Value"))
+        if (not val or val[1] or not re.fullmatch(r"\d+(?:\.0+)?",line["Value"])
+                or val[0]<=0 or (line.get("Suppression_Flag") or "").strip()):
+            continue
+        try:
+            stamp=dt.date.fromisoformat(line["Date"])
+        except (TypeError,ValueError,KeyError):
+            continue
+        if stamp in levels and levels[stamp]!=val[0]:
+            return
+        levels[stamp]=val[0]
+    if not levels:
+        return
+    end=max(levels)
+    week=dt.timedelta(days=7)
+    if end.weekday()!=4 or not 3<=(released-end).days<=7 or end-week not in levels:
+        return
+    def delta(date):
+        return f"{(levels[date]-levels[date-week])/1000:.3f}M"
+    prior=delta(end-week) if end-week*2 in levels else event.get("previous")
+    return row("원유 재고",delta(end),event.get("forecast"),prior)
+
+
+def chicago_release(day,fetch,event):
+    """Use a dated report for the current month, never a calendar forecast."""
+    page=fetch("https://tradingeconomics.com/united-states/chicago-pmi",raw=True,timeout=6) or ""
+    period=dt.date.fromisoformat(day).strftime("%B %Y")
+    for entry in re.split(r'class="[^"]*te-stream-repeater[^"]*"',page)[1:]:
+        stamp=re.search(r'class="te-stream-date">\s*([\d-]+)\s*<',entry)
+        if not stamp or stamp[1]!=day:
+            continue
+        text=" ".join(html.unescape(re.sub("<[^>]*>"," ",entry)).split())
+        value=re.search(r"(?:The )?Chicago (?:Business Barometer|PMI) "
+                        r"(?:rose|fell|increased|decreased|declined|edged up|edged down|jumped|dropped|slipped|climbed)"
+                        r"(?: by)?(?: \d+(?:\.\d+)? points)? to (\d+(?:\.\d+)?)"
+                        r"(?: points)? in "+period+r"\b",text)
+        if value and 0<=float(value[1])<=100:
+            return row("시카고 PMI",value[1],event.get("forecast"),event.get("previous"))
+
+
+def optional_release(fn,*args):
+    """One malformed, blocked or timed-out provider must not erase other releases."""
+    try:
+        return fn(*args)
+    except (OSError,TypeError,AttributeError,ValueError,IndexError,KeyError,csv.Error,OverflowError):
+        return None
+
 
 def tradingview(day,fetch):
     url="https://economic-calendar.tradingview.com/events?from="+day+"T05:00:00.000Z&to="+day+"T23:59:59.000Z&countries=US"
@@ -105,9 +185,10 @@ def tradingview(day,fetch):
     for en,label,_,_ in SERIES:
         if en not in HPI:
             translations.setdefault(en,label)
-    translations.update({"House Price Index MoM":FHFA_LABEL,"S&P/Case-Shiller 20-City Home Price YoY":CS_LABEL})
+    translations.update({"House Price Index MoM":FHFA_LABEL,"S&P/Case-Shiller 20-City Home Price YoY":CS_LABEL,
+                         "EIA Crude Oil Stocks Change":"원유 재고"})
     for e in events or []:
-        if e.get("country")!="US" or nyday(e.get("date"))!=day or e.get("actual") is None:
+        if not isinstance(e,dict) or e.get("country")!="US" or nyday(e.get("date"))!=day or e.get("actual") is None:
             continue
         title=re.sub(r" (Final|Prel|Adv|2nd Est|3rd Est)$","",e.get("title",""))
         if title in HPI or (title not in translations and not e.get("importance",0)):
@@ -263,31 +344,47 @@ def economic_rows(day,fetch):
                     and isinstance(r.get("eventName"),str) and number(r.get("actual"))]
         except (OSError,ValueError,AttributeError,TypeError):
             return []
-    following=str(dt.date.fromisoformat(day)+dt.timedelta(days=1))
+    target=dt.date.fromisoformat(day)
+    following=str(target+dt.timedelta(days=1))
     with ThreadPoolExecutor(4) as pool:
         pages=list(pool.map(nas,[day,following]))
-        ff=fetch("https://nfs.faireconomy.media/ff_calendar_thisweek.json") or []
-        events={e["title"]:e for e in ff if isinstance(e,dict) and e.get("country")=="USD"
-                and e.get("title") and nyday(e.get("date"))==day}
+        ff=optional_release(fetch,"https://nfs.faireconomy.media/ff_calendar_thisweek.json") or []
+        events={e["title"]:e for e in (ff if isinstance(ff,list) else []) if isinstance(e,dict)
+                and e.get("country")=="USD" and isinstance(e.get("title"),str) and nyday(e.get("date"))==day}
         def scheduled(alias):
-            if alias in ("HPI m/m","S&P/CS Composite-20 HPI y/y"):
+            if alias in ("HPI m/m","S&P/CS Composite-20 HPI y/y",CHICAGO,CRUDE):
                 return events.get(alias)
             return events.get(alias) or next((v for k,v in events.items()
                    if k.lower().endswith(alias.lower()) and not k.startswith("Core ")),None)
         due={en for en,_,_,alias in SERIES if scheduled(alias)}
         names={r["eventName"] for page in pages for r in page}
-        tasks={en:pool.submit(investing,fetch,slug,label,day) for en,label,slug,_ in SERIES
-               if slug and (en in names or en in due or not names and not due)}
+        # A search hint never makes a series due or verifies its release.
+        search=names|due
+        if not events:
+            if target.weekday() in (2,3):
+                search.add(CRUDE)
+            if target.day>=25:
+                search.add(CHICAGO)
+        tasks={en:pool.submit(optional_release,investing,fetch,slug,label,day) for en,label,slug,_ in SERIES
+               if slug and (en in search or not names and not due)}
+        oil=pool.submit(optional_release,eia_inventories,day,fetch,events.get(CRUDE,{})) if CRUDE in search else None
         verified={en:f.result() for en,f in tasks.items()}
-    investing_count=sum(bool(x) for x in verified.values())
+        investing_count=sum(bool(x) for x in verified.values())
+        if not verified.get(CHICAGO) and CHICAGO in search:
+            verified[CHICAGO]=optional_release(chicago_release,day,fetch,events.get(CHICAGO,{}))
+        if oil and (official:=oil.result()):
+            market=verified.get(CRUDE)
+            if market and market["fc"]!="–":
+                official=row(official["name"],official["act"],market["fc"],official["prev"])
+            verified[CRUDE]=official
     if not verified.get(FHFA) and FHFA in due:
-        verified[FHFA]=fhfa_release(day,fetch,events["HPI m/m"])
+        verified[FHFA]=optional_release(fhfa_release,day,fetch,events["HPI m/m"])
     # Adjacent requests can return a prior day's releases. Require a unique match.
     def score(page):
         hits=set()
         for r in page:
             en=r["eventName"]
-            if en in HPI:
+            if en in REQUIRE_DATE:
                 continue
             v=verified.get(en)
             if v and number(v["act"])==number(r["actual"]):
@@ -301,7 +398,7 @@ def economic_rows(day,fetch):
     for en,label,slug,alias in SERIES:
         rows=[r for r in chosen if r["eventName"]==en]
         item=verified.get(en)
-        if not item and en in due and en not in HPI:
+        if not item and en in due and en not in REQUIRE_DATE:
             if len(rows)>1:
                 rows=[r for r in rows if number(r.get("consensus"))]
             if len(rows)==1:
@@ -309,30 +406,35 @@ def economic_rows(day,fetch):
                 item=row(label,r["actual"],r.get("consensus"),r.get("previous"))
         if item:
             result.append(item)
-    if len(result)<4:
-        for extra in tradingview(day,fetch):
+    planned={label for en,label,_,_ in SERIES if en in due}
+    def need_more():
+        return len(result)<4 or bool((planned & DATED_LABELS)-{x["name"] for x in result})
+    if need_more():
+        for extra in optional_release(tradingview,day,fetch) or []:
             if all(extra["name"]!=x["name"] for x in result):
                 result.append(extra)
-    if len(result)<4:
-        fallback=marketwatch(day,fetch)
+    if need_more():
+        fallback=optional_release(marketwatch,day,fetch) or []
         print("MarketWatch dated releases:",len(fallback))
         for extra in fallback:
             if all(extra["name"]!=x["name"] for x in result):
                 result.append(extra)
-    if len(result)<4:
-        for extra in official_releases(day,fetch,events):
+    if need_more():
+        for extra in optional_release(official_releases,day,fetch,events) or []:
             if all(extra["name"]!=x["name"] for x in result):
                 result.append(extra)
-    # Keep a missing scheduled housing release visible for the next retry even
+    # Keep a missing scheduled release visible for the next retry even
     # if its companion series succeeded. Forecasts are never actual readings.
     empty=not result
     for en,label,_,alias in SERIES:
-        if en not in due or "5-Year" in en or (not empty and en not in HPI):
+        if en not in due or "5-Year" in en or (not empty and en not in REQUIRE_DATE):
             continue
         if any(x["name"]==label for x in result):
             continue
         e=scheduled(alias)
         result.append(dict(name=label,act="–",prev=e.get("previous") or "–",fc=e.get("forecast") or "–",dir=0))
+    # Optional indicators cannot crowd a scheduled reading out of the widget.
+    result.sort(key=lambda item:item["name"] not in planned)
     print("Economic releases",day,"Nasdaq matches",scores,"Investing.com",investing_count,"FF schedule",len(due),result[:4])
     return result[:4]
 
@@ -344,4 +446,18 @@ def merge_releases(prior, fresh):
         name=item["name"]
         if name not in rows or number(item.get("act")):
             rows[name]=item
-    return sorted(rows.values(),key=lambda x:not number(x.get("act")))[:4]
+    ranked=list(rows.values())
+    if len(ranked)>4:
+        ranked.sort(key=lambda x:(x["name"] not in DATED_LABELS,not number(x.get("act"))))
+    return sorted(ranked[:4],key=lambda x:not number(x.get("act")))
+
+
+def release_notice(rows):
+    if not rows:
+        return "경제지표 미수신"
+    count=sum(bool(number(r.get("act"))) for r in rows)
+    if not count:
+        return "발표치 미수신 · Forex Factory 일정 기준"
+    if count<len(rows):
+        return "일부 경제지표 발표치 미수신"
+    return ""

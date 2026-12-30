@@ -223,6 +223,17 @@ def clean(s):
     return " ".join(html.unescape(re.sub("<[^>]*>", " ", s)).split())
 
 
+def same_us_brief(text,session):
+    """A repost timestamp cannot change the US session named in its heading."""
+    mark=re.match(r"^[^\w]*(?:(\d{4})[./-])?(\d{1,2})(?:[./-]|월\s*)(\d{1,2})일?"
+                  r"(?:\s*\([월화수목금토일]\))?[\s\]*:·-]+"
+                  r"(?:미(?:국)?\s*증시|뉴욕\s*증시|미국장|특징 종목)",text)
+    if not mark:
+        return True
+    date=dt.date.fromisoformat(session)
+    return (not mark[1] or int(mark[1])==date.year) and (int(mark[2]),int(mark[3]))==(date.month,date.day)
+
+
 def telegram(channel):
     page = fetch("https://t.me/s/"+channel, raw=True) or ""
     out = []
@@ -239,7 +250,9 @@ def telegram(channel):
         except ValueError:
             continue
         if str(posted.date()) == day:
-            out.append((clean(msg[1])[:6000], channel, "https://t.me/"+part.split('"')[0], posted))
+            text=clean(msg[1])[:6000]
+            if same_us_brief(text,day):
+                out.append((text, channel, "https://t.me/"+part.split('"')[0], posted))
     return out
 
 
@@ -455,13 +468,14 @@ def main():
         def val(x):
             return "–" if x is None else str(x)+(e.get("unit") or "")
         econ.append(dict(name=e["event"],act=val(a),fc=val(b),prev=val(e.get("prev")),dir=0 if b is None else int(a>b)-int(a<b)))
-    from economy import economic_rows
+    from economy import economic_rows, merge_releases, release_notice, DATED_LABELS
     try:
         free=economic_rows(day,fetch)
     except Exception as exc:
         print("Calendar error",type(exc).__name__)
         free=[]
-    econ=free if any(x["act"]!="–" for x in free) else (econ[:4] or free)
+    # An unrelated Finnhub reading must not hide missing dated releases.
+    econ=free if any(x["act"]!="–" or x["name"] in DATED_LABELS for x in free) else (econ[:4] or free)
     print("Collected news:", {t:sum(x["t"]==t for x in news) for t in tickers})
     if same:
         posted={x["t"]:x for x in old.get("stocks",[])}
@@ -511,7 +525,6 @@ def main():
             print("Headlines",s["t"],[n["title"] for n in news if n["t"]==s["t"]])
     notices=[]
     if same:
-        from economy import merge_releases
         econ=merge_releases(old.get("econ",[]),econ)
         previous={x["t"]:x for x in old["stocks"]}
         for s in stocks:
@@ -523,10 +536,8 @@ def main():
     if unknown:
         notices.append("마감 원인 미확인 · "+", ".join(unknown))
         print("::warning::No verified closing driver for",unknown)
-    if econ and all(x["act"]=="–" for x in econ):
-        notices.append("발표치 미수신 · Forex Factory 일정 기준")
-    if not econ:
-        notices.append("경제지표 미수신")
+    if warning:=release_notice(econ):
+        notices.append(warning)
     if any(x["close"] is None for x in idx):
         notices.append("일부 지수는 기기에서 조회")
     if not result:

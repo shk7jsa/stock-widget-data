@@ -5,7 +5,8 @@ from newsroom import canonical, close_driver, blurb, priority, compact
 
 ISSUERS = {"GOOGL": ("알파벳", "구글"), "AMZN": ("아마존",),
            "NVDA": ("엔비디아",), "SPCX": ("스페이스X", "스페이스엑스")}
-MARK = re.compile(r"([가-힣A-Za-z0-9]+)\s*\(([+-]\d+(?:\.\d+)?|0(?:\.0+)?)%\)")
+MARK = re.compile(r"([가-힣A-Za-z0-9]+)\s*\(\s*([+-]\d+(?:\.\d+)?|0(?:\.0+)?)\s*%\s*\)")
+PUNCTUATION = str.maketrans("−－＋％（）","--+%()")
 GROUP = re.compile(r"\s*(?:[,·/]|과|와|및)\s*")
 RECAP = re.compile(r"(?:전일|전날)\s*(?:보다|대비)\s*[+-]?\d|종가는? 장중|달러로 마감|"
                    r"(?:고가|저가)에서 [\d.,]+달러|[\d.,]+%\s*(?:올라|내려)\s*\$?[\d.,]+|"
@@ -39,7 +40,7 @@ def ready(stock):
 
 def blocks(t,post,pct,*,sibling=False):
     """Respect ticker boundaries and the shared predicate in 'A(+...), B(+...)도'."""
-    post=post.replace("스페이스 X","스페이스X").replace("예고히자","예고하자")
+    post=post.translate(PUNCTUATION).replace("스페이스 X","스페이스X").replace("예고히자","예고하자")
     marks=list(MARK.finditer(post))
     for i,mark in enumerate(marks):
         names=(*ISSUERS[t],"GOOG") if sibling and t=="GOOGL" else (*ISSUERS[t],t)
@@ -183,7 +184,22 @@ def balanced_reason(body,move):
                 "관련 매출이 이미 실적 전망에서 빠져 있어 추가 타격은 제한적이라는 분석이 나왔다. "
                 "장중에는 옵션 거래에 따라 주가가 등락했다.")
     if "전환" in body:
-        return None
+        # A documented reversal can explain the recovery, not the initial move.
+        turn=re.search(r"장중 (?:제한적인 )?(상승|하락)\. (?:이런 가운데|이후|다만|그러나) "
+                       r"([가-힣A-Za-z0-9·, ]{5,85}?) (?:소식|보도)에 (?:결국 )?(상승|하락) 전환 후 "
+                       r"보합권 (?:등락|마감)(?:했다)?(?:\.|$)",body)
+        if (not turn or turn[1]==turn[3] or not move or (move>0)!=(turn[3]=="상승")
+                or re.search("부인|매매 정지|철회|전환 실패|취소|전망|반납|다시 (?:상승|하락)",body)):
+            return None
+        events=turn[2].strip()
+        label=events.rsplit(", ",1)[-1]
+        if not EVENT.search(label) or not 5<=len(label)<=25:
+            return None
+        if label!=events:
+            label+=" 등"
+        early="약세" if move>0 else "강세"
+        return label,(f"장중 {early}를 보이다가 {events} 소식에 {turn[3]}세로 돌아섰다. "
+                      "이후 주가는 보합권에 머물렀다.")
     clause=re.split(r"\.(?:\s|$)",body)[0]
     # Only the offset is known. Do not turn encouraging news into the cause
     # of a decline or invent an explanation for the initial weakness.
@@ -276,6 +292,7 @@ def reversal_reason(body,move):
 def sentence_reason(t,name,body,move):
     """Copy a complete causal clause, never a truncated prefix or a range quote."""
     lead=re.split(r"\.(?:\s|$)",body,1)[0]
+    lead=re.sub(r"("+UP+"|"+DOWN+r")(?:세)?(?:로|하며|를 보이며)? (?:마감(?:했다)?|장을 마쳤다)$",r"\1",lead)
     # A partial giveback does not negate the original catalyst. Do not
     # substitute an intraday move when the stock actually reversed direction.
     lead=re.sub(r"(상승|하락|반등|급등|급락)했(?:지만|으나) .{0,40}(?:상승|하락|낙) ?폭[을이]? (?:대부분 |일부 )?(?:반납|축소|줄였다)$",r"\1",lead)
@@ -287,7 +304,8 @@ def sentence_reason(t,name,body,move):
     if (not EVENT.search(lead) or len(lead)>108 or RECAP.search(lead) or wrong_direction(lead,move)
             or re.search(r"불구하고|반면|시간 ?외|개장 전",lead)):
         return None
-    match=re.fullmatch(r"(.{5,95}?)(?:에 힘입어|의 영향으로|로 인해|에 따라|으로|로|에|하자|면서|하며| 속|[이가] (?:부각되자|부각되며|높아지자|커지자)) "
+    match=re.fullmatch(r"(.{5,95}?)(?:에 힘입어|의 영향으로|로 인해|에 따라|으로|로|에|하자|면서|하며| 속|"
+                       r"[이가] (?:부각되|전해지|확산되|높아지|커지)(?:자|며|면서)) "
                        r"(?:주가(?:가|는)? )?(?:소폭 |큰 폭 )?("+UP+"|"+DOWN+r")(?:했다|를 보였다)?",lead)
     if not match:
         return None
@@ -359,6 +377,7 @@ def sector_reason(stock,notes):
         if not isinstance(note,tuple) or not canonical(note[1]):
             continue
         text,url=note
+        text=text.translate(PUNCTUATION)
         for tag in SECTORS[t]:
             heading=r"(?<![가-힣])(?:테마\([^():]{0,18}"+tag+r"[^():]{0,18}\)|"+tag+r"(?:주| 관련주)?)[：:] "
             for section in re.split(heading,text)[1:]:
