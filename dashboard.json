@@ -1,6 +1,6 @@
 {
   "day": "2026-12-30",
-  "at": "2026-12-30T21:59:25+00:00",
+  "at": "2026-12-30T23:48:49+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -9,8 +9,8 @@
     },
     {
       "name": "나스닥",
-      "close": null,
-      "pct": null
+      "close": 24729.82,
+      "pct": -0.83
     }
   ],
   "stocks": [
@@ -21,10 +21,10 @@
       "short": "관련 소식 · 내년 AI 칩 생산량 엔비디아 수준 예상",
       "why": "당일 주요 보도는 ‘내년 AI 칩 생산량 엔비디아 수준 예상’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
       "close": 282.05,
-      "low": 279.84,
-      "high": 285.19,
-      "chg": -3.5,
       "pct": -1.23,
+      "chg": -3.5,
+      "low": 279.87,
+      "high": 285.19,
       "whyKind": "context",
       "whySources": [
         "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sSUgzZHktZkMyTjVaazY4THE2Q2ZJWFNCVUFFRi1vTHNlMDRmWnVyUUtPMU90ZXREVG1TU3hHRmFwcHhiXzhKbEhwR1Q2MGx6d0hRTw?oc=5"
@@ -69,16 +69,16 @@
       "short": "마감 원인 미확인",
       "why": "당일 마감 해설에서 주가에 영향을 준 구체적인 요인을 확인하지 못했다.",
       "close": 151.0,
-      "pct": -2.27,
-      "chg": -3.5,
       "low": 148.19,
       "high": 155.24,
+      "chg": -3.5,
+      "pct": -2.27,
       "whyKind": "unconfirmed",
       "whySources": []
     }
   ],
   "mood": {
-    "sum": "필라델피아 반도체 지수는 1.49% 하락했다.\nS&P500지수가 옵션시장 감마 전환 추정 수준인 7,378.7p를 하회하자 하락이 하락을 확대하는 모습을 보인 점도 특징.\n관심 종목 4개 중 0개가 올랐고 4개가 내렸다.",
+    "sum": "필라델피아 반도체 지수는 1.49% 하락했다.\nS&P500지수가 옵션시장 감마 전환 추정 수준인 7,378.7p를 하회하자 하락이 하락을 확대하는 모습을 보인 점도 특징.\nS&P 500은 -0.84%, 나스닥은 -0.83%로 마감했다.",
     "up": "데이터독, 아카마이는 AI 서비스 운영 과정에서 시스템 모니터링과 데이터 보안 수요 증가 기대에 상승했다.\n옥타는 사용자 인증 및 접근 권한 관리 수요 증가 기대에 강세를 보였다.",
     "down": "결국 엔비다의 영향력이 점차 감소되고 있음을 보여주는 사례가 증가하자 옵션 거래도 영향을 주며 하락했다.\n인텔은 CPU 관련 스타트업 인수 가능성에도 반도체 업종 전반의 매물 출회에 결국 하락했다.\n반면, 리게티컴퓨팅, 디웨이브 퀀텀등은 매물 소화하며 하락했다.",
     "head": "스페이스X와 앤트로픽의 관계"
@@ -87,8 +87,6 @@
     "https://t.me/ehdwl/11449",
     "https://t.me/ehdwl/11450",
     "https://t.me/ehdwl/11451",
-    "https://t.me/insidertracking/72780",
-    "https://t.me/insidertracking/72782",
     "https://t.me/insidertracking/72786"
   ],
   "econ": [
@@ -140,15 +138,15 @@
     },
     {
       "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Wam5RSW9Zb2ZQSFQ0NllwTm9LTVRNMkZpcFIxRXgyZmwyX3M5c0lhakttdGNybF9LVnlXX29WVVJ6TzRTZmZ1ZngwbWZWbVZBZzYzd19TeWM1ODFPNnFXT29vQUptYjh4ZFZuNA?oc=5",
-      "src": "플레이포럼",
-      "title": "31일부터 국내 구글플레이 수수료 개편…설치 시점·결제 방식 따라 차등 적용"
-    },
-    {
-      "t": "GOOGL",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XczA4V2xoM2UxbHIyM19zeXlILWl0Q2hNM3Q5N0FJT1AzX1ZFQmd0UTFHZHNRcW5LZmFVQ0FHUTA2ZDlNeEFTS1NzbWVWNzgwOHN1eWhCMVFMaFJyY014UTRYY1ZKOE03NnE1WUp3?oc=5",
       "src": "국제뉴스",
       "title": "구글, 제미니 4 수소·탄소 코드 무단 복제 확인…가중치 복제 여부는 미공개"
+    },
+    {
+      "t": "GOOGL",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1HWW1XdEM5c3JycXdYU2UyNDJLcWc1QzlPbk5FQTlnVGplNk1wM3Rsa1gtRzMzQW9qQi1xaTR5R2kzTWZfMXdidzVBdkk0Q1NGZnNnajRB?oc=5",
+      "src": "위키트리",
+      "title": "구글, 픽셀10 ‘카메라 코치’ 출시 1년여 만에 접는다…2027년 1월 31일 자동 삭제"
     },
     {
       "t": "AMZN",
@@ -158,9 +156,21 @@
     },
     {
       "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMVFrRjRiaVJnTmhEN0h5Z1g4QmR3QjdHdHlxWktDY3FpbzFSOW1wYlQxT0hXU0VLMjVZaVNBM0ltM3dCYThKZF94ZzRxc0V1NHNZY3Z1NVRuT3pRelZOTFZOT2RKMHJqNktCdmpxbUJudXFGcHVXUlA4WnBfVmpYM21va2duallYQUhJMnVQZExrLTA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZTVWYnhBVkJaU29tMUpxenlmODVUVDJWYXlxQzFzSDJlWDQtdmtvRU8yeUFiMFJwSUdfRkdoM2o3bDQ5d3lKNzJiVGM3YzhpTGg3SGpXdWliemFhX05QVm5sWEZrOGJZVkhZdkJhcGlBS0c2WlJFc3lJZElZSjgxQkxnMnNBVkE1bW9KRUNxd2M0UXM?oc=5",
       "src": "데일리바이트",
       "title": "아마존, 엔비디아 B200 클라우드 칩 예약 가격 10% 인상"
+    },
+    {
+      "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQakU2WlE1aW1qcjBqam5talhGaEhnRzNXb2QwSnFaSXE5NXB3OURlWXlGMkkyYWdLQmpNTzR6Q0l3ZVB6WkZtOFRhWmRDZE14aUZKclFZbm95bmtaYTFEM0VQNkpUN0EzYjFEUXVVenEwSzloRldIRUxFWS1HNFJiN1JGZi0?oc=5",
+      "src": "패션포스트",
+      "title": "아마존, 새로운 상품에 ‘신상’ 배지 부착"
+    },
+    {
+      "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9GTFRKcUVNd21oZ1JTczhfM2d2aEt0cnVDSnVLR1dpYnV3ZnJhUF9kTUI0R0g4WHB1dHE1ajdZZTdkZ003WDhrVzg5ei1pazBpQVlrSDhwaWpWQTg1MGpDWEx6VUl0Zw?oc=5",
+      "src": "싱글리스트",
+      "title": "안보현·이성민 ‘신의 구슬’, 아마존 프라임비디오 5개국 1위…32개국 TOP10"
     },
     {
       "t": "NVDA",
@@ -170,21 +180,21 @@
     },
     {
       "t": "NVDA",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE91LWFkNVZmVXhwcVZHU3ZaQnJ3WXN0LWVrekdlMVJMQkctWGczZFpINkdQSEpYZ0swVHBPZmY1MjdIbDFpMWQzOUtMNUl2OGo2SmJTWnl0NU5Va0lFT1VkQzBOWF9xWjFnWGpHOHNrY09kRUU?oc=5",
+      "src": "핀포인트뉴스",
+      "title": "미국 대중국 반도체 규제에 엔비디아 급락…AI 반도체 랠리 꺾이나"
+    },
+    {
+      "t": "NVDA",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4wYW9kYUNUcVJjTGpXYVl2Rmk1S0R1ZExnOTBjUmZUdlVZQWc4WC1BVnlwVXQwM2ptTlAwLTAyZ1NMdzRScWtSOF9jb0xzcEhILVVhczJDN0Fkd3ljRlRBejFfTQ?oc=5",
+      "src": "CBC뉴스",
+      "title": "엔비디아 ⑩ㅣ AI 패권 굳히기 총력전…글로벌 투자 확대에도 중국 추격·규제 압박"
+    },
+    {
+      "t": "NVDA",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZRlhnVHozTDN4T2tMazRDWkZELWlpbldjMlczUzdiVmFBc3FFVXNYeFRVRkF6TXNaY3lJLXZfMnVNWXYxUkRHNk4yNzQyZDBkb19ldEVuZk01dVVLZkw1WG45dzliRzBQWVlz0gFvQVVfeXFMTTYzcjlTeXhQR0RyZnI0NDJsdTZyUVhyZ21HcWZTSFhKclFmaXh1Ny1jVDZpLXlzNGRqU3kxYnBEUVFlQVBfUDU4NjNUdlFPUUo1N2V0T0FPLWxsSllTUHFNRG9pcnJWMFZPQlpTajc0?oc=5",
       "src": "한스경제",
       "title": "인도네시아 “엔비디아 칩 재수출 없다”…통제 마련"
-    },
-    {
-      "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1qWW5nRk1HdFNmMV8xaWJSejJYOXNPb2VFVnhqRFMxdHpnX09CeTZtaVpxMEF2UTVhZGhSRVhUWFptdjF4cnlDcWRoSVFGbnNQb0puTHNYTDdMZw?oc=5",
-      "src": "한국경제",
-      "title": "엔비디아 잡으려 칩값까지 빌려준다…브로드컴의 21조원 승부"
-    },
-    {
-      "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qdHZya2t4aUdMbXFUVXlGX1lneDV3WE9rYmpGWVFtdkU4Y3E5ZFFFNk1SdEljQ1JJbVYxazBqVFBWRTBtT3BnOHA5QjQ1YV8wQmxTamlVZVN1UQ?oc=5",
-      "src": "아주경제",
-      "title": "젠슨 황 사생활 논란+미국 정치권 압박 겹친 엔비디아…AI 칩 시장 판도 바뀌나"
     },
     {
       "t": "SPCX",
@@ -215,13 +225,7 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZdE1uVnhrazByd1lLNGFjUVllRDlDOXktaXVZaHl1MmozbElBc1NGRHplVFZmR2QzaExuOWVNeXBvbU1aLWhBdkwzMDVWbGx4QWVLZW1USW9SZVhZTXFGV0x4STRNREtjUHc?oc=5",
       "src": "AI타임스",
       "title": "스페이스X, '클로드'로 그록 몰래 학습…앤트로픽 항의에 중단"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQakU2WlE1aW1qcjBqam5talhGaEhnRzNXb2QwSnFaSXE5NXB3OURlWXlGMkkyYWdLQmpNTzR6Q0l3ZVB6WkZtOFRhWmRDZE14aUZKclFZbm95bmtaYTFEM0VQNkpUN0EzYjFEUXVVenEwSzloRldIRUxFWS1HNFJiN1JGZi0?oc=5",
-      "src": "패션포스트",
-      "title": "아마존, 새로운 상품에 ‘신상’ 배지 부착"
     }
   ],
-  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인 · 확인된 뉴스 19건"
+  "notice": "마감 원인 미확인 · GOOGL, AMZN, NVDA, SPCX · 시황 보완 필요 · 상승 요인"
 }
