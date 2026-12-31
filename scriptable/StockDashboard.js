@@ -91,7 +91,7 @@ function usable(d){
 }
 // Older caches may contain a price recap in place of an explanation.
 function priceRecap(x){
-  return /(?:전날|전일)\s*(?:보다|대비)\s*[+-]?\d|종가는? 장중|달러로 마감|상세 시세 보기|관련 뉴스 보기|전일 종가/.test([x.why,x.short].join(" "))
+  return /(?:전날|전일)\s*(?:보다|대비)\s*[+-]?\d|종가는? 장중|달러로 마감|상세 시세 보기|관련 뉴스 보기|전일 종가|마감 원인 미확인/.test([x.why,x.short].join(" "))
 }
 function complete(d){
   return usable(d)&&!d.direct&&d.idx.every(i=>valid(i.close))&&
@@ -144,7 +144,13 @@ async function market(){
       if(!valid(x.close)&&valid(q?.close))Object.assign(x,{close:q.close,pct:q.pct,low:q.low,high:q.high,chg:q.chg})
       if(i>=2&&cached&&!old.direct){
         if(!valid(x.pc)&&valid(cached.pc))x.pc=cached.pc
-        for(const k of ["short","why","event"])if(!x[k]&&cached[k])x[k]=cached[k]
+        if(!x.event&&cached.event)x.event=cached.event
+        if((!x.short||!x.why||["context","unconfirmed"].includes(x.whyKind))&&
+           cached.t===x.t&&valid(x.close)&&cached.close===x.close&&cached.pct===x.pct&&
+           cached.short&&cached.why&&!priceRecap(cached)&&
+           ["company","market"].includes(cached.whyKind)&&cached.whySources?.length){
+          for(const k of ["short","why","whyKind","whySources"])x[k]=cached[k]
+        }
       }
     }
     feed.idx.forEach(fill)
@@ -283,10 +289,8 @@ async function run(){
   const label=(stale?"⚠ 갱신 확인 · ":"")+source+(d.day?" · "+d.day.slice(5).replace("-","/")+" 마감":"")
   const mood=d.mood||{}
   function stockNote(x,detail=false){
-    if(priceRecap(x))return "마감 원인 미확인 · 새로고침 필요"
-    if(detail&&x.why)return x.why
-    if(x.short)return x.short
-    return "마감 원인 미확인 · 뉴스 미수신"
+    if(priceRecap(x)||x.whyKind==="unconfirmed")return ""
+    return (detail&&x.why)||x.short||""
   }
   const indices=quotes.map(({data,stored},i)=>{
     const usableQuote=data&&data.day>=d.day
@@ -423,7 +427,8 @@ async function run(){
           w.addSpacer(5)
           const articles=(Array.isArray(d.news)?d.news:[]).filter(n=>n.t===page).slice(0,5)
           const dense=articles.reduce((n,a)=>n+String(a.title).length,0)>170
-          paragraph(w,"📌 "+stockNote(x,true),dense ? .84 : .94)
+          const detail=stockNote(x,true)
+          if(detail)paragraph(w,"📌 "+detail,dense ? .84 : .94)
           gap()
           if(!articles.length)text(w,"관련 뉴스 미수신",1,gray)
           for(const n of articles){
@@ -544,7 +549,8 @@ async function run(){
           text(band,"  📅 "+x.event+"  ",.96,yellow,true)
           container.addSpacer()
         }
-        text(box,"📌 "+stockNote(x),.98,"#D1D1D6")
+        const reason=stockNote(x)
+        if(reason)text(box,"📌 "+reason,.98,"#D1D1D6")
       }
     }
     if(manual&&!config.runsInWidget){
@@ -576,7 +582,8 @@ async function run(){
   for(const x of ordered){
     html+='<section><h2>'+esc(x.t)+change(x)+'</h2>$'+fmt(x.close)+'　('+signed(x.chg)+')<small>저 '+fmt(x.low)+' · 고 '+fmt(x.high)+' · 풋/콜 '+pc(x.pc)+'</small>'
     if(x.event)html+='<b>'+esc(x.event)+'</b>'
-    html+='<p>'+esc(stockNote(x,true))+'</p>'
+    const detail=stockNote(x,true)
+    if(detail)html+='<p>'+esc(detail)+'</p>'
     for(const n of (Array.isArray(d.news)?d.news:[]).filter(n=>n.t===x.t)){
       const ok=/^https:\/\//i.test(n.url)
       html+='<a '+(ok?'href="'+esc(n.url)+'"':'')+'>'+esc(n.title)+'<small>└ '+esc(n.src)+(ok?' ↗':'')+'</small></a>'

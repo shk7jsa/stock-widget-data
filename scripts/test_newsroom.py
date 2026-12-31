@@ -1,5 +1,6 @@
 import unittest
-from newsroom import similar, faithful, canonical, close_driver, blurb, sourced_sentence, cause_label
+from drivers import apply_reason, ready
+from newsroom import similar, faithful, canonical, close_driver, sourced_sentence, cause_label
 from editor import translated_news
 
 
@@ -21,9 +22,10 @@ class NewsroomTests(unittest.TestCase):
         notes=["엔비디아(-4.60%)는 수출통제 부담에 하락. 장중 신용등급 하향으로 낙폭 확대. 아마존(+1.19%)은 온라인 소매판매가 전년 대비 13.7% 증가하자 상승."]
         self.assertNotIn("13.7",close_driver("NVDA",notes)[0])
         self.assertIn("13.7",close_driver("AMZN",notes)[0])
-        short,why=blurb(dict(t="NVDA"),[dict(title="엔비디아, 임시 경영진 구성 계획 공개")])
-        self.assertNotIn("관련 뉴스 보기",short)
-        self.assertNotIn(short,why)
+        stock=dict(t="NVDA",pct=-1)
+        apply_reason(stock,[],[dict(title="엔비디아, 임시 경영진 구성 계획 공개")])
+        self.assertEqual((stock["short"],stock["why"],stock["whySources"]),("","",[]))
+        self.assertFalse(ready(stock))
 
 
     def test_other_session_and_attribution(self):

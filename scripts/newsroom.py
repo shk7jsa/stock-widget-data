@@ -11,8 +11,11 @@ NY = ZoneInfo("America/New_York")
 NAMES = {"GOOGL":r"구글|알파벳|제미나이", "AMZN":r"아마존|AWS",
          "NVDA":r"엔비디아|젠슨 황", "SPCX":r"스페이스 ?X|스타십|스타링크"}
 TOPICS = (
+    r"^(?=.*(?:구글|알파벳|Google|Alphabet))(?=.*(?:엔비디아|Nvidia))(?=.*(?:AI 칩|AI 반도체|TPU|AI chip))(?=.*(?:생산량|생산 규모|증산|production))",
+    r"^(?=.*(?:스페이스 ?X|그록|SpaceX|Grok))(?=.*(?:클로드|앤트로픽|Claude|Anthropic))(?=.*(?:무단|학습|증류|도용|훈련|\btrain(?:ed|ing)?\b|distill))",
+    r"^(?=.*(?:아마존|AWS|Amazon))(?=.*(?:엔비디아|Nvidia|B200))(?=.*(?:대여료|임대료|예약 가격|rent|rental))",
     r"^(?=.*(?:구글|Google))(?=.*(?:수수료율|인하 수수료|결제 선택 프로그램|플레이 수수료))",
-    r"구글 해킹|^(?=.*(?:제미나이|제미니|구글|Google|Gemini|Alphabet|알파벳))(?=.*(?:유출|탈취|도난|해킹|해커|침입|복사|cyberattack|breach|hack(?:er|ed|ing)?\b|copied code|steals? .{0,24}code))(?=.*(?:모델|코드|AI|제미나이|Gemini|클라우드|code|model))",
+    r"구글 해킹|^(?=.*(?:제미나이|제미니|구글|Google|Gemini|Alphabet|알파벳))(?=.*(?:유출|탈취|도난|해킹|해커|침입|복사|무단 복제|cyberattack|breach|hack(?:er|ed|ing)?\b|copied code|steals? .{0,24}code))(?=.*(?:모델|코드|AI|제미나이|Gemini|클라우드|code|model))",
     r"루나링크|lunar\s?link|달.{0,10}(?:통신망|위성 ?통신|위성망|605기|초고속 인터넷)|605.satellite|moon satellite network",
     r"^(?=.*(?:엔비디아|Nvidia|GPU))(?=.*(?:구글·AMD|구글과 AMD|Google and AMD|경쟁 (?:본격화|구도)|독주에 균열|경쟁 심화|추격 가속))",
     r"^(?=.*(?:머스크|스페이스X|Musk|SpaceX))(?=.*(?:엔비디아|Nvidia|칩))(?=.*(?:같은 가격|특혜|할인|똑같은 가격|discount|consistent pricing))",
@@ -190,12 +193,6 @@ def compact(t,title):
                 and not re.search(NOISE+r"|[‘“]|[은는이가을를와과의]$|에서$|으로$|따른$",short)):
             return short
     return ""
-
-def blurb(s,items):
-    """Unknown is an explicit retry state. A closing quote is never an explanation."""
-    return ("마감 원인 미확인",
-            "당일 마감 해설에서 주가에 영향을 준 구체적인 요인을 확인하지 못했다.")
-
 
 def sourced_sentence(t,brief,pct):
     """Extract one complete sentence tying the company to an event, bounded by the next stock."""

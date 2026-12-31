@@ -1,7 +1,7 @@
 """Extract the reason and the short label from the same dated closing account."""
 import re
 
-from newsroom import canonical, close_driver, blurb, priority, compact
+from newsroom import canonical, close_driver, priority, compact
 
 ISSUERS = {"GOOGL": ("알파벳", "구글"), "AMZN": ("아마존",),
            "NVDA": ("엔비디아",), "SPCX": ("스페이스X", "스페이스엑스")}
@@ -12,6 +12,7 @@ RECAP = re.compile(r"(?:전일|전날)\s*(?:보다|대비)\s*[+-]?\d|종가는? 
                    r"(?:고가|저가)에서 [\d.,]+달러|[\d.,]+%\s*(?:올라|내려)\s*\$?[\d.,]+|"
                    r"상세 시세 보기|관련 뉴스 보기|전일 종가|장중 [\d.,]+[~–-][\d.,]+달러")
 EVENT = re.compile(r"수출|반도체|관세|규제|정책|허용|매각|인수|점유율|합병|계약|수주|주문|제휴|"
+                   r"유출|탈취|무단(?:으로)? (?:사용|활용)|조달|분쟁|판로|지식재산권|인프라|침해|고객 이탈|과징금|결함|리콜|"
                    r"실적|수익|매출|성장|전망|기대|우려|부담|거래|매수|매도|수요|공급|판매|비용|투자|"
                    r"금리|물가|재고|생산|소송|판결|승인|신용등급|목표주가|목표가|등급|자사주|자금|"
                    r"서비스|발사|연기|회수|시험|배치|협력|기술|개발|출시|신제품|경쟁|경영|차익|수급|법안|"
@@ -38,7 +39,13 @@ def ready(stock):
             any(canonical(url) for url in sources if isinstance(url,str)))
 
 
-def blocks(t,post,pct,*,sibling=False):
+def separate_headings(text):
+    # Telegram often flattens a line break before the next industry heading.
+    return re.sub(r"((?:상승|하락|강세|약세|급등|급락|부진|반등|등락|마감)(?: 지속| 전환)?) "
+                  r"(?=[가-힣A-Za-z][가-힣A-Za-z,·/ ]{1,20}[：:] )",r"\1. ",text)
+
+
+def blocks(t,post,pct,*,sibling=False,with_caption=False):
     """Respect ticker boundaries and the shared predicate in 'A(+...), B(+...)도'."""
     post=post.translate(PUNCTUATION).replace("스페이스 X","스페이스X").replace("예고히자","예고하자")
     marks=list(MARK.finditer(post))
@@ -58,7 +65,7 @@ def blocks(t,post,pct,*,sibling=False):
         match=re.match(r"\s*(?:등(?:은|이)?|은|는|이|가|도)\s+(.+)",after)
         if not match:
             continue
-        body=re.split(r"[.!?]\s+[^.]{1,26}?: |[\n★■▶]",match[1],1)[0].strip()
+        body=re.split(r"[.!?]\s+[^.]{1,26}?[：:] |[\n★■▶]",separate_headings(match[1]),1)[0].strip()
         body=re.split(r"(?<=\.)\s+(?=.{2,18}?:)",body)[0][:420]
         if not re.search(r"취소된 보도|사실무근|오보|https?://",body):
             # A following peer can complete a shared sector clause, but never
@@ -68,7 +75,14 @@ def blocks(t,post,pct,*,sibling=False):
                 sector=re.match(r"\s*등 ([가-힣]{2,10}) 관련주도 동반 (약세|강세)\.",tail)
                 if sector:
                     body+=f" {sector[1]} 관련주도 동반 {sector[2]}."
-            yield start!=end,mark[1],body,move
+            item=start!=end,mark[1],body,move
+            if with_caption:
+                # A caption belongs only to the immediately adjacent signed issuer.
+                prefix=post[max(0,mark.start()-95):mark.start()]
+                caption=re.search(r"(?:^|[：:\n]\s*)"+re.escape(mark[1])+r"[,，] ([^.:：\n]{5,65})\s*$",prefix)
+                yield (*item,caption[1].strip() if caption and start==end else "")
+            else:
+                yield item
 
 
 def wrong_direction(text,pct):
@@ -131,6 +145,18 @@ def disclosure_reason(t,body,move):
         return None
     lead,_,detail=body.partition(". ")
     lead=lead.rstrip(".")
+    # A prior disclosure can still be the explicit reason for today's move.
+    # Require both the disclosure and a causal link to continued weakness.
+    incident=re.fullmatch(r"(전일 |전날 )?([가-힣A-Za-z]+(?: \d+)?) (?:[가-힣A-Za-z0-9 ]{1,32}의 )?"
+                          r"(?:AI )?모델 (?:소스 ?)?코드가 (?:탈취|유출)됐다고 (?:발표한|밝힌) "
+                          r"(?:여파|영향)로 (?:하락|약세)(?: 지속|가 이어졌다)?",lead)
+    if move<0 and incident:
+        model=incident[2]
+        when="전날 " if incident[1] else ""
+        why=f"{when}{model} 모델 코드 유출을 공개한 여파로 주가가 약세를 보였다."
+        if re.search(r"경쟁 기업.{0,30}시간과 비용을 절감.{0,30}기술적 우위.{0,20}불확실성",detail):
+            why+=" 경쟁사의 개발 기간이 짧아지면 기술 우위가 약해질 수 있다는 우려가 이어졌다."
+        return model+" 코드 유출 여파",why
     # A security incident may be explained only in the next sentence. Require
     # the issuer's confirmation before naming the affected product or count.
     if move<0 and re.search(r"(?:^|에도 )(?:해킹|사이버 공격) 소식에 (?:하락|급락|약세)$",lead):
@@ -292,6 +318,7 @@ def reversal_reason(body,move):
 def sentence_reason(t,name,body,move):
     """Copy a complete causal clause, never a truncated prefix or a range quote."""
     lead=re.split(r"\.(?:\s|$)",body,1)[0]
+    lead=re.sub(r"(상승|하락|급등|급락|약세|강세) 지속$",r"\1",lead)
     lead=re.sub(r"("+UP+"|"+DOWN+r")(?:세)?(?:로|하며|를 보이며)? (?:마감(?:했다)?|장을 마쳤다)$",r"\1",lead)
     # A partial giveback does not negate the original catalyst. Do not
     # substitute an intraday move when the stock actually reversed direction.
@@ -336,6 +363,80 @@ def sentence_reason(t,name,body,move):
     if label and not re.search(r"^(?:그|이|해당|이런|관련) (?:소식|우려|기대|보도|부담)",label):
         return label,why
     return None
+
+
+def caption_reason(t,caption,body,move):
+    """Pair a named cause in a heading with the explaining sentence below it."""
+    if not caption or not move:
+        return None
+    lead=re.split(r"\.(?:\s|$)",body,1)[0]
+    if (not 8<=len(lead)<=100 or RECAP.search(lead+" "+caption)
+            or re.search(r"부인|오보|사실무근|무관|장전|시간 ?외|개장 전|반면|전환 실패|불구하고|에도 |반납|실패한 보도",caption+" "+body)):
+        return None
+    direction=UP if move>0 else DOWN
+    title=re.fullmatch(r"(.{4,48}?)(?:에 따라|으로|로|에) (?:"+direction+r")",caption)
+    if not title or not EVENT.search(title[1]) or not EVENT.search(lead):
+        return None
+    clause=re.fullmatch(r"(.{4,88}?(?:보도에|소식에|보도하자|발표하자|영향으로|부담에|우려에)) "
+                        r"("+direction+r")( 전환| 지속)?",lead)
+    if not clause:
+        return None
+    label=title[1].replace(" 시장 확대에 따른 경쟁 심화"," 경쟁 심화")
+    if len(label)>28:
+        return None
+    issuer=ISSUERS[t][0]
+    explanation=clause[1].replace("OpenAI","오픈AI")
+    extra=""
+    if clause[3]==" 전환":
+        # Keep an allegation attributed to the outlet, not stated as a fact.
+        subject=issuer+("가" if issuer.endswith("X") else particle(issuer,"이","가"))
+        ending="상승세로 돌아섰다" if move>0 else "하락세로 돌아섰다"
+        if move<0 and re.search(r"공급 ?계약.{0,50}해지.{0,45}매출.{0,10}불확실성",body):
+            extra=" 공급 계약이 해지될 경우 매출에 미칠 영향도 우려됐다."
+        report=re.fullmatch(r"(뉴욕타임스|로이터|블룸버그|월스트리트저널)[이가] (.+?) 자사 AI 모델인 (.+?) 보도하자",explanation)
+        if report and not re.search(r"무관|외부|경쟁사|"+re.escape(issuer),report[2]):
+            outlet=report[1]+particle(report[1],"은","는")
+            return label,(f"{outlet} {subject} {report[2]} {report[3]} 보도했다. "
+                          f"보도 이후 주가가 {ending}."+extra)
+    else:
+        ending="강세를 보였다" if move>0 else "약세를 보였다"
+        if move<0 and "경쟁 심화 우려" in label:
+            extra=" "+label.removesuffix(" 우려")+"에 대한 우려가 커졌다."
+    return label,f"{explanation} {issuer} 주가가 {ending}."+extra
+
+
+def closing_background(day,notes):
+    """Dated broad-market context only. It cannot satisfy a missing company driver."""
+    _,month,date=map(int,day.split("-"))
+    for text,url in notes:
+        if not canonical(url):
+            continue
+        lead=re.match(r"^0?"+str(month)+r"/0?"+str(date)+r" 미 증시, (.{5,40}?)(?:에|으로|로) "
+                      r"(하락|상승|약세|강세|부진)(?: 후 [^.,]{1,40})? 미 증시는 ",text)
+        if not lead or not EVENT.search(lead[1]) or RECAP.search(lead[1]):
+            continue
+        if re.search(r"오보|부인|전망|반면|에도|무관|예상|시간 ?외|장전",lead[1]):
+            continue
+        cause=lead[1]
+        if len(cause)>23:
+            continue
+        trend="약세" if lead[2] in ("하락","약세","부진") else "강세"
+        return cause,trend,url
+
+
+def add_background(stocks,day,notes):
+    context=closing_background(day,notes)
+    if not context:
+        return
+    cause,trend,url=context
+    for stock in stocks:
+        pct=stock.get("pct")
+        if (ready(stock) or not pct or (pct>0)!=(trend=="강세")
+                or (stock.get("whyKind")=="context" and not stock.get("short","").startswith("관련 소식"))):
+            continue
+        stock.update(short="시장 배경 · "+cause,whyKind="context",whySources=[url],
+                     why=f"시장 배경 · 마감 해설은 미 증시 전반의 {trend} 요인으로 {cause}{particle(cause,'을','를')} 꼽았다. "
+                         "해당 종목에 미친 영향은 별도로 밝히지 않았다.")
 
 
 def article_reason(stock,items):
@@ -427,7 +528,7 @@ def apply_reason(stock,notes,items,prior=None):
         text,url=note if isinstance(note,tuple) else (note,"")
         if url and not canonical(url):
             continue
-        for shared,name,body,move in blocks(t,text,pct):
+        for shared,name,body,move,caption in blocks(t,text,pct,with_caption=True):
             flat=balanced_reason(body,move) if not shared else None
             if flat:
                 reasons.append((False,flat,url))
@@ -437,7 +538,8 @@ def apply_reason(stock,notes,items,prior=None):
             if shared:
                 pair=shared_reason(t,body,move) or sentence_reason(t,name,body,move)
             else:
-                pair=disclosure_reason(t,body,move) or reversal_reason(body,move) or specific_reason(t,body,move)
+                pair=(disclosure_reason(t,body,move) or reversal_reason(body,move)
+                      or specific_reason(t,body,move) or caption_reason(t,caption,body,move))
                 if not pair and not wrong_direction(body.split(". ")[0],move):
                     pair=close_driver(t,[name+f"({move:+.2f}%)는 "+body])
                     if pair and ((move>=0 and "밀렸다" in pair[1]) or (move<0 and "증가" in pair[0])):
@@ -459,8 +561,8 @@ def apply_reason(stock,notes,items,prior=None):
             label,why,url=sector
             stock.update(short=label,why=why,whyKind="market",whySources=[url])
         else:
-            label,why=blurb(stock,items)
-            stock.update(short=label,why=why,whyKind="unconfirmed",whySources=[])
+            # Keep the missing evidence retryable while more sources are checked.
+            stock.update(short="",why="",whyKind="unconfirmed",whySources=[])
             for item in sorted(items,key=lambda n:-priority(t,n["title"])):
                 # An announcement provides context, not evidence that it moved the stock.
                 title=item["title"]

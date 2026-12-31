@@ -141,6 +141,19 @@ async function tap(id){
     await tap("home")
   }
   console.log("Passed: a corrected feed replaces all four cached summaries and details")
+  // A new partial from the same session may lose the text and its attribution.
+  const partial=structuredClone(fixture)
+  partial.at=new Date(Date.parse(fixture.at)+60000).toISOString()
+  for(const s of partial.stocks)Object.assign(s,{short:"",why:"",whyKind:"unconfirmed",whySources:[]})
+  feed=partial
+  await tap("refresh")
+  const recovered=JSON.parse(store.get("docs/stock-board-v1.json"))
+  for(const [i,stock] of fixture.stocks.entries()){
+    assert(labels.includes("📌 "+stock.short))
+    assert.deepEqual(recovered.stocks[i].whySources,stock.whySources)
+    assert.equal(recovered.stocks[i].whyKind,stock.whyKind)
+  }
+  feed=fixture
   // The screenshot case. A direct price-only cache exists before the
   // delayed report gets published. The button must replace it on the same day.
   const path="docs/stock-board-v1.json"
@@ -156,7 +169,7 @@ async function tap(id){
   store.set(path,JSON.stringify(direct))
   await tap("refresh")
   assert(labels.includes("시세만 수신 · 시황 대기"))
-  assert(labels.some(s=>s.includes("마감 원인 미확인 · 뉴스 미수신")))
+  assert(!labels.some(s=>s.includes("마감 원인 미확인")||s.startsWith("📌")))
   assert(!labels.some(s=>s.includes("전일 종가")))
   assert(!labels.some(s=>s.includes("상세 시세 보기")))
   feed=fixture
@@ -175,7 +188,7 @@ async function tap(id){
   store.delete(path+".good")
   store.set(path,JSON.stringify(legacy))
   await tap("SPCX")
-  assert(labels.some(x=>x.includes("마감 원인 미확인")))
+  assert(!labels.some(x=>x.includes("마감 원인 미확인")||x.startsWith("📌")))
   assert(!labels.some(x=>x.includes("전일보다")))
   await tap("home")
   await tap("refresh")

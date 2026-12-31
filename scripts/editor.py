@@ -3,7 +3,7 @@ import json
 import os
 from itertools import combinations
 from newsroom import canonical, similar, tidy, faithful, NOISE, NAMES
-from drivers import apply_reason, ready, ISSUERS, RECAP
+from drivers import apply_reason, ready, ISSUERS, RECAP, particle
 import re
 import time
 
@@ -121,6 +121,15 @@ def market_evidence(brief):
     """Select short, self-contained observations in the original Korean."""
     groups={k:[] for k in SECTIONS}
     for post in brief:
+        # Preserve a documented reversal in magnitude, not a reversal in direction.
+        move=re.match(r"^\d+/\d+ 미 증시, ([^.:]{4,44}?(?:에|로)) (하락|상승) 후 "
+                      r"([가-힣A-Za-z ]{3,26}?(?:에|로)) (낙폭|상승 ?폭) (축소|확대) 미 증시는 ",post)
+        if move and not re.search(r"전망|전환|부인|실패|에도",move[0]):
+            direction,scale=move[2],move[4].replace("상승폭","상승 폭")
+            if (direction=="하락")==(scale=="낙폭"):
+                change="줄었다" if move[5]=="축소" else "커졌다"
+                groups["sum"].extend([f"미 증시는 {move[1]} {direction}했다.",
+                                      f"이후 {move[3]} 지수의 {scale}이 {change}."])
         # Keep a complete dated lead before removing the caption. Some reports
         # place the cause in the caption and the rest of the overview in one
         # sentence too long for the widget.
@@ -164,8 +173,17 @@ def market_evidence(brief):
                 continue
             if not (23<=len(sentence)<=74 and korean(sentence) and sentence.endswith(".")):
                 continue
-            if re.search(r"[:*]|https|Vs\.|^(?:이에 |다만, |해당 |그동안 |지난 |앞서 |또한 |이와 |이날 |이후 |관련 |기존 )",sentence):
+            if re.search(r"[:*]|https|Vs\.|하락이 하락|상승이 상승|관련 보도 이후|엔비다의|제한적인 (하락|상승)\.|"
+                         r"^(?:이에 |다만, |해당 |그동안 |지난 |앞서 |또한 |이와 |이날 |이후 |관련 |기존 )",sentence):
                 continue
+            sentence=re.sub(r"([가-힣])등(은|도|이) ",r"\1 등\2 ",sentence)
+            sentence=sentence.replace("매물 소화하며","매물을 소화하며")
+            sentence=re.sub(r"(?:전일에 이어 )?(상승|하락) 지속\.$",r"\1세를 이어갔다.",sentence)
+            sentence=sentence.replace("사용자 인증 및 접근 권한 관리","사용자 인증·접근 권한 관리")
+            sentence=sentence.replace("AI 서비스 운영 과정에서","AI 서비스 운영에 필요한")
+            sentence=sentence.replace("시스템 모니터링과 데이터 보안","시스템 모니터링·데이터 보안")
+            sentence=re.sub(r"^([가-힣]{2,9}), ([가-힣]{2,10})(은|는) ",lambda m:
+                            m[1]+particle(m[1],"과","와")+" "+m[2]+m[3]+" ",sentence)
             if re.search(r"(?:도|등이|등도) 동반 (?:상승|하락|약세|강세)\.$",sentence) and not re.search(r"에 |으로 ",sentence):
                 continue
             sentence=sentence.replace("순환매 유입되며","순환매가 유입되며").replace("업종 대부분 강세","업종 대부분이 강세")
@@ -180,9 +198,9 @@ def market_evidence(brief):
                 k="down"
             elif re.search(r"나스닥|S&P ?500|다우|지수는 |지수 상승 폭|미 증시|무역분쟁 확대 우려",sentence):
                 k="sum"
-            elif re.search(r"(상승|강세|급등|반등|견조한 흐름|상승세로 돌아섰다)\.$",sentence):
+            elif re.search(r"(상승|강세|급등|반등|견조한 흐름|상승세로 돌아섰다|상승세를 이어갔다)\.$",sentence):
                 k="up"
-            elif re.search(r"(하락|약세|부진|급락|하락 마감|하락세로 돌아섰다)\.$",sentence):
+            elif re.search(r"(하락|약세|부진|급락|하락 마감|하락세로 돌아섰다|하락세를 이어갔다)\.$",sentence):
                 k="down"
             else:
                 continue

@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 from newsroom import korean_feed, priority, similar, tidy, canonical, NOISE
-from drivers import apply_reason, ready
+from drivers import add_background, apply_reason, ready
 from driver_sources import Story, enrich, find_stories, in_session
 from editor import analyze, translated_news, complete_section, supplement, headline, SECTIONS, include_closing_notes
 
@@ -499,6 +499,7 @@ def main():
         if copy is None or prior or not ready(s):
             apply_reason(s,company_notes,articles,prior)
     evidence=optional("additional coverage",fill_drivers,[],stocks,company_notes,packs)
+    add_background(stocks,day,company_notes)
     # A verified article remains accessible in already-installed widgets, even
     # when its original question headline wasn't eligible for the reading list.
     previous_news=old.get("news",[]) if same else []
@@ -534,7 +535,7 @@ def main():
             s["event"]=s["event"] or prior.get("event","")
     unknown=[s["t"] for s in stocks if not ready(s)]
     if unknown:
-        notices.append("마감 원인 미확인 · "+", ".join(unknown))
+        notices.append("개별 등락 근거 부족 · "+", ".join(unknown))
         print("::warning::No verified closing driver for",unknown)
     if warning:=release_notice(econ):
         notices.append(warning)
