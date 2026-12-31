@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "at": "2026-12-31T22:45:58+00:00",
+  "at": "2026-12-31T23:44:35+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -88,9 +88,9 @@
   "marketSources": [
     "https://t.me/ehdwl/11456",
     "https://t.me/ehdwl/11457",
-    "https://t.me/ehdwl/11458",
-    "https://t.me/insidertracking/72834",
-    "https://t.me/insidertracking/72840",
+    "https://t.me/insidertracking/72855",
+    "https://t.me/insidertracking/72858",
+    "https://t.me/insidertracking/72861",
     "https://t.me/d_ticker/4581"
   ],
   "econ": [
@@ -158,18 +158,6 @@
       "title": "아마존, 스페이스X 팰컨9으로 레오 위성 24기 발사 추진"
     },
     {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YSWRMeXVzWUVLVTJETVozanZINEpjMFRJQTlveHY0Q19EV2owdWdpd05SN1JBZUs4akRVUEdPcUNpQ1BpUGhuRjJSWG0tX3R1R0NhSVNEVzg3eXR5TUE?oc=5",
-      "src": "다나와 자동차",
-      "title": "인피니언, AWS와 협력해 버추얼 MCU 평가 플랫폼 출시"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMi1gZBVV95cUxQcXF6LXBnOXlFWUNZbm5lZm53SE95Zm1SZkNDbHQtc3RkQTllNXJHU245RklrM28tRHVxTDNkaTBhR3NiRmQxUEpMVC1ZRGZ4S1Bkczh0MXpwNmkzNE10LXlxQnNnVUdTTjNPQk5pajFKRnZDUXZOdnFVY2Y4Y0NKRklJRkFNalNOVk16RUhCOHFaYXl2TllSbWZTLUNrRmQzYWowUTUwbzZIckltdzhqenA0T2pOejB3TVNQeWdVTEtSbjZiRU5uR3JQWVR0a3I2bml4U1dmUThJZHZmZktCSXJaZkR4VFBJNDMyb3JfbXdpaXJTaUFyczA3bXpYYmlqS0lyQUVJbmpuRDVJWnVKbnhnRXVWMDFLQnIxV09NNmNnQjRzTk1qYW5WSF85Uzg1MWpQc001aDRfbG1SSkZlMElFV21jcFd0aTdLUkpFT0FfazdacWUwQV9ENFpvQkFLa20yUDFoQUwwZVFwdFBUNVNqSGtacVVqMk1WSWVNTlFlQks5Y3I4T1M1SWRBamdTZFIwaG5jampTUUUzano2V2JTUi10ang5TmMwaTJ6M0g3cWJNbVpYLVRQdGQ2dHpCNHlCeEFrZHhtRnJnVXE5d1Rpc0JaRHRaeFMzWFJvTlhsM05Mc3RyNUdkXzJuUzZaT1Zwc0FJY2gtenhhWlBaQkFSUkUyLUl0RXlSLTNNT20tck5JWkNDbUpqcjY1bWV0a1liZDFTM1VQZmM3U3JqNTVQc01LSlVXU3c1VU5YbDd5N040LVRVeGU1Q2FLN0ZZSC1PWS1KRjNYa19lSnpMdW9oNFdLdnUtRVdoWjd5bVlhdU5TREctc2tVbVNUa0p2Y3pMTlZlaF9WUFVyRUVUWTBTUE9SVXROc2lRV21aam1TRzA5dkZxLW5jYjVOYnkyNGdyaWlnNXVqQnNFVHhpRnlJS25pOWNmVFdON1hiLTFGX2lPR05aMWZZREloQjUtMUpBd3hlTXBQRFA0SUdNQTc5Zkp1bjNtS0hIQjZyMGxDcGozZ0hJS01nX19EczJ5RXFPVVV6SGpFWUpFVWpYUGQtSmRrU2hBbjNLai0tX3NtLVQxbHdXS1pfdGhIb2M3VjdxaFFCbW9yMFpwb2lKbWNPSS1vdw?oc=5",
-      "src": "전자신문",
-      "title": "미국 아마존, 외부 AI 쇼핑 에이전트와 맞손…'인스팅트'에 상품 추천 개방"
-    },
-    {
       "t": "NVDA",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5BcjFZQmU1RjI4RldoTFNPVVVvOURha3hfM2E2M2w3ZkotWFEtRDBxQzdvTE5td3VndE9oVl8zZ2dxQzU4Z0ZpdDVTYTVKUmRUaW1RcQ?oc=5",
       "src": "AI 매터스",
@@ -195,21 +183,15 @@
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Jby1IODBGWU9vMzY4Vi1fNG1KX2xKZks0ckZTX1Z2WU9ocXBPaGt1QWxuS1JhcGxjeF9QVklsa3ctNm1RNkJOUmZkRnAweTVfbk1oaVFSUTE0ZDlEY3ZSWEEwRzVxMVVf0gFsQVVfeXFMT0dra1E2SXpTTXAwT1ROYVVMTVVzYnVjM1E4OFEzNmkwdlpxVHVRbnRJejZnc3NMWDhza0pxaFV1SFhZR0dkYkFsUlhOTWZpYUpzbWVNeGNwQzhXWWcxLVUzZDRobnRLTFBDOFVC?oc=5",
-      "src": "블로터",
-      "title": "젠슨 황 스캔들에 엔비디아 '흔들'…구글·오픈AI, 자체 칩 생태계 확장"
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1pdXpvQ2RQbTVRWVdmaVZkQldUcXJfV0VRdUdVeFpJT2ZFYWZwWUx0ZGNSYzExTXVtdU5HTzItY244dFV3NS1NTEptUmRIdjFmYV91NEMzeXlYU1U0SlktdjJxeDJBZHIwYmFEWTdPQklQSHc?oc=5",
+      "src": "핀포인트뉴스",
+      "title": "엔비디아·마이크론에 369억 달러 몰렸다…월가 돈의 방향은 AI 반도체"
     },
     {
       "t": "SPCX",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBJSUg2TTExNXY4OTQ3YVc0bjVlNkJzRFJKcDh0Qnpvcnh5dGhFS2Z6OFQ1WFZTdjdwSjdyZnJLOXBoZXpiLUtKdEptWU5GaHpVa0dBdVFCYjAydknSAWBBVV95cUxOTzdHZ0FlWWhUVnA3Y1RIRUVPSF9UbWpELUlTNUNaZVJzLWZHYUI1MjBLbEM5eDVNSUJGelNlTXJ3T2E1QzJWdW9xNERFOXhjWl9FeGNMYmdWVEVub1hZcm0?oc=5",
       "src": "연합뉴스",
       "title": "美FCC, 스페이스X 이어 스타클라우드 우주 데이터센터 승인"
-    },
-    {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxPLU9jWGllZmlWWkVCVG1Zd002MGcyX1U3Tk9TVG1JXzk2UTlWV0trblVFSkRfSHBjUWlTTGJXNGRvWms4YmdOMHNxNW5LRVdmU25qdlBTREVySzRHVGNtcl9nWDkxTVNrbDFUMUYxbDlfVUMwb3puMGw3MnRUc21XS0dTTm52cTJ3aVFEY0RtdWgxS0xkTS1Ib09qMWJSeW11d290SjNCX0VfVmJZVzNGaFVlbGJJTldSbDFFODdIWG5PQTBSejVXVUFFbGtsNHVBMHE5S1VCVWljczJHZl9nYzVYT3hGVmlLc1ZTSElFQzZfanNoelhsRGg4RkQ3WnNiYWc1NkhrM0xUQWx6VjVKYmNXRmRYUkFKRTB0WFhiRUtMYVhLWmg3WnNlT2Q3a1dhN0Jha2NfVnU3OFZjSVI0V2RzN2piMVRCOUwzOGpqVnJQRV9YdEhjaQ?oc=5",
-      "src": "Benzinga",
-      "title": "파산 위기까지 몰렸던 스페이스X, 이제 로켓 회수까지…“경이롭고 감동적”"
     },
     {
       "t": "SPCX",
@@ -222,6 +204,24 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5pZFItdXJfSldETnVxbnlpMEIyaHBkN0dJbk15ZElfOXBIdVJXWGluYXZCaTNKRTEzZkZXSVN6QXhfWUsyY3d3UjJvLXNMdVdEQlJiZTFWaVFQM3ItWjVYWFpoVUVrTTNOQVRMWk1YWS0?oc=5",
       "src": "디지털포커스",
       "title": "스페이스X 'Grok 5' 베타 공개, 자체 엔지니어링 평가서 1위"
+    },
+    {
+      "t": "SPCX",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xeXpLNkJLVS1yVmVBX0xHMXF4aGF5TmNWSWhXUzdGSnoxX09lb1NGeEpRNDRadEZaUmxVWkM1ZXo1dTUwem5DTzRram02clR2eDNSVnZTS1JtVUswckpNX1NFYWZmdVB0?oc=5",
+      "src": "주간동아",
+      "title": "스페이스X 시가총액 턱밑까지 추격한 앤트로픽, 월가가 최선호주로 꼽은 이유"
+    },
+    {
+      "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YSWRMeXVzWUVLVTJETVozanZINEpjMFRJQTlveHY0Q19EV2owdWdpd05SN1JBZUs4akRVUEdPcUNpQ1BpUGhuRjJSWG0tX3R1R0NhSVNEVzg3eXR5TUE?oc=5",
+      "src": "다나와 자동차",
+      "title": "인피니언, AWS와 협력해 버추얼 MCU 평가 플랫폼 출시"
+    },
+    {
+      "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMi1gZBVV95cUxQcXF6LXBnOXlFWUNZbm5lZm53SE95Zm1SZkNDbHQtc3RkQTllNXJHU245RklrM28tRHVxTDNkaTBhR3NiRmQxUEpMVC1ZRGZ4S1Bkczh0MXpwNmkzNE10LXlxQnNnVUdTTjNPQk5pajFKRnZDUXZOdnFVY2Y4Y0NKRklJRkFNalNOVk16RUhCOHFaYXl2TllSbWZTLUNrRmQzYWowUTUwbzZIckltdzhqenA0T2pOejB3TVNQeWdVTEtSbjZiRU5uR3JQWVR0a3I2bml4U1dmUThJZHZmZktCSXJaZkR4VFBJNDMyb3JfbXdpaXJTaUFyczA3bXpYYmlqS0lyQUVJbmpuRDVJWnVKbnhnRXVWMDFLQnIxV09NNmNnQjRzTk1qYW5WSF85Uzg1MWpQc001aDRfbG1SSkZlMElFV21jcFd0aTdLUkpFT0FfazdacWUwQV9ENFpvQkFLa20yUDFoQUwwZVFwdFBUNVNqSGtacVVqMk1WSWVNTlFlQks5Y3I4T1M1SWRBamdTZFIwaG5jampTUUUzano2V2JTUi10ang5TmMwaTJ6M0g3cWJNbVpYLVRQdGQ2dHpCNHlCeEFrZHhtRnJnVXE5d1Rpc0JaRHRaeFMzWFJvTlhsM05Mc3RyNUdkXzJuUzZaT1Zwc0FJY2gtenhhWlBaQkFSUkUyLUl0RXlSLTNNT20tck5JWkNDbUpqcjY1bWV0a1liZDFTM1VQZmM3U3JqNTVQc01LSlVXU3c1VU5YbDd5N040LVRVeGU1Q2FLN0ZZSC1PWS1KRjNYa19lSnpMdW9oNFdLdnUtRVdoWjd5bVlhdU5TREctc2tVbVNUa0p2Y3pMTlZlaF9WUFVyRUVUWTBTUE9SVXROc2lRV21aam1TRzA5dkZxLW5jYjVOYnkyNGdyaWlnNXVqQnNFVHhpRnlJS25pOWNmVFdON1hiLTFGX2lPR05aMWZZREloQjUtMUpBd3hlTXBQRFA0SUdNQTc5Zkp1bjNtS0hIQjZyMGxDcGozZ0hJS01nX19EczJ5RXFPVVV6SGpFWUpFVWpYUGQtSmRrU2hBbjNLai0tX3NtLVQxbHdXS1pfdGhIb2M3VjdxaFFCbW9yMFpwb2lKbWNPSS1vdw?oc=5",
+      "src": "전자신문",
+      "title": "미국 아마존, 외부 AI 쇼핑 에이전트와 맞손…'인스팅트'에 상품 추천 개방"
     }
   ],
   "notice": "개별 등락 근거 부족 · AMZN, SPCX"
