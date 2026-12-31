@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "at": "2026-12-31T21:35:11+00:00",
+  "at": "2026-12-31T21:55:50+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -18,16 +18,16 @@
       "t": "GOOGL",
       "pc": 0.45,
       "event": "",
-      "short": "관련 소식 · 구글플레이, 국내 앱 외부결제 허용",
-      "why": "당일 주요 보도는 ‘구글플레이, 국내 앱 외부결제 허용’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "short": "AI 모델 보안 관련 불확실성",
+      "why": "알파벳 주가는 AI 모델 보안 관련 불확실성에 하락했다.",
       "close": 281.25,
       "low": 277.95,
       "high": 281.88,
       "chg": -0.8,
       "pct": -0.28,
-      "whyKind": "context",
+      "whyKind": "company",
       "whySources": [
-        "https://news.google.com/rss/articles/CBMib0FVX3lxTE92cDZTLURVWm56ODJ6SUlhZnBpVXhyX3h3OWlvY0xPbHNXeEg2V1FDQW50ZzI1S0t5MlFzRVpmVnBZZ1E0b1hVdHEzTnRxN0ZUZmN3Nm5McUY0QkEyd0hETl82WUVfMklIOGhESEFZYw?oc=5"
+        "https://t.me/ehdwl/11457"
       ]
     },
     {
@@ -50,16 +50,16 @@
       "t": "NVDA",
       "pc": 0.75,
       "event": "",
-      "short": "관련 소식 · 삼성전기 AI 기판에 9조원 투자",
-      "why": "당일 주요 보도는 ‘삼성전기 AI 기판에 9조원 투자’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "short": "데이터센터 건설 비용 증",
+      "why": "엔비디아 주가는 국채금리 급등과 구리 가격 상승에 따른 데이터센터 건설 비용 증가 우려에 하락했다.",
       "close": 134.85,
       "low": 133.91,
       "high": 136.64,
       "chg": -1.82,
       "pct": -1.33,
-      "whyKind": "context",
+      "whyKind": "company",
       "whySources": [
-        "https://news.google.com/rss/articles/CBMia0FVX3lxTE53N2ZyaEh1dDhQOHdOUS1hZlZoR3pKdzRSYVBRVERURERJYWZjcVBqcHMtWHVyRHVHcmZxUm9WbWRQUHdJeDI3Qkp1akV2MUp5b2FmRGRYY2Rrc2VZeGhESkMyaVhzQTRtMEVr?oc=5"
+        "https://t.me/ehdwl/11457"
       ]
     },
     {
@@ -80,12 +80,15 @@
     }
   ],
   "mood": {
-    "sum": "올해 하락장은 국장과 미장으로 이어졌고, 현금화 습관이 운을 뒤지게 했다고 봤다.\n정제 구리 관세 발표로 구리 관련주가 급등했으며, 투자자들의 관심이 집중됐다.\n미국의 정제 구리 관세 발표로 구리 관련주 주가 급등, 투자자들의 관심이 높아졌다.",
-    "up": "구리 관련주 급등\n투자자들의 파이프라인 반영",
-    "down": "투자자들의 파이프라인 반영\n투자 전략 조정",
-    "head": "미국 증시 마감"
+    "sum": "S&P500 중 59개 종목만 상승하는 등 대부분 종목군에서 매물이 출회.\n알파벳 · AI 모델 보안 관련 불확실성\n엔비디아 · 데이터센터 건설 비용 증",
+    "up": "프리포트맥모란은 트럼프의 정제 구리 관세 부과로 미국 내 구리 가격이 급등하자 강세를 보였다.\n서던코퍼, BHP, 리오틴토도 상승뉴몬트는 금 가격 상승에 강세를 보였다.\n코어마이닝등 은 광산 기업, 알코아등 알루미늄 광산 기업 등도 상승했다.",
+    "down": "브로드컴, AMD, 인텔, TSMC, ARM도 AI 투자 비용 증가와 대중국 반도체 수출규제에 대한 경계감에 하락했다.\n알파벳은 AI 모델 보안 관련 불확실성에 하락했다.\n팔란티어도 기업용 AI 시장 성장 기대에도 높은 밸류에이션에 대한 부담으로 하락했다.",
+    "head": "트럼프(구리 관세 부과"
   },
   "marketSources": [
+    "https://t.me/ehdwl/11456",
+    "https://t.me/ehdwl/11457",
+    "https://t.me/ehdwl/11458",
     "https://t.me/insidertracking/72834",
     "https://t.me/insidertracking/72840",
     "https://t.me/d_ticker/4581"
@@ -101,22 +104,10 @@
   ],
   "news": [
     {
-      "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92cDZTLURVWm56ODJ6SUlhZnBpVXhyX3h3OWlvY0xPbHNXeEg2V1FDQW50ZzI1S0t5MlFzRVpmVnBZZ1E0b1hVdHEzTnRxN0ZUZmN3Nm5McUY0QkEyd0hETl82WUVfMklIOGhESEFZYw?oc=5",
-      "src": "전남일보|진일보",
-      "title": "구글플레이, 국내 앱 외부결제 허용…수수료 개편"
-    },
-    {
       "t": "AMZN",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5GOG5XRUUzOGY4UFgxYTItQjhZVElEd040TFVyaWFNRXNKeksxUERhTFhpc3NUTXcxR2NlN0pTMFk3dTNzeWRRLW44OUhsamd2NGJZUWJ3RHc0M294dG9Kc05vZk9aU3A0b2xncFhKTGc?oc=5",
       "src": "Investing.com 한국어",
       "title": "아마존의 Starlink 경쟁 서비스 지연…다음 발사는 스페이스X 로켓으로"
-    },
-    {
-      "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE53N2ZyaEh1dDhQOHdOUS1hZlZoR3pKdzRSYVBRVERURERJYWZjcVBqcHMtWHVyRHVHcmZxUm9WbWRQUHdJeDI3Qkp1akV2MUp5b2FmRGRYY2Rrc2VZeGhESkMyaVhzQTRtMEVr?oc=5",
-      "src": "한국신용신문",
-      "title": "엔비디아, 삼성전기 AI 기판에 9조원 투자…2029년 물량 확보"
     },
     {
       "t": "SPCX",
@@ -126,9 +117,21 @@
     },
     {
       "t": "GOOGL",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1haWI0UGVkWkF4T2FfUlN1WTJEREtCZWtrRENKeUZwNGYzekk5TnNlRFhXc0ZtaTEyT1NTcXRPSHNjN3lIaUtHQ0VVOFRqZ2dVS3czMl9vVDZHelJqTGp2dE5hRTRWUQ?oc=5",
+      "src": "제민일보",
+      "title": "구글, 자체 AI 칩 공급 확대 추진…엔비디아와 반도체 경쟁 격화"
+    },
+    {
+      "t": "GOOGL",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1sLWxnZktOSkhSTlJWbWl2T1d6UlZoZDlWa0g5bjdwQXZfb3VJZjhvQUsyMkZmTjlhYmRjZkJNYl9HWk9JRzljdlFXWU5iaVp2QkQyZGN0cTg3U1FzeTJSOFlraE4?oc=5",
       "src": "NHKニュース",
       "title": "구글의 생성형 AI 'Gemini' 사이버 공격으로 외부에 코드 유출"
+    },
+    {
+      "t": "GOOGL",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92cDZTLURVWm56ODJ6SUlhZnBpVXhyX3h3OWlvY0xPbHNXeEg2V1FDQW50ZzI1S0t5MlFzRVpmVnBZZ1E0b1hVdHEzTnRxN0ZUZmN3Nm5McUY0QkEyd0hETl82WUVfMklIOGhESEFZYw?oc=5",
+      "src": "전남일보|진일보",
+      "title": "구글플레이, 국내 앱 외부결제 허용…수수료 개편"
     },
     {
       "t": "GOOGL",
@@ -141,12 +144,6 @@
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBqZzNFMXhMVHgtYjZCOHJER0FLUGJqdVFpY3RaeXlsM2NOVGJsZDZSb0s1VlFoTVpGTERxM2I4ZDZPcmtLaldmNmN1U3ZLOUw2UGJpVg?oc=5",
       "src": "이투데이",
       "title": "구글플레이 수수료 30%→25%…게임주, 새해 수익성 훈풍 부나"
-    },
-    {
-      "t": "GOOGL",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAtZWdFMUpJRDhYeUdXdURfWE9SbGRISWhVRFhORmR1ZzVBRmJRZklfNWk1Z1FzTmR2RF90RjJ3UTJQUGFkZkRlS05kajFvaTI5bXJoZ0FmdEZxQURWdDhEY2JKWHExTFXSAWtBVV95cUxQbXpBaGhlMVJCZHY4a3dwSGpNQXBYaHB6LVpHMXUtc2VjMjVsLWE2VmFBcW9SX1NSVnhWN3ZWOGRORVJCRTlmdXo1YVcwV01wdWRTNlNoYUFrbDkzZXhvMUdPWl8zSGFlZGYxWQ?oc=5",
-      "src": "게임와이",
-      "title": "구글 수수료 기존 이용자 30% 그대로…구글, 미국서 소송 기각 요청"
     },
     {
       "t": "AMZN",
@@ -162,6 +159,12 @@
     },
     {
       "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YSWRMeXVzWUVLVTJETVozanZINEpjMFRJQTlveHY0Q19EV2owdWdpd05SN1JBZUs4akRVUEdPcUNpQ1BpUGhuRjJSWG0tX3R1R0NhSVNEVzg3eXR5TUE?oc=5",
+      "src": "다나와 자동차",
+      "title": "인피니언, AWS와 협력해 버추얼 MCU 평가 플랫폼 출시"
+    },
+    {
+      "t": "AMZN",
       "url": "https://news.google.com/rss/articles/CBMi1gZBVV95cUxQcXF6LXBnOXlFWUNZbm5lZm53SE95Zm1SZkNDbHQtc3RkQTllNXJHU245RklrM28tRHVxTDNkaTBhR3NiRmQxUEpMVC1ZRGZ4S1Bkczh0MXpwNmkzNE10LXlxQnNnVUdTTjNPQk5pajFKRnZDUXZOdnFVY2Y4Y0NKRklJRkFNalNOVk16RUhCOHFaYXl2TllSbWZTLUNrRmQzYWowUTUwbzZIckltdzhqenA0T2pOejB3TVNQeWdVTEtSbjZiRU5uR3JQWVR0a3I2bml4U1dmUThJZHZmZktCSXJaZkR4VFBJNDMyb3JfbXdpaXJTaUFyczA3bXpYYmlqS0lyQUVJbmpuRDVJWnVKbnhnRXVWMDFLQnIxV09NNmNnQjRzTk1qYW5WSF85Uzg1MWpQc001aDRfbG1SSkZlMElFV21jcFd0aTdLUkpFT0FfazdacWUwQV9ENFpvQkFLa20yUDFoQUwwZVFwdFBUNVNqSGtacVVqMk1WSWVNTlFlQks5Y3I4T1M1SWRBamdTZFIwaG5jampTUUUzano2V2JTUi10ang5TmMwaTJ6M0g3cWJNbVpYLVRQdGQ2dHpCNHlCeEFrZHhtRnJnVXE5d1Rpc0JaRHRaeFMzWFJvTlhsM05Mc3RyNUdkXzJuUzZaT1Zwc0FJY2gtenhhWlBaQkFSUkUyLUl0RXlSLTNNT20tck5JWkNDbUpqcjY1bWV0a1liZDFTM1VQZmM3U3JqNTVQc01LSlVXU3c1VU5YbDd5N040LVRVeGU1Q2FLN0ZZSC1PWS1KRjNYa19lSnpMdW9oNFdLdnUtRVdoWjd5bVlhdU5TREctc2tVbVNUa0p2Y3pMTlZlaF9WUFVyRUVUWTBTUE9SVXROc2lRV21aam1TRzA5dkZxLW5jYjVOYnkyNGdyaWlnNXVqQnNFVHhpRnlJS25pOWNmVFdON1hiLTFGX2lPR05aMWZZREloQjUtMUpBd3hlTXBQRFA0SUdNQTc5Zkp1bjNtS0hIQjZyMGxDcGozZ0hJS01nX19EczJ5RXFPVVV6SGpFWUpFVWpYUGQtSmRrU2hBbjNLai0tX3NtLVQxbHdXS1pfdGhIb2M3VjdxaFFCbW9yMFpwb2lKbWNPSS1vdw?oc=5",
       "src": "전자신문",
       "title": "미국 아마존, 외부 AI 쇼핑 에이전트와 맞손…'인스팅트'에 상품 추천 개방"
@@ -171,6 +174,12 @@
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5BcjFZQmU1RjI4RldoTFNPVVVvOURha3hfM2E2M2w3ZkotWFEtRDBxQzdvTE5td3VndE9oVl8zZ2dxQzU4Z0ZpdDVTYTVKUmRUaW1RcQ?oc=5",
       "src": "AI 매터스",
       "title": "엔비디아 칩 밀수 의혹 중국 업체, 지방정부와 데이터센터 계약"
+    },
+    {
+      "t": "NVDA",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBXOUtCMWFoV00wV25xcUF4dHMxS3czX3hmQlN2cHdfWDExTWJqT0l6QlRDaVZVM0s2R2pWeHFVUVVWVkJLYi1Xck9oWVRmNTZVVHBjdUFKTEl3dFViaGU5VWJhcEE3QQ?oc=5",
+      "src": "제민일보",
+      "title": "엔비디아, AI 투자 열풍 속 주가 조정…2027년 실적 성장 시험대"
     },
     {
       "t": "NVDA",
@@ -186,8 +195,8 @@
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Jby1IODBGWU9vMzY4Vi1fNG1KX2xKZks0ckZTX1Z2WU9ocXBPaGt1QWxuS1JhcGxjeF9QVklsa3ctNm1RNkJOUmZkRnAweTVfbk1oaVFSUTE0ZDlEY3ZSWEEwRzVxMVVf0gFsQVVfeXFMT0dra1E2SXpTTXAwT1ROYVVMTVVzYnVjM1E4OFEzNmkwdlpxVHVRbnRJejZnc3NMWDhza0pxaFV1SFhZR0dkYkFsUlhOTWZpYUpzbWVNeGNwQzhXWWcxLVUzZDRobnRLTFBDOFVC?oc=5",
-      "src": "블로터",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAwWlZzQjZwTzNNX2FyMlBfRWhBNFptUzdMX28wUGpWRGgzR3h2bWcteGtXblAyNmJvdU5rNWU4YjdvYkFNWmJ4d2w2aw?oc=5",
+      "src": "Daum",
       "title": "젠슨 황 스캔들에 엔비디아 '흔들'…구글·오픈AI, 자체 칩 생태계 확장"
     },
     {
@@ -198,9 +207,9 @@
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE96d05FNzhEaklHeEZrSVJFcUNDclpDQmJLcVpPWWdhc1ZwWE1YUzRtdVZRQkd2bkhzOWFJNElPZmsyWUpjcE1HX3JDZ3Y0YzhDRzVFZzBHMlB5MmJfU1NYaGJSbw?oc=5",
-      "src": "CBC뉴스",
-      "title": "\"5천조 원 매머드 공룡 탄생하나\"…테슬라·스페이스X, 내년 상반기 합병설"
+      "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxPLU9jWGllZmlWWkVCVG1Zd002MGcyX1U3Tk9TVG1JXzk2UTlWV0trblVFSkRfSHBjUWlTTGJXNGRvWms4YmdOMHNxNW5LRVdmU25qdlBTREVySzRHVGNtcl9nWDkxTVNrbDFUMUYxbDlfVUMwb3puMGw3MnRUc21XS0dTTm52cTJ3aVFEY0RtdWgxS0xkTS1Ib09qMWJSeW11d290SjNCX0VfVmJZVzNGaFVlbGJJTldSbDFFODdIWG5PQTBSejVXVUFFbGtsNHVBMHE5S1VCVWljczJHZl9nYzVYT3hGVmlLc1ZTSElFQzZfanNoelhsRGg4RkQ3WnNiYWc1NkhrM0xUQWx6VjVKYmNXRmRYUkFKRTB0WFhiRUtMYVhLWmg3WnNlT2Q3a1dhN0Jha2NfVnU3OFZjSVI0V2RzN2piMVRCOUwzOGpqVnJQRV9YdEhjaQ?oc=5",
+      "src": "Benzinga",
+      "title": "파산 위기까지 몰렸던 스페이스X, 이제 로켓 회수까지…“경이롭고 감동적”"
     },
     {
       "t": "SPCX",
@@ -215,5 +224,5 @@
       "title": "스타링크, 인도 면허 확인…상업 운영엔 주파수 배정 필요"
     }
   ],
-  "notice": "개별 등락 근거 부족 · GOOGL, AMZN, NVDA, SPCX · 일부 지수는 기기에서 조회 · 시황 보완 필요 · 상승 요인, 하락 요인 · 확인된 뉴스 19건"
+  "notice": "개별 등락 근거 부족 · AMZN, SPCX · 일부 지수는 기기에서 조회"
 }
