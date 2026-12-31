@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "at": "2026-12-31T21:55:50+00:00",
+  "at": "2026-12-31T22:13:40+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -159,12 +159,6 @@
     },
     {
       "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YSWRMeXVzWUVLVTJETVozanZINEpjMFRJQTlveHY0Q19EV2owdWdpd05SN1JBZUs4akRVUEdPcUNpQ1BpUGhuRjJSWG0tX3R1R0NhSVNEVzg3eXR5TUE?oc=5",
-      "src": "다나와 자동차",
-      "title": "인피니언, AWS와 협력해 버추얼 MCU 평가 플랫폼 출시"
-    },
-    {
-      "t": "AMZN",
       "url": "https://news.google.com/rss/articles/CBMi1gZBVV95cUxQcXF6LXBnOXlFWUNZbm5lZm53SE95Zm1SZkNDbHQtc3RkQTllNXJHU245RklrM28tRHVxTDNkaTBhR3NiRmQxUEpMVC1ZRGZ4S1Bkczh0MXpwNmkzNE10LXlxQnNnVUdTTjNPQk5pajFKRnZDUXZOdnFVY2Y4Y0NKRklJRkFNalNOVk16RUhCOHFaYXl2TllSbWZTLUNrRmQzYWowUTUwbzZIckltdzhqenA0T2pOejB3TVNQeWdVTEtSbjZiRU5uR3JQWVR0a3I2bml4U1dmUThJZHZmZktCSXJaZkR4VFBJNDMyb3JfbXdpaXJTaUFyczA3bXpYYmlqS0lyQUVJbmpuRDVJWnVKbnhnRXVWMDFLQnIxV09NNmNnQjRzTk1qYW5WSF85Uzg1MWpQc001aDRfbG1SSkZlMElFV21jcFd0aTdLUkpFT0FfazdacWUwQV9ENFpvQkFLa20yUDFoQUwwZVFwdFBUNVNqSGtacVVqMk1WSWVNTlFlQks5Y3I4T1M1SWRBamdTZFIwaG5jampTUUUzano2V2JTUi10ang5TmMwaTJ6M0g3cWJNbVpYLVRQdGQ2dHpCNHlCeEFrZHhtRnJnVXE5d1Rpc0JaRHRaeFMzWFJvTlhsM05Mc3RyNUdkXzJuUzZaT1Zwc0FJY2gtenhhWlBaQkFSUkUyLUl0RXlSLTNNT20tck5JWkNDbUpqcjY1bWV0a1liZDFTM1VQZmM3U3JqNTVQc01LSlVXU3c1VU5YbDd5N040LVRVeGU1Q2FLN0ZZSC1PWS1KRjNYa19lSnpMdW9oNFdLdnUtRVdoWjd5bVlhdU5TREctc2tVbVNUa0p2Y3pMTlZlaF9WUFVyRUVUWTBTUE9SVXROc2lRV21aam1TRzA5dkZxLW5jYjVOYnkyNGdyaWlnNXVqQnNFVHhpRnlJS25pOWNmVFdON1hiLTFGX2lPR05aMWZZREloQjUtMUpBd3hlTXBQRFA0SUdNQTc5Zkp1bjNtS0hIQjZyMGxDcGozZ0hJS01nX19EczJ5RXFPVVV6SGpFWUpFVWpYUGQtSmRrU2hBbjNLai0tX3NtLVQxbHdXS1pfdGhIb2M3VjdxaFFCbW9yMFpwb2lKbWNPSS1vdw?oc=5",
       "src": "전자신문",
       "title": "미국 아마존, 외부 AI 쇼핑 에이전트와 맞손…'인스팅트'에 상품 추천 개방"
@@ -195,8 +189,8 @@
     },
     {
       "t": "NVDA",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAwWlZzQjZwTzNNX2FyMlBfRWhBNFptUzdMX28wUGpWRGgzR3h2bWcteGtXblAyNmJvdU5rNWU4YjdvYkFNWmJ4d2w2aw?oc=5",
-      "src": "Daum",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Jby1IODBGWU9vMzY4Vi1fNG1KX2xKZks0ckZTX1Z2WU9ocXBPaGt1QWxuS1JhcGxjeF9QVklsa3ctNm1RNkJOUmZkRnAweTVfbk1oaVFSUTE0ZDlEY3ZSWEEwRzVxMVVf0gFsQVVfeXFMT0dra1E2SXpTTXAwT1ROYVVMTVVzYnVjM1E4OFEzNmkwdlpxVHVRbnRJejZnc3NMWDhza0pxaFV1SFhZR0dkYkFsUlhOTWZpYUpzbWVNeGNwQzhXWWcxLVUzZDRobnRLTFBDOFVC?oc=5",
+      "src": "블로터",
       "title": "젠슨 황 스캔들에 엔비디아 '흔들'…구글·오픈AI, 자체 칩 생태계 확장"
     },
     {
@@ -213,15 +207,21 @@
     },
     {
       "t": "SPCX",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xeXpLNkJLVS1yVmVBX0xHMXF4aGF5TmNWSWhXUzdGSnoxX09lb1NGeEpRNDRadEZaUmxVWkM1ZXo1dTUwem5DTzRram02clR2eDNSVnZTS1JtVUswckpNX1NFYWZmdVB0?oc=5",
+      "src": "주간동아",
+      "title": "스페이스X 시가총액 턱밑까지 추격한 앤트로픽, 월가가 최선호주로 꼽은 이유"
+    },
+    {
+      "t": "SPCX",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00Y29SYlhvb1F6dFlJb0M1MWdadFhjTm1DVXJqSkNESmNfdFhDa3B2MzVWc1RpUG5OamhtMy1hQkFtdG1FN0NyWl9rZnc4ajJVMVV1QW5n0gFbQVVfeXFMTnNFSnR3UG1ldDVpQ1YzMWtOMkNqczZjamVSeEZPSW0tSEhvNnl6X2VWamV1TEloVXA5ZXluRTg3a1VpeEhIcXhaaFFPSVcySkIyNXEySmttbDRfdw?oc=5",
       "src": "토큰포스트",
       "title": "스페이스X 주식, 보호자 청구 계좌에 우선 배분"
     },
     {
-      "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02TDFOVXBfT09ISUp5cVFBSWhUS1VueVNwV3haQmFSWmVyZXJBU0stY0s0Wk5zekxiTUR2VmxNdnRhTzd1M2gyYmlyTUlHaFNJYVg5X2p30gFbQVVfeXFMT1Z5TWRZZDZtbFhrR3ZjYWRySEdOTEdfZlQ2c29sXzk1OUw1RmVHN3liYzR0TjlRVGFMVkxjM0gtWW4wanU0S01LbUxsdTZITDdiVU56U1dDb0NMdw?oc=5",
-      "src": "토큰포스트",
-      "title": "스타링크, 인도 면허 확인…상업 운영엔 주파수 배정 필요"
+      "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YSWRMeXVzWUVLVTJETVozanZINEpjMFRJQTlveHY0Q19EV2owdWdpd05SN1JBZUs4akRVUEdPcUNpQ1BpUGhuRjJSWG0tX3R1R0NhSVNEVzg3eXR5TUE?oc=5",
+      "src": "다나와 자동차",
+      "title": "인피니언, AWS와 협력해 버추얼 MCU 평가 플랫폼 출시"
     }
   ],
   "notice": "개별 등락 근거 부족 · AMZN, SPCX · 일부 지수는 기기에서 조회"
