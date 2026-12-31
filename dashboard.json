@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "at": "2026-12-31T22:13:40+00:00",
+  "at": "2026-12-31T22:22:52+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -9,8 +9,8 @@
     },
     {
       "name": "나스닥",
-      "close": null,
-      "pct": null
+      "close": 24493.17,
+      "pct": -0.96
     }
   ],
   "stocks": [
@@ -80,7 +80,7 @@
     }
   ],
   "mood": {
-    "sum": "S&P500 중 59개 종목만 상승하는 등 대부분 종목군에서 매물이 출회.\n알파벳 · AI 모델 보안 관련 불확실성\n엔비디아 · 데이터센터 건설 비용 증",
+    "sum": "S&P500 중 59개 종목만 상승하는 등 대부분 종목군에서 매물이 출회.\nS&P 500은 -0.90%, 나스닥은 -0.96%로 마감했다.\n알파벳 · AI 모델 보안 관련 불확실성",
     "up": "프리포트맥모란은 트럼프의 정제 구리 관세 부과로 미국 내 구리 가격이 급등하자 강세를 보였다.\n서던코퍼, BHP, 리오틴토도 상승뉴몬트는 금 가격 상승에 강세를 보였다.\n코어마이닝등 은 광산 기업, 알코아등 알루미늄 광산 기업 등도 상승했다.",
     "down": "브로드컴, AMD, 인텔, TSMC, ARM도 AI 투자 비용 증가와 대중국 반도체 수출규제에 대한 경계감에 하락했다.\n알파벳은 AI 모델 보안 관련 불확실성에 하락했다.\n팔란티어도 기업용 AI 시장 성장 기대에도 높은 밸류에이션에 대한 부담으로 하락했다.",
     "head": "트럼프(구리 관세 부과"
@@ -159,6 +159,12 @@
     },
     {
       "t": "AMZN",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YSWRMeXVzWUVLVTJETVozanZINEpjMFRJQTlveHY0Q19EV2owdWdpd05SN1JBZUs4akRVUEdPcUNpQ1BpUGhuRjJSWG0tX3R1R0NhSVNEVzg3eXR5TUE?oc=5",
+      "src": "다나와 자동차",
+      "title": "인피니언, AWS와 협력해 버추얼 MCU 평가 플랫폼 출시"
+    },
+    {
+      "t": "AMZN",
       "url": "https://news.google.com/rss/articles/CBMi1gZBVV95cUxQcXF6LXBnOXlFWUNZbm5lZm53SE95Zm1SZkNDbHQtc3RkQTllNXJHU245RklrM28tRHVxTDNkaTBhR3NiRmQxUEpMVC1ZRGZ4S1Bkczh0MXpwNmkzNE10LXlxQnNnVUdTTjNPQk5pajFKRnZDUXZOdnFVY2Y4Y0NKRklJRkFNalNOVk16RUhCOHFaYXl2TllSbWZTLUNrRmQzYWowUTUwbzZIckltdzhqenA0T2pOejB3TVNQeWdVTEtSbjZiRU5uR3JQWVR0a3I2bml4U1dmUThJZHZmZktCSXJaZkR4VFBJNDMyb3JfbXdpaXJTaUFyczA3bXpYYmlqS0lyQUVJbmpuRDVJWnVKbnhnRXVWMDFLQnIxV09NNmNnQjRzTk1qYW5WSF85Uzg1MWpQc001aDRfbG1SSkZlMElFV21jcFd0aTdLUkpFT0FfazdacWUwQV9ENFpvQkFLa20yUDFoQUwwZVFwdFBUNVNqSGtacVVqMk1WSWVNTlFlQks5Y3I4T1M1SWRBamdTZFIwaG5jampTUUUzano2V2JTUi10ang5TmMwaTJ6M0g3cWJNbVpYLVRQdGQ2dHpCNHlCeEFrZHhtRnJnVXE5d1Rpc0JaRHRaeFMzWFJvTlhsM05Mc3RyNUdkXzJuUzZaT1Zwc0FJY2gtenhhWlBaQkFSUkUyLUl0RXlSLTNNT20tck5JWkNDbUpqcjY1bWV0a1liZDFTM1VQZmM3U3JqNTVQc01LSlVXU3c1VU5YbDd5N040LVRVeGU1Q2FLN0ZZSC1PWS1KRjNYa19lSnpMdW9oNFdLdnUtRVdoWjd5bVlhdU5TREctc2tVbVNUa0p2Y3pMTlZlaF9WUFVyRUVUWTBTUE9SVXROc2lRV21aam1TRzA5dkZxLW5jYjVOYnkyNGdyaWlnNXVqQnNFVHhpRnlJS25pOWNmVFdON1hiLTFGX2lPR05aMWZZREloQjUtMUpBd3hlTXBQRFA0SUdNQTc5Zkp1bjNtS0hIQjZyMGxDcGozZ0hJS01nX19EczJ5RXFPVVV6SGpFWUpFVWpYUGQtSmRrU2hBbjNLai0tX3NtLVQxbHdXS1pfdGhIb2M3VjdxaFFCbW9yMFpwb2lKbWNPSS1vdw?oc=5",
       "src": "전자신문",
       "title": "미국 아마존, 외부 AI 쇼핑 에이전트와 맞손…'인스팅트'에 상품 추천 개방"
@@ -216,13 +222,7 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00Y29SYlhvb1F6dFlJb0M1MWdadFhjTm1DVXJqSkNESmNfdFhDa3B2MzVWc1RpUG5OamhtMy1hQkFtdG1FN0NyWl9rZnc4ajJVMVV1QW5n0gFbQVVfeXFMTnNFSnR3UG1ldDVpQ1YzMWtOMkNqczZjamVSeEZPSW0tSEhvNnl6X2VWamV1TEloVXA5ZXluRTg3a1VpeEhIcXhaaFFPSVcySkIyNXEySmttbDRfdw?oc=5",
       "src": "토큰포스트",
       "title": "스페이스X 주식, 보호자 청구 계좌에 우선 배분"
-    },
-    {
-      "t": "AMZN",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YSWRMeXVzWUVLVTJETVozanZINEpjMFRJQTlveHY0Q19EV2owdWdpd05SN1JBZUs4akRVUEdPcUNpQ1BpUGhuRjJSWG0tX3R1R0NhSVNEVzg3eXR5TUE?oc=5",
-      "src": "다나와 자동차",
-      "title": "인피니언, AWS와 협력해 버추얼 MCU 평가 플랫폼 출시"
     }
   ],
-  "notice": "개별 등락 근거 부족 · AMZN, SPCX · 일부 지수는 기기에서 조회"
+  "notice": "개별 등락 근거 부족 · AMZN, SPCX"
 }
