@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
-  "at": "2026-12-31T22:22:52+00:00",
+  "at": "2026-12-31T22:45:58+00:00",
   "idx": [
     {
       "name": "S&P500",
@@ -66,8 +66,8 @@
       "t": "SPCX",
       "pc": 0.66,
       "event": "",
-      "short": "관련 소식 · 우주 넘어 인공지능 인프라로 사업 확장",
-      "why": "당일 주요 보도는 ‘우주 넘어 인공지능 인프라로 사업 확장’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
+      "short": "관련 소식 · 팰컨 136회 발사·스타십 5회 비행",
+      "why": "당일 주요 보도는 ‘팰컨 136회 발사·스타십 5회 비행’에 관한 내용이다. 이 소식이 주가 변동의 직접적인 원인인지는 확인되지 않았다.",
       "close": 152.34,
       "low": 148.59,
       "high": 153.04,
@@ -75,7 +75,7 @@
       "pct": 0.89,
       "whyKind": "context",
       "whySources": [
-        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5fa29zUjVXV1Q3VmgwOG9ETXVENFZ5Mk53QVIweVNkckdPbFlQQVpLbnVfVzlpaktEdXJ0b0Nwd2tYUDQxT01abFRnWnpOcVpfd2JMOEhjeHlPbjJaU0JmOFR3VmZWVTg?oc=5"
+        "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1rcFdHNndRWGRwbjBFbVJOalAwTkktTEZjZnNZTG9MU19zUWdrR0N0NHc4SWV1c3lJNXJJYWdKNEl6S2FkOUlzbFN3NG9SNXZ5OUp30gFYQVVfeXFMTXdWVkhlcGZuV2xrR1d4YkE0MUQ2RGZzNU9vRXlsNmpNWEVVSTBDeUdXR01OUTZjc05SZ2pnaWYwMzFHM09WWjA1blhqdVhLakx1V1NGSDRVTg?oc=5"
       ]
     }
   ],
@@ -111,9 +111,9 @@
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5fa29zUjVXV1Q3VmgwOG9ETXVENFZ5Mk53QVIweVNkckdPbFlQQVpLbnVfVzlpaktEdXJ0b0Nwd2tYUDQxT01abFRnWnpOcVpfd2JMOEhjeHlPbjJaU0JmOFR3VmZWVTg?oc=5",
-      "src": "제민일보",
-      "title": "스페이스X, 우주 넘어 인공지능 인프라로 사업 확장…수익구조 다변화 주목"
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1rcFdHNndRWGRwbjBFbVJOalAwTkktTEZjZnNZTG9MU19zUWdrR0N0NHc4SWV1c3lJNXJJYWdKNEl6S2FkOUlzbFN3NG9SNXZ5OUp30gFYQVVfeXFMTXdWVkhlcGZuV2xrR1d4YkE0MUQ2RGZzNU9vRXlsNmpNWEVVSTBDeUdXR01OUTZjc05SZ2pnaWYwMzFHM09WWjA1blhqdVhLakx1V1NGSDRVTg?oc=5",
+      "src": "토큰포스트",
+      "title": "스페이스X, 팰컨 136회 발사·스타십 5회 비행"
     },
     {
       "t": "GOOGL",
@@ -213,15 +213,15 @@
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xeXpLNkJLVS1yVmVBX0xHMXF4aGF5TmNWSWhXUzdGSnoxX09lb1NGeEpRNDRadEZaUmxVWkM1ZXo1dTUwem5DTzRram02clR2eDNSVnZTS1JtVUswckpNX1NFYWZmdVB0?oc=5",
-      "src": "주간동아",
-      "title": "스페이스X 시가총액 턱밑까지 추격한 앤트로픽, 월가가 최선호주로 꼽은 이유"
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5tTHhMMWZVcGVoa2VBNVF0UUE0SjN1d21mQjJUVkw0YzFGcDdrMmtHN1NnRWZsdE8wNWNrNmVoSnUxeXhBRFliUFo1MTU2Y0lWdUxkLTFjUjl5YVpQc2FoWDZXRGExdFZrOVRhYQ?oc=5",
+      "src": "머니앤로",
+      "title": "스페이스X, 그록 5 베타 공개…앤트로픽, 오픈AI 경쟁모델과 비슷한 성능에 낮은 가격"
     },
     {
       "t": "SPCX",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00Y29SYlhvb1F6dFlJb0M1MWdadFhjTm1DVXJqSkNESmNfdFhDa3B2MzVWc1RpUG5OamhtMy1hQkFtdG1FN0NyWl9rZnc4ajJVMVV1QW5n0gFbQVVfeXFMTnNFSnR3UG1ldDVpQ1YzMWtOMkNqczZjamVSeEZPSW0tSEhvNnl6X2VWamV1TEloVXA5ZXluRTg3a1VpeEhIcXhaaFFPSVcySkIyNXEySmttbDRfdw?oc=5",
-      "src": "토큰포스트",
-      "title": "스페이스X 주식, 보호자 청구 계좌에 우선 배분"
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5pZFItdXJfSldETnVxbnlpMEIyaHBkN0dJbk15ZElfOXBIdVJXWGluYXZCaTNKRTEzZkZXSVN6QXhfWUsyY3d3UjJvLXNMdVdEQlJiZTFWaVFQM3ItWjVYWFpoVUVrTTNOQVRMWk1YWS0?oc=5",
+      "src": "디지털포커스",
+      "title": "스페이스X 'Grok 5' 베타 공개, 자체 엔지니어링 평가서 1위"
     }
   ],
   "notice": "개별 등락 근거 부족 · AMZN, SPCX"
