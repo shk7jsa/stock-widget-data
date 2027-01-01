@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic Presentation"
+  short_description: "Turn a topic, paper, data or website into a web talk"
+  default_prompt: "Use $cinematic-presentation to turn my topic, files or URL into a complete Next.js dark-mode talk with sources, speaker notes and a photorealistic topic film."

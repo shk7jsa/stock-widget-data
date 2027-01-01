@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Cinematic Presentation Skill · 시작 예제</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="opening.css">
+  <script src="opening.js" defer></script>
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <dialog id="opening" aria-label="발표 주제 소개">
+    <div class="shutter" aria-hidden="true"></div>
+    <div class="shutter" aria-hidden="true"></div>
+    <div class="opening-copy" aria-hidden="true">
+      <div class="reel-window"><div id="reel"></div></div>
+      <p class="opening-tagline"></p>
+      <div class="opening-line"></div>
+    </div>
+    <button type="button" autofocus>건너뛰기 <kbd>Esc</kbd></button>
+  </dialog>
+  <header class="masthead"><a href="#intro" aria-label="첫 장으로">PRESENTATION<span> / </span>LAB</a><span>시작 예제 · 실제 연구 결과 아님</span></header>
+  <main id="deck" aria-label="발표자료">
+    <section id="intro" data-slide data-seconds="15" aria-labelledby="intro-title"
+             data-tagline="복잡한 프로젝트를 하나의 이야기로." data-topics="관찰|질문|근거|이야기|발표">
+      <div class="cover-art" aria-hidden="true">
+      <!-- cover-media:start -->
+      <img data-cover-poster src="media/cover.jpg" alt="">
+      <video data-cover-video data-src="media/cover.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <!-- cover-media:end -->
+      </div>
+      <p class="eyebrow">01 / A CLEAR IDEA</p>
+      <h1 id="intro-title" tabindex="-1">한 장에<br>한 가지 <em>생각.</em></h1>
+      <p class="lede">프로젝트의 복잡함을,<br>청중이 따라올 수 있는 이야기로.</p>
+      <div class="slide-foot">웹 발표자료 제작 예제 <button type="button" id="cover-toggle" hidden>영상 일시정지</button></div>
+      <div data-notes hidden>이 자료는 스킬의 시작 예제입니다. 실제 졸업프로젝트의 성과를 주장하지 않습니다. 첫 장에서는 프로젝트가 해결하려는 문제와 청중이 기억할 한 가지를 말하세요.</div>
+    </section>
+    <section id="problem" data-slide data-seconds="30" aria-labelledby="problem-title">
+      <p class="eyebrow">02 / THE PROBLEM</p>
+      <h2 id="problem-title" tabindex="-1">만든 것을 전부 설명하면,<br><em>핵심이 흐려집니다.</em></h2>
+      <div class="comparison"><div><p class="label">자료의 순서</p><p class="stack">기능 목록<br>기술 스택<br>구현 화면<br>추가 기능</p></div><div class="answer"><p class="label">청중의 질문</p><p>어떤 문제를<br>어떻게 해결했고,<br><strong>무엇이 달라졌나요?</strong></p></div></div>
+      <div data-notes hidden>기능을 나열하는 대신 청중의 질문을 따라갑니다. 실제 발표에서는 사용자 관찰이나 오류 사례처럼 프로젝트에서 확인한 문제를 이 장에 넣으세요.</div>
+    </section>
+    <section id="story" data-slide data-seconds="30" aria-labelledby="story-title">
+      <p class="eyebrow">03 / THE STORY</p>
+      <h2 id="story-title" tabindex="-1">기능의 순서에서<br><em>이해의 순서로.</em></h2>
+      <ol class="story-list"><li><span>01</span><strong>문제</strong><p>왜 이 프로젝트가 필요한가</p></li><li><span>02</span><strong>해결</strong><p>어떤 선택으로 해결했는가</p></li><li><span>03</span><strong>근거</strong><p>무엇을 확인할 수 있는가</p></li></ol>
+      <div data-notes hidden>문제, 해결, 근거를 하나의 흐름으로 연결합니다. 순서는 프로젝트에 맞게 바꾸고, 구현하지 않은 기능은 계획으로 구분하세요.</div>
+    </section>
+    <section id="mechanism" data-slide data-seconds="35" aria-labelledby="mechanism-title">
+      <p class="eyebrow">04 / THE MECHANISM</p>
+      <h2 id="mechanism-title" tabindex="-1">근거가 이야기가 되고,<br>이야기가 <em>장면이 됩니다.</em></h2>
+      <div class="pipeline"><div><span>INPUT</span><h3>프로젝트 근거</h3><p>코드 · 관찰 · 측정</p></div><b aria-hidden="true">→</b><div><span>EDIT</span><h3>핵심 주장</h3><p>한 장 · 한 가지 생각</p></div><b aria-hidden="true">→</b><div><span>OUTPUT</span><h3>발표 장면</h3><p>시각 자료 · 대본 · 시간</p></div></div>
+      <div data-notes hidden>실제 프로젝트에서는 이 도식을 시스템의 핵심 처리 흐름으로 바꾸세요. 입력, 처리, 결과가 연결되는 경로와 구현 범위를 설명하고 불필요한 기술 이름 나열을 줄입니다.</div>
+    </section>
+    <section id="budget" data-slide data-seconds="40" aria-labelledby="budget-title">
+      <p class="eyebrow">05 / THE REHEARSAL</p>
+      <h2 id="budget-title" tabindex="-1">시간도<br><em>설계의 일부.</em></h2>
+      <div class="budget"><div><p class="number" aria-label="170초" role="img"><b data-count aria-hidden="true">170</b><span>초</span></p><p>예제 6장의 배정 합계</p></div><div><p class="number secondary" aria-label="10초" role="img"><b data-count aria-hidden="true">10</b><span>초</span></p><p>3분 제한에서 남긴 여유</p></div></div>
+      <p class="qualification">시간 배정 예시입니다. 실제 발표시간은 대본을 읽고 측정하세요.</p>
+      <div data-notes hidden>15+30+30+35+40+20=170초입니다. 이 숫자는 계획이며 실제 리허설 측정값이 아닙니다. 전환과 멈춤을 포함해 읽고, 넘치면 보조 내용을 먼저 덜어내세요.</div>
+    </section>
+    <section id="close" data-slide data-seconds="20" aria-labelledby="close-title">
+      <p class="eyebrow">06 / YOUR NEXT PRESENTATION</p>
+      <h2 id="close-title" tabindex="-1">이제,<br><em>당신의 프로젝트로.</em></h2>
+      <p class="lede">이 예제의 내용을 실제 근거로 바꾸고,<br>대본을 읽고, 무대에서 확인하세요.</p>
+      <div class="slide-foot">질문을 받겠습니다. <span>한 장에 한 가지 생각.</span></div>
+      <div data-notes hidden>마지막 장에는 실제 결론과 한계를 요약하고 질문을 받으세요. 서비스 링크나 QR을 넣는 경우 실제 목적지를 확인합니다.</div>
+    </section>
+  </main>
+  <nav class="controls" aria-label="발표 조작">
+    <button id="previous" type="button" aria-label="이전 장">←</button><output id="progress" aria-live="polite">1 / 6</output><button id="next" type="button" aria-label="다음 장">→</button>
+    <button id="notes-toggle" type="button">노트 <kbd>N</kbd></button><button id="theme-toggle" type="button" aria-pressed="true" aria-label="다크 모드">밝은 테마</button>
+    <button id="timer-toggle" type="button" aria-pressed="false" aria-label="발표 타이머 시작 또는 정지">00:00</button><button id="timer-reset" type="button" aria-label="타이머 초기화">↺</button>
+  </nav>
+  <dialog id="notes" aria-labelledby="notes-title"><h2 id="notes-title">발표 노트</h2><p class="notice">이 화면의 노트는 청중에게도 보입니다.</p><p id="notes-content"></p><form method="dialog"><button>닫기 · Esc</button></form></dialog>
+  <noscript><p class="no-script">전체 자료를 연속으로 표시합니다. 장별 조작에는 JavaScript가 필요합니다.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "cinematic-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "predev": "node prepare-next.mjs",
+    "dev": "next dev",
+    "prebuild": "node prepare-next.mjs",
+    "build": "next build",
+    "preview": "python3 -m http.server 8000 --directory out"
+  },
+  "dependencies": {
+    "html-react-parser": "6.1.13",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
