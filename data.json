@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2027-01-02",
  "events": [
   {
    "d": "2026-12-14",
@@ -431,10 +431,10 @@
     {
      "label": "",
      "f": "0.5%",
-     "p": "1.0%"
+     "p": "1.1%"
     }
    ],
-   "note": "10월 속보 0.9%에서 1.0%로 수정"
+   "note": "12월 28일 미국 인구조사국은 10월 도매재고 증가율을 1.0%에서 1.1%로 수정했습니다. 11월 속보치는 0.2%입니다."
   },
   {
    "d": "2026-12-28",
@@ -447,9 +447,10 @@
     {
      "label": "",
      "f": "",
-     "p": "0.8%"
+     "p": "0.7%"
     }
-   ]
+   ],
+   "note": "10월 증가율은 0.8%에서 0.7%로 수정됐습니다. 11월 전체 소매재고 속보치는 -0.1%입니다."
   },
   {
    "d": "2026-12-28",
@@ -461,10 +462,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "5.0",
      "p": "6.8"
     }
-   ]
+   ],
+   "note": "Investing.com의 발표 이력에 기록된 예상치는 5.0입니다. 댈러스 연은의 12월 발표치는 -1.9입니다."
   },
   {
    "d": "2026-12-29",
@@ -477,9 +479,10 @@
     {
      "label": "",
      "f": "0.1%",
-     "p": "0.0%"
+     "p": "0.1%"
     }
-   ]
+   ],
+   "note": "9월 전월비는 0.0%에서 0.1%로 수정됐습니다."
   },
   {
    "d": "2026-12-29",
@@ -536,11 +539,11 @@
    "rows": [
     {
      "label": "",
-     "f": "56.1",
+     "f": "56.2",
      "p": "57.4"
     }
    ],
-   "note": "Forex Factory와 Investing.com의 예상은 56.1, MarketWatch는 56.0입니다."
+   "note": "Forex Factory와 Investing.com의 발표 이력에 기록된 예상치는 56.2입니다."
   },
   {
    "d": "2026-12-30",
@@ -583,11 +586,11 @@
    "rows": [
     {
      "label": "",
-     "f": "189K",
-     "p": "181K"
+     "f": "188K",
+     "p": "182K"
     }
    ],
-   "note": "Forex Factory와 Investing.com의 예상은 189K, MarketWatch는 190K입니다. 이전은 미 노동부의 12월 19일 종료 주간 발표치입니다."
+   "note": "12월 31일 미 노동부는 12월 19일 종료 주간 청구를 181K에서 182K로 수정했습니다."
   },
   {
    "d": "2026-12-31",
@@ -599,10 +602,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
-     "p": "1,652K"
+     "f": "1,654K",
+     "p": "1,638K"
     }
-   ]
+   ],
+   "note": "12월 31일 미 노동부는 12월 12일 종료 주간 청구를 1,652K에서 1,638K로 수정했습니다."
   },
   {
    "d": "2026-12-31",
@@ -653,11 +657,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "52.3",
      "p": "52.2"
     }
    ],
-   "note": "이전은 12월 예비치입니다. 11월 확정치는 53.8입니다."
+   "note": "이전은 12월 예비치 52.2입니다. 11월 확정치는 53.8입니다. 예상은 Forex Factory 52.3, Investing.com 52.2입니다."
   },
   {
    "d": "2027-01-04",
@@ -669,10 +673,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "0.5%",
      "p": "1.7%"
     }
-   ]
+   ],
+   "note": "Forex Factory와 Investing.com은 0.5%, MarketWatch는 0.4%를 예상합니다."
   },
   {
    "d": "2027-01-05",
@@ -681,11 +686,11 @@
    "n": "ISM 제조업 PMI",
    "s": "12월분",
    "imp": 2,
-   "note": "ISM의 2027년 1월 공식 발표 일정입니다. 이전은 11월 발표치입니다.",
+   "note": "ISM이 공지한 발표일은 1월 5일입니다. Forex Factory와 MarketWatch는 55.2, Investing.com은 55.1을 예상합니다.",
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "55.2",
      "p": "55.4"
     }
    ]
@@ -700,7 +705,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "7.64M",
      "p": "7.739M"
     }
    ],
@@ -716,7 +721,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "70.5",
      "p": "70.2"
     }
    ]
@@ -731,7 +736,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "40K",
      "p": "76K"
     }
    ]
@@ -747,7 +752,7 @@
     {
      "label": "",
      "f": "",
-     "p": ""
+     "p": "-0.458"
     }
    ]
   },
@@ -761,7 +766,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "51.7",
      "p": "51.7"
     }
    ],
@@ -777,7 +782,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "51.3",
      "p": "51.3"
     }
    ],
@@ -807,16 +812,33 @@
    "d": "2027-01-07",
    "t": "08:30",
    "k": "econ",
+   "n": "신규 실업수당 청구건수",
+   "s": "1월 2일 종료 주간",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "185K",
+     "p": "188K"
+    }
+   ],
+   "note": "이전은 미 노동부가 12월 31일 발표한 12월 26일 종료 주간 속보치입니다."
+  },
+  {
+   "d": "2027-01-07",
+   "t": "08:30",
+   "k": "econ",
    "n": "무역수지",
    "s": "11월분 · 상품 및 서비스, 달러",
    "imp": 2,
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "-116.2B",
      "p": "-120.3B"
     }
-   ]
+   ],
+   "note": "Forex Factory와 Investing.com은 -116.2B, MarketWatch는 -131.8B를 예상합니다."
   },
   {
    "d": "2027-01-07",
@@ -829,9 +851,10 @@
     {
      "label": "",
      "f": "",
-     "p": ""
+     "p": "1,637K"
     }
-   ]
+   ],
+   "note": "이전은 12월 19일 종료 주간의 속보치입니다. 계속 청구의 기준 주는 신규 청구보다 한 주 앞섭니다."
   },
   {
    "d": "2027-01-07",
@@ -840,11 +863,11 @@
    "n": "ISM 서비스업 PMI",
    "s": "12월분",
    "imp": 2,
-   "note": "ISM의 2027년 1월 공식 발표 일정입니다. 이전은 11월 발표치입니다.",
+   "note": "ISM이 공지한 발표일은 1월 7일입니다. Forex Factory와 Investing.com은 55.2, MarketWatch는 54.9를 예상합니다.",
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "55.2",
      "p": "55.8"
     }
    ]
@@ -859,10 +882,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "-0.9%",
      "p": "1.0%"
     }
-   ]
+   ],
+   "note": "Forex Factory와 Trading Economics의 컨센서스는 -0.9%, MarketWatch는 -1.1%입니다."
   },
   {
    "d": "2027-01-07",
@@ -875,9 +899,18 @@
     {
      "label": "",
      "f": "",
-     "p": ""
+     "p": "3.25"
     }
    ]
+  },
+  {
+   "d": "2027-01-07",
+   "t": "12:00",
+   "k": "fed",
+   "n": "제퍼슨 연준 부의장 연설",
+   "s": "은행 대출과 통화정책",
+   "imp": 1,
+   "note": "은행 대출 관행과 통화정책 결정에 관해 대출담당자 설문 60주년 회의에서 연설합니다."
   },
   {
    "d": "2027-01-08",
@@ -889,17 +922,17 @@
    "rows": [
     {
      "label": "비농업 고용 증감",
-     "f": "",
+     "f": "75K",
      "p": "-6K"
     },
     {
      "label": "실업률",
-     "f": "",
+     "f": "4.0%",
      "p": "4.0%"
     },
     {
      "label": "평균 시급 m/m",
-     "f": "",
+     "f": "0.3%",
      "p": "0.2%"
     },
     {
@@ -908,7 +941,7 @@
      "p": "3.0%"
     }
    ],
-   "note": "이전은 미국 노동통계국(BLS)의 11월 발표치입니다. 비농업 고용은 6천 명 줄었습니다."
+   "note": "비농업 고용과 실업률 예상은 Forex Factory와 Investing.com이 7만 5천 명 증가·4.0%, MarketWatch가 6만 명 증가·4.1%입니다. 이전은 미국 노동통계국의 11월 발표치입니다."
   },
   {
    "d": "2027-01-08",
@@ -920,7 +953,7 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "55.0",
      "p": "56.4"
     }
    ],
@@ -966,11 +999,11 @@
    "rows": [
     {
      "label": "",
-     "f": "",
-     "p": "1.0%"
+     "f": "0.2%",
+     "p": "0.2%"
     }
    ],
-   "note": "이전은 10월 확정치입니다. 12월 28일 발표되는 11월 속보치와 비교해 확인합니다."
+   "note": "이전은 12월 28일에 나온 11월 속보치입니다. 10월 전월비는 1.1%로 수정됐습니다."
   },
   {
    "d": "2027-01-08",
@@ -1022,8 +1055,54 @@
    "rows": [
     {
      "label": "",
-     "f": "",
+     "f": "10.0B",
      "p": "6.15B"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-12",
+   "t": "06:00",
+   "k": "econ",
+   "n": "NFIB 소기업 낙관지수",
+   "s": "12월분",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "95.2"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-12",
+   "t": "08:15",
+   "k": "econ",
+   "n": "ADP 주간 민간고용 변화",
+   "s": "12월 26일 종료 4주간 · 주당 평균 증감",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "4.75K"
+    }
+   ],
+   "note": "이전은 12월 5일 종료 4주간의 주당 평균입니다. ADP는 12월 22일 발표 후 1월 12일에 주간 발표를 재개합니다."
+  },
+  {
+   "d": "2027-01-12",
+   "t": "10:00",
+   "k": "econ",
+   "n": "기존주택판매",
+   "s": "12월분 · 계절조정 연율",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "3.49M"
     }
    ]
   },
@@ -1059,6 +1138,134 @@
    "note": "이전은 미국 노동통계국(BLS)의 11월 발표치입니다."
   },
   {
+   "d": "2027-01-13",
+   "t": "08:30",
+   "k": "econ",
+   "n": "실질 평균 시급",
+   "s": "12월분 · 미국 민간 비농업 근로자, 계절조정",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "전월비",
+     "f": "",
+     "p": "0.3%"
+    },
+    {
+     "label": "전년비",
+     "f": "",
+     "p": "-0.7%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-13",
+   "t": "08:30",
+   "k": "econ",
+   "n": "실질 주당 평균 임금",
+   "s": "12월분 · 미국 민간 비농업 근로자, 계절조정",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "전월비",
+     "f": "",
+     "p": "0.3%"
+    },
+    {
+     "label": "전년비",
+     "f": "",
+     "p": "-0.4%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-13",
+   "t": "08:30",
+   "k": "econ",
+   "n": "시카고 연은 금융여건지수",
+   "s": "1월 8일 종료 주간 · NFCI",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "d": "2027-01-13",
+   "t": "10:00",
+   "k": "econ",
+   "n": "사업체 설립 신청 건수",
+   "s": "12월분 · 고용주 식별번호 신청, 계절조정",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "513,508"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-13",
+   "t": "14:00",
+   "k": "fed",
+   "n": "연준 베이지북",
+   "s": "12개 연은의 경기 동향",
+   "imp": 2,
+   "note": "미국 12개 연방준비은행 관할 지역의 경기 동향을 정리한 보고서입니다. Forex Factory와 MarketWatch의 1월 발표 일정 기준입니다."
+  },
+  {
+   "d": "2027-01-13",
+   "t": "14:00",
+   "k": "econ",
+   "n": "미국 연방 재정수지",
+   "s": "12월분 · 달러",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-182.6B"
+    }
+   ],
+   "note": "이전은 미 재무부의 11월 재정수지입니다. 십억 달러 단위로 소수 첫째 자리까지 표시합니다."
+  },
+  {
+   "d": "2027-01-14",
+   "t": "BMO",
+   "k": "earn",
+   "n": "JP모건체이스 실적",
+   "s": "JPM · 4분기",
+   "imp": 3,
+   "note": "회사 공지 기준으로 한국 21시경(미국 동부 07시경)에 실적을 공개하고 동부 08시 30분에 설명회를 엽니다."
+  },
+  {
+   "d": "2027-01-14",
+   "t": "BMO",
+   "k": "earn",
+   "n": "씨티그룹 실적",
+   "s": "C · 4분기 · 한국 22시경",
+   "imp": 3,
+   "note": "회사 공지 기준으로 미국 동부 08시경에 실적을 공개하고 11시경에 설명회를 엽니다."
+  },
+  {
+   "d": "2027-01-14",
+   "t": "08:30",
+   "k": "econ",
+   "n": "신규 실업수당 청구건수",
+   "s": "1월 9일 종료 주간",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
    "d": "2027-01-14",
    "t": "08:30",
    "k": "econ",
@@ -1090,6 +1297,36 @@
    "note": "이전은 미국 노동통계국(BLS)의 11월 발표치입니다."
   },
   {
+   "d": "2027-01-14",
+   "t": "08:30",
+   "k": "econ",
+   "n": "계속 실업수당 청구건수",
+   "s": "1월 2일 종료 주간",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "d": "2027-01-14",
+   "t": "11:30",
+   "k": "econ",
+   "n": "주간 경제지수",
+   "s": "1월 9일 종료 주간 · 댈러스 연은 WEI",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
    "d": "2027-01-15",
    "t": "08:30",
    "k": "econ",
@@ -1111,12 +1348,126 @@
    "note": "이전은 미국 인구조사국의 11월 속보치입니다."
   },
   {
+   "d": "2027-01-15",
+   "t": "08:30",
+   "k": "econ",
+   "n": "뉴욕 연은 제조업지수",
+   "s": "1월분 · 일반 기업여건",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "15.9"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-15",
+   "t": "08:30",
+   "k": "econ",
+   "n": "수입물가지수",
+   "s": "12월분 · 전월비",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "0.8%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-15",
+   "t": "08:30",
+   "k": "econ",
+   "n": "수출물가지수",
+   "s": "12월분 · 전월비",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-0.7%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-15",
+   "t": "09:15",
+   "k": "econ",
+   "n": "산업생산",
+   "s": "12월분 · 전월비",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "-0.1%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-15",
+   "t": "09:15",
+   "k": "econ",
+   "n": "설비가동률",
+   "s": "12월분",
+   "imp": 2,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "76.7%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-15",
+   "t": "10:00",
+   "k": "econ",
+   "n": "기업재고",
+   "s": "11월분 · 전월비",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": "0.7%"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-15",
+   "t": "12:45",
+   "k": "econ",
+   "n": "뉴욕 연은 실시간 GDP 추정치",
+   "s": "뉴욕 연은 연구진의 주간 추정 · Staff Nowcast",
+   "imp": 1,
+   "rows": [
+    {
+     "label": "",
+     "f": "",
+     "p": ""
+    }
+   ]
+  },
+  {
    "d": "2027-01-18",
    "t": "",
    "k": "mkt",
    "n": "미국 증시 휴장",
    "s": "마틴 루서 킹 데이",
    "imp": 1
+  },
+  {
+   "d": "2027-01-19",
+   "t": "BMO",
+   "k": "earn",
+   "n": "골드만삭스 실적",
+   "s": "GS · 4분기 · 한국 21시 30분경",
+   "imp": 3,
+   "note": "회사 공지 기준으로 미국 동부 07시 30분경에 실적을 공개하고 09시 30분에 설명회를 엽니다."
   },
   {
    "d": "2027-01-27",
@@ -1698,19 +2049,19 @@
   "n": "신규 실업수당 청구건수",
   "s": "매주 목요일 · 공휴일 주에는 바뀔 수 있어요",
   "imp": 2,
-  "from": "2027-01-07",
+  "from": "2027-01-21",
   "to": "2027-03-31"
  },
  "tbd": [
   {
-   "n": "JPMorgan · 웰스파고 · 씨티 · 골드만삭스",
-   "s": "JPM WFC C GS",
-   "w": "1월 중순, 은행들이 4분기 실적 시즌을 열어요"
+   "n": "웰스파고",
+   "s": "WFC",
+   "w": "1월 14일 실적 일정 공지 · 보도자료 공개 시각 확인 필요"
   },
   {
    "n": "TSMC",
    "s": "TSM",
-   "w": "1월 중순"
+   "w": "1월 14일 한국 15시 실적 설명회 · 공시 시각 확인 필요"
   },
   {
    "n": "넷플릭스",
@@ -2171,6 +2522,182 @@
   [
    "연준 FOMC 공식 회의·의사록 일정",
    "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  ],
+  [
+   "Forex Factory 미국 경제 일정 2027년 1월 10~16일",
+   "https://www.forexfactory.com/calendar?week=jan10.2027"
+  ],
+  [
+   "댈러스 연은 2026년 12월 제조업 조사",
+   "https://www.dallasfed.org/research/surveys/tmos/2026/2612"
+  ],
+  [
+   "Investing.com 댈러스 연은 제조업지수",
+   "https://www.investing.com/economic-calendar/dallas-fed-mfg-business-index-658"
+  ],
+  [
+   "Investing.com 건설지출 전월비",
+   "https://www.investing.com/economic-calendar/construction-spending-45"
+  ],
+  [
+   "Investing.com ISM 제조업 PMI",
+   "https://www.investing.com/economic-calendar/ism-manufacturing-pmi-173"
+  ],
+  [
+   "Investing.com ISM 제조업 구매가격지수",
+   "https://www.investing.com/economic-calendar/ism-manufacturing-prices-174"
+  ],
+  [
+   "Investing.com JOLTS 구인건수",
+   "https://www.investing.com/economic-calendar/jolts-job-openings-1057"
+  ],
+  [
+   "Investing.com ADP 민간고용 증감",
+   "https://www.investing.com/economic-calendar/adp-nonfarm-employment-change-1"
+  ],
+  [
+   "Investing.com ISM 서비스업 PMI",
+   "https://www.investing.com/economic-calendar/ism-non-manufacturing-pmi-176"
+  ],
+  [
+   "Investing.com 무역수지",
+   "https://www.investing.com/economic-calendar/trade-balance-286"
+  ],
+  [
+   "Trading Economics 공장주문 전월비",
+   "https://tradingeconomics.com/united-states/factory-orders"
+  ],
+  [
+   "Investing.com 비농업 고용 증감",
+   "https://www.investing.com/economic-calendar/nonfarm-payrolls-227"
+  ],
+  [
+   "Investing.com 실업률",
+   "https://www.investing.com/economic-calendar/unemployment-rate-300"
+  ],
+  [
+   "Investing.com 평균 시급 전월비",
+   "https://www.investing.com/economic-calendar/average-hourly-earnings-8"
+  ],
+  [
+   "Investing.com 평균 시급 전년비",
+   "https://www.investing.com/economic-calendar/average-hourly-earnings-1777"
+  ],
+  [
+   "Investing.com NFIB 소기업 낙관지수",
+   "https://www.investing.com/economic-calendar/nfib-small-business-optimism-537"
+  ],
+  [
+   "Investing.com 기존주택판매",
+   "https://www.investing.com/economic-calendar/existing-home-sales-99"
+  ],
+  [
+   "Investing.com 소비자물가지수 전월비",
+   "https://www.investing.com/economic-calendar/cpi-69"
+  ],
+  [
+   "Investing.com 소비자물가지수 전년비",
+   "https://www.investing.com/economic-calendar/cpi-733"
+  ],
+  [
+   "Investing.com 근원 소비자물가지수 전월비",
+   "https://www.investing.com/economic-calendar/core-cpi-56"
+  ],
+  [
+   "Investing.com 근원 소비자물가지수 전년비",
+   "https://www.investing.com/economic-calendar/core-cpi-736"
+  ],
+  [
+   "Investing.com 생산자물가지수 전월비",
+   "https://www.investing.com/economic-calendar/ppi-238"
+  ],
+  [
+   "Investing.com 생산자물가지수 전년비",
+   "https://www.investing.com/economic-calendar/ppi-734"
+  ],
+  [
+   "Investing.com 근원 생산자물가지수 전월비",
+   "https://www.investing.com/economic-calendar/core-ppi-62"
+  ],
+  [
+   "Investing.com 근원 생산자물가지수 전년비",
+   "https://www.investing.com/economic-calendar/core-ppi-735"
+  ],
+  [
+   "Investing.com 소매판매 전월비",
+   "https://www.investing.com/economic-calendar/retail-sales-256"
+  ],
+  [
+   "Investing.com 자동차 제외 소매판매 전월비",
+   "https://www.investing.com/economic-calendar/core-retail-sales-63"
+  ],
+  [
+   "미국 노동통계국 실질임금",
+   "https://www.bls.gov/news.release/realer.nr0.htm"
+  ],
+  [
+   "미국 인구조사국 사업체 설립 통계",
+   "https://www.census.gov/econ/bfs/pdf/bfs_current.pdf"
+  ],
+  [
+   "세인트루이스 연은 FRED 미국 재무부 월간 재정수지",
+   "https://fred.stlouisfed.org/series/MTSDS133FMS"
+  ],
+  [
+   "Investing.com 미국 연방 재정수지",
+   "https://www.investing.com/economic-calendar/federal-budget-balance-369"
+  ],
+  [
+   "미국 노동통계국 수입·수출 물가지수",
+   "https://www.bls.gov/news.release/ximpim.nr0.htm"
+  ],
+  [
+   "Investing.com 수입물가지수",
+   "https://www.investing.com/economic-calendar/import-price-index-153"
+  ],
+  [
+   "뉴욕 연은 엠파이어스테이트 제조업 조사",
+   "https://www.newyorkfed.org/survey/empire/empiresurvey_overview"
+  ],
+  [
+   "Investing.com 뉴욕 연은 제조업지수",
+   "https://www.investing.com/economic-calendar/ny-empire-state-manufacturing-index-323"
+  ],
+  [
+   "연준 산업생산과 설비가동률 G.17",
+   "https://www.federalreserve.gov/releases/g17/current/"
+  ],
+  [
+   "Investing.com 산업생산 전월비",
+   "https://www.investing.com/economic-calendar/industrial-production-161"
+  ],
+  [
+   "Investing.com 설비가동률",
+   "https://www.investing.com/economic-calendar/capacity-utilization-rate-31"
+  ],
+  [
+   "Investing.com 기업재고 전월비",
+   "https://www.investing.com/economic-calendar/business-inventories-29"
+  ],
+  [
+   "JP모건체이스 2026년 4분기 실적 발표 공지",
+   "https://www.jpmorganchase.com/ir/news/2026/jpmc-to-host-fourth-quarter-and-full-year-2026-earnings-call"
+  ],
+  [
+   "씨티그룹 2026년 4분기 실적 발표 공지",
+   "https://www.citigroup.com/global/news/press-release/2025/citi-third-fourth-quarter-2025-and-2026-earnings-calls"
+  ],
+  [
+   "골드만삭스 2026년 4분기 실적 발표 공지",
+   "https://www.goldmansachs.com/pressroom/press-releases/2025/updated-conference-call-number-for-4q25-and-2026-earnings-results"
+  ],
+  [
+   "웰스파고 투자자 행사와 실적 일정",
+   "https://www.wellsfargo.com/about/investor-relations/events/"
+  ],
+  [
+   "TSMC 2026년 4분기 실적 설명회",
+   "https://investor.tsmc.com/english/quarterly-results/2026/q4"
   ]
  ]
 }
